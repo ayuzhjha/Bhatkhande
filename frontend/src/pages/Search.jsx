@@ -1,14 +1,13 @@
 ﻿import React, { useState } from "react";
 import "./Search.css";
 
-// --- Static option lists (swap these for API data / props as needed) ---
 const RAAG_OPTIONS = ["Yaman", "Bhairav", "Bhupali", "Bageshri", "Malkauns", "Kafi", "Todi", "Bhairavi"];
 const TAAL_OPTIONS = ["Teentaal", "Ektaal", "Jhaptaal", "Rupak", "Dadra", "Keherwa"];
 const VADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
 const SAMVADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
-const NOTATION_OPTIONS = ["Bhatkhande", "Paluskar"];
+const NOTATION_OPTIONS = ["Bhatkhande"];
 
 function FilterSelect({ label, value, onChange, options }) {
   return (
