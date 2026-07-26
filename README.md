@@ -2,4 +2,4 @@
 
 ## this project is under development 
 
-## read /References/ImplementationPlan.md for updates
+## read /References/docs/ImplementationPlan.md for updates
