@@ -25,6 +25,20 @@
   height: 80px;
 }
 
+.menu{
+  color: white;
+}
+
+.menu:hover{
+  color:blueviolet;
+}
+
+.navbar-left{
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+}
+
 .navbar-left h2 {
   margin: 0;
   color: var(--text);
@@ -57,19 +71,4 @@
 .navbar-right button:hover {
   transform: scale(1.1);
   color: red;
-}
-
-@media (max-width: 900px) {
-  .navbar {
-    padding: 16px 18px;
-  }
-
-  .navbar-left h2 {
-    font-size: 0.95rem;
-  }
-
-  .navbar-right button {
-    padding: 8px 10px;
-    font-size: 0.9rem;
-  }
 }

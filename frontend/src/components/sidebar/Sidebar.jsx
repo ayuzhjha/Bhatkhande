@@ -14,7 +14,6 @@ import {
 import { useState } from "react";
 
 export default function Sidebar() {
-  const [open, setOpen] = useState(false);
 
   const menuItems = [
     {
@@ -46,9 +45,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <button className="menu-btn" onClick={() => setOpen(!open)}>
-        {open ? <X size={24} /> : <Menu size={24} />}
-      </button>
+
 
       <aside className={`sidebar ${open ? "open" : ""}`}>
 
@@ -72,13 +69,6 @@ export default function Sidebar() {
           })}
         </nav>
       </aside>
-
-      {open && (
-        <div
-          className="sidebar-overlay"
-          onClick={() => setOpen(false)}
-        />
-      )}
     </>
   );
 }
