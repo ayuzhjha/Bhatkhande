@@ -1,5 +1,6 @@
 import "./Sidebar.css";
 import { NavLink } from "react-router-dom";
+import Navbar from "../navbar/Navbar";
 
 import {
   LayoutDashboard,
@@ -14,6 +15,7 @@ import {
 import { useState } from "react";
 
 export default function Sidebar() {
+
 
   const menuItems = [
     {
@@ -69,6 +71,6 @@ export default function Sidebar() {
           })}
         </nav>
       </aside>
-    </>
+   </>
   );
 }

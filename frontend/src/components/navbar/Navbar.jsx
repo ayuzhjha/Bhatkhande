@@ -6,15 +6,15 @@ import { Menu } from 'lucide-react';
 import { Logs } from 'lucide-react';
 import { useEffect, useState } from "react";
 
-export default function Navbar({ open, setOpen }) {
+export default function Navbar() {
 
-  const showMenu = () => {
-    console.log("Menu Opened!");
-  }
-
-  const hideMenu = () => {
-    console.log("Menu Closed ! ")
-  }
+   const showMenu = () => {
+      console.log("Menu Opened!");
+    }
+  
+    const hideMenu = () => {
+      console.log("Menu Closed ! ")
+    }
 
   const [isOpen, setIsOpen] = useState(false);
   useEffect(()=>{
