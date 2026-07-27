@@ -36,6 +36,10 @@ export default function Navbar() {
           Bhatkhande Dataset Downloader
         </h2>
       </div>
+      <div className="navbar-right">
+        <button> <CircleQuestionMark /> Help </button>
+        <button> <Info /> About</button>
+      </div>
     </header>
   );
 }
