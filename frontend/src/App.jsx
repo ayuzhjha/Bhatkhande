@@ -12,7 +12,6 @@ import Documentation from "./pages/Documentation";
 function App() {
   return (
     <BrowserRouter>
-      <Navbar/>
       <Sidebar />
 
       <div

@@ -1,35 +1,35 @@
 import "./Navbar.css";
-import { CircleQuestionMark } from 'lucide-react';
-import { Info } from 'lucide-react';
-import { Music } from "lucide-react";
-import { Menu } from 'lucide-react';
-import { Logs } from 'lucide-react';
-import { useEffect, useState } from "react";
+import { CircleQuestionMark, Info, Music, Menu, Logs } from "lucide-react";
+import { useEffect } from "react";
 
-export default function Navbar() {
+export default function Navbar({ isOpen, setIsOpen }) {
+  const showMenu = () => {
+    console.log("Menu Opened!");
+  };
 
-   const showMenu = () => {
-      console.log("Menu Opened!");
-    }
-  
-    const hideMenu = () => {
-      console.log("Menu Closed ! ")
-    }
+  const hideMenu = () => {
+    console.log("Menu Closed!");
+  };
 
-  const [isOpen, setIsOpen] = useState(false);
-  useEffect(()=>{
-    if(isOpen){
+  useEffect(() => {
+    if (isOpen) {
       showMenu();
-    }
-    else{
+    } else {
       hideMenu();
-    } 
-  }, [isOpen])
+    }
+  }, [isOpen]);
+
   return (
     <header className="navbar">
       <div className="navbar-left">
-          <div className="menu" onClick={() => setIsOpen(prev => !prev)}>
-          {isOpen ? <Logs /> : <Menu />}</div>
+        <div
+          className="menu"
+          onClick={() => setIsOpen((prev) => !prev)}
+          role="button"
+          aria-label="Toggle sidebar"
+        >
+          {isOpen ? <Logs /> : <Menu />}
+        </div>
 
         <h2>
           <Music />
@@ -37,10 +37,13 @@ export default function Navbar() {
         </h2>
       </div>
       <div className="navbar-right">
-        <button> <CircleQuestionMark /> Help </button>
-        <button> <Info /> About</button>
+        <button>
+          <CircleQuestionMark /> Help
+        </button>
+        <button>
+          <Info /> About
+        </button>
       </div>
     </header>
   );
 }
-
