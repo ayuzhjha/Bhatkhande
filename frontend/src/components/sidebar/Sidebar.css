@@ -160,7 +160,7 @@ nav {
     margin-top: 80px; /* was 72px */
 
     min-height: calc(100vh - 80px);
-    padding: 30px;
+    padding: 0;
 
     background: #f6f8fc;
     transition: margin-left 0.25s ease;
