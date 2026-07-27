@@ -31,16 +31,6 @@
 
 }
 
-/* Optional blur over image */
-
-.hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-
-    backdrop-filter:blur(2px);
-    -webkit-backdrop-filter:blur(2px);
-}
 
 /* Glass Card */
 
@@ -56,7 +46,7 @@
 
     border-radius:24px;
 
-    background:rgba(44, 39, 39, 0.12);
+    background:rgba(44, 39, 39, 0.185);
 
     backdrop-filter:blur(5px);
     -webkit-backdrop-filter:blur(5px);
@@ -148,4 +138,156 @@
 
 .secondary-btn:hover{
     background:rgba(255,255,255,.25);
+}
+
+/* ==========================
+   Statistics Cards
+========================== */
+
+.stats-grid{
+    margin-top:30px;
+    margin-left: 10px;
+    margin-right: 10px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+}
+
+.stat-card{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:22px;
+
+    background:#afaeaed2;
+
+    border:1px solid #eceff6;
+    border-radius:18px;
+
+    transition:.35s ease;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        135deg,
+        rgba(155,44,255,.08),
+        rgba(0,174,255,.05)
+    );
+
+    opacity:0;
+
+    transition:.35s;
+}
+
+.stat-card:hover{
+
+    transform: scale(1.02);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.08);
+
+    border-color:#d7dcec;
+}
+
+.stat-card:hover::before{
+    opacity:1;
+}
+
+.stat-card>*{
+    position:relative;
+    z-index:2;
+}
+
+.stat-icon{
+
+    width:62px;
+    height:62px;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+
+    transition:.35s;
+}
+
+.stat-card:hover .stat-icon{
+    transform:scale(1.08) rotate(-6deg);
+}
+
+/* Icon Colors */
+
+.blue{
+    background:#e9f2ff;
+    color:#2f6fff;
+}
+
+.green{
+    background:#eaf8ef;
+    color:#1fa760;
+}
+
+.purple{
+    background:#f2ebff;
+    color:#8a4dff;
+}
+
+.orange{
+    background:#fff3e7;
+    color:#f59e0b;
+}
+
+.cyan{
+    background:#e8fbfd;
+    color:#06b6d4;
+}
+
+.red{
+    background:#ffecec;
+    color:#ef4444;
+}
+
+/* Text */
+
+.stat-info h2{
+
+    margin:0;
+
+    font-size:30px;
+    font-weight:700;
+
+    color:#1f2937;
+}
+
+.stat-info h4{
+
+    margin:4px 0;
+
+    font-size:15px;
+    font-weight:600;
+
+    color:#374151;
+}
+
+.stat-info p{
+
+    margin:0;
+
+    font-size:13px;
+
+    color:#6b7280;
 }
