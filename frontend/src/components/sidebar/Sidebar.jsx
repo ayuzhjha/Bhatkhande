@@ -1,4 +1,4 @@
-import "./Sidebar.css";
+﻿import "./Sidebar.css";
 import { NavLink } from "react-router-dom";
 import Navbar from "../navbar/Navbar";
 import {
@@ -8,11 +8,8 @@ import {
   ChartColumn,
   BookOpenText,
 } from "lucide-react";
-import { useState } from "react";
 
-export default function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
-
+export default function Sidebar({ isOpen, setIsOpen }) {
   const menuItems = [
     { title: "Dashboard", icon: LayoutDashboard, path: "/" },
     { title: "Search Compositions", icon: Search, path: "/search" },
@@ -45,8 +42,7 @@ export default function Sidebar() {
           })}
         </nav>
       </aside>
-
-      <div className={`content-offset ${isOpen ? "" : "collapsed"}`} />
     </>
   );
 }
+

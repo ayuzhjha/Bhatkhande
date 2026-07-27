@@ -1,7 +1,7 @@
+﻿import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Sidebar from "./components/sidebar/Sidebar";
-import Navbar from "./components/navbar/Navbar";
 
 import Dashboard from "./pages/Dashboard";
 import Search from "./pages/Search";
@@ -10,16 +10,13 @@ import Statistics from "./pages/Statistics";
 import Documentation from "./pages/Documentation";
 
 function App() {
+  const [isOpen, setIsOpen] = useState(true);
+
   return (
     <BrowserRouter>
-      <Sidebar />
+      <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
 
-      <div
-        style={{
-          marginLeft: "270px",
-          padding: "30px",
-        }}
-      >
+      <div className={`main-content ${isOpen ? "" : "collapsed"}`}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/search" element={<Search />} />
@@ -28,10 +25,9 @@ function App() {
           <Route path="/documentation" element={<Documentation />} />
         </Routes>
       </div>
-      
-
     </BrowserRouter>
   );
 }
 
 export default App;
+
