@@ -57,9 +57,8 @@ const stats = [
 export default function Dashboard() {
   return (
     <div className="dashboard">
-
+      {/* Hero */}
       <section className="hero">
-
         <div className="hero-card">
           <span className="badge">Bhatkhande Dataset</span>
 
@@ -70,11 +69,10 @@ export default function Dashboard() {
             compositions, notations and metadata through one
             unified platform.
           </p>
-
         </div>
-
       </section>
 
+      {/* Statistics */}
       <section className="stats-grid">
         {stats.map((item, index) => (
           <div className="stat-card" key={index}>
@@ -91,6 +89,95 @@ export default function Dashboard() {
         ))}
       </section>
 
+      {/* Bottom Section */}
+      <section className="bottom-grid">
+        {/* Left Card */}
+        <div className="bottom-card">
+          <h2 className="card-title">RAAG DISTRIBUTION</h2>
+
+          <p className="card-subtitle">Compositions per Raag</p>
+
+          <div className="chart-section">
+            <div className="chart-placeholder">
+              <div className="circle">
+                <h2>116</h2>
+                <span>Total</span>
+              </div>
+            </div>
+
+            <div className="legend">
+              <div>
+                <span className="dot blue"></span>
+                Bhairav (36%)
+              </div>
+
+              <div>
+                <span className="dot purple"></span>
+                Todi (34%)
+              </div>
+
+              <div>
+                <span className="dot orange"></span>
+                Poorvi (34%)
+              </div>
+
+              <div>
+                <span className="dot green"></span>
+                Kalyan (10%)
+              </div>
+
+              <div>
+                <span className="dot teal"></span>
+                Khamaj (7%)
+              </div>
+            </div>
+          </div>
+
+          <p className="dataset-note">
+            * Dataset currently contains 10 Raags.
+          </p>
+        </div>
+
+        {/* Right Card */}
+        <div className="bottom-card">
+          <h2 className="card-title">
+            RECENTLY VIEWED / DOWNLOADED
+          </h2>
+
+          <div className="recent-list">
+            <div className="recent-item">
+              <div>
+                <strong>Bhairav-1-168.xml</strong>
+                <p>Bhairav composition</p>
+              </div>
+
+              <span>20 hours ago</span>
+            </div>
+
+            <div className="recent-item">
+              <div>
+                <strong>Bhairav-2-169.xml</strong>
+                <p>Bhairav composition</p>
+              </div>
+
+              <span>3 months ago</span>
+            </div>
+
+            <div className="recent-item">
+              <div>
+                <strong>Bhairav-3-170.xml</strong>
+                <p>Bhairav composition</p>
+              </div>
+
+              <span>3 months ago</span>
+            </div>
+          </div>
+
+          <button className="recent-btn">
+            Recently Viewed / Downloaded
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
