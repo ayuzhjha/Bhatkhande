@@ -1,45 +1,48 @@
 # 🎼 Bhatkhande Music Information Retrieval System
 
-> 🚧 **Project is currently under development.**
+> 🚧 **This project is currently under development.**
 
-For the latest progress and implementation details, please check:
+For the latest progress and implementation details, see:
 
-```
-References/docs/ImplementationPlan.md
-```
+`References/docs/ImplementationPlan.md`
 
-## Running the Project
+## Prerequisites
+
+Before running the project, install:
+
+- **Git:** https://git-scm.com/downloads
+- **Node.js (LTS):** https://nodejs.org/
+
+## Run the Frontend
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/ayuzhjha/Bhatkhande.git
-cd Bhatkhande
 ```
 
-### Frontend
+Navigate to the frontend folder:
 
 ```bash
-cd frontend
+cd Bhatkhande/frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-### Backend
+The application will usually be available at:
 
-Open a new terminal:
-
-```bash
-cd backend
-npm install
-npm start
+```
+http://localhost:5173
 ```
 
-## Notes
-
-- Make sure both the frontend and backend are running.
-- The frontend will usually be available at **http://localhost:5173**.
-
----
-
-Made for the **Bhatkhande Music Information Retrieval** project.
+Happy coding! 🎵
