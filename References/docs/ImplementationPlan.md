@@ -12,7 +12,7 @@ for icons : https://lucide.dev/icons
 
 ## pages :
  
-1. dashboard (ongoing)
+1. dashboard 
 2. document
 3. raagsearch
 4. searchpage
@@ -20,7 +20,7 @@ for icons : https://lucide.dev/icons
 
 ## components : 
 
-1. navbar (done)
-2. side nav (ongoing)
+1. navbar 
+2. side nav 
 3. 
 
