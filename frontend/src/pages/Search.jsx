@@ -1,13 +1,23 @@
 ﻿import React, { useState } from "react";
 import "./Search.css";
 
+// --- Static option lists (swap these for API data / props as needed) ---
 const RAAG_OPTIONS = ["Yaman", "Bhairav", "Bhupali", "Bageshri", "Malkauns", "Kafi", "Todi", "Bhairavi"];
 const TAAL_OPTIONS = ["Teentaal", "Ektaal", "Jhaptaal", "Rupak", "Dadra", "Keherwa"];
 const VADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
 const SAMVADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
-const NOTATION_OPTIONS = ["Bhatkhande"];
+const NOTATION_OPTIONS = ["Bhatkhande", "Paluskar"];
+
+// --- Dummy results data - swap this for your real API/dataset response later ---
+const DUMMY_RESULTS = [
+  { id: 1, fileName: "Bhairav-1-168.xml", raag: "Bhairav", taal: "Tritaal", vadi: "D", samvadi: "R", thaat: "Bhairav", jaati: "Sampurna", pageNo: 168, year: 1923 },
+  { id: 2, fileName: "Bhairav-2-169.xml", raag: "Bhairav", taal: "Ektal", vadi: "D", samvadi: "R", thaat: "Bhairav", jaati: "Sampurna", pageNo: 169, year: 1923 },
+  { id: 3, fileName: "Bhairav-3-170.xml", raag: "Bhairav", taal: "Jhaptaal", vadi: "D", samvadi: "R", thaat: "Bhairav", jaati: "Sampurna", pageNo: 170, year: 1923 },
+  { id: 4, fileName: "Bhairav-4-171.xml", raag: "Bhairav", taal: "Rupak", vadi: "D", samvadi: "R", thaat: "Bhairav", jaati: "Sampurna", pageNo: 171, year: 1923 },
+  { id: 5, fileName: "Bhairav-5-172.xml", raag: "Bhairav", taal: "Tritaal", vadi: "D", samvadi: "R", thaat: "Bhairav", jaati: "Sampurna", pageNo: 172, year: 1923 },
+];
 
 function FilterSelect({ label, value, onChange, options }) {
   return (
@@ -26,6 +36,7 @@ function FilterSelect({ label, value, onChange, options }) {
 }
 
 export default function Search() {
+  const [currentPage, setCurrentPage] = useState(1);
   const [filters, setFilters] = useState({
     raag: "",
     taal: "",
@@ -167,6 +178,113 @@ export default function Search() {
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Search Results */}
+      <div className="results-card">
+        <div className="results-header">
+          <h2 className="results-title">
+            Search Results <span className="results-count">(42 compositions found)</span>
+          </h2>
+          <div className="results-actions">
+            <button className="results-btn">
+              <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 3v12" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              Export Results (CSV)
+            </button>
+            <button className="results-btn">
+              <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="3" width="7" height="18" rx="1" />
+                <rect x="14" y="3" width="7" height="18" rx="1" />
+              </svg>
+              Columns
+              <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="results-table-wrap">
+          <table className="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>File Name</th>
+                <th>Raag</th>
+                <th>Taal</th>
+                <th>Vadi</th>
+                <th>Samvadi</th>
+                <th>Thaat</th>
+                <th>Jaati</th>
+                <th>Page No.</th>
+                <th>Year</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DUMMY_RESULTS.map((row, idx) => (
+                <tr key={row.id}>
+                  <td>{idx + 1}</td>
+                  <td>{row.fileName}</td>
+                  <td>{row.raag}</td>
+                  <td>{row.taal}</td>
+                  <td>{row.vadi}</td>
+                  <td>{row.samvadi}</td>
+                  <td>{row.thaat}</td>
+                  <td>{row.jaati}</td>
+                  <td>{row.pageNo}</td>
+                  <td>{row.year}</td>
+                  <td>
+                    <div className="results-actions-cell">
+                      <button className="icon-btn view-btn" title="View">
+                        <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </button>
+                      <button className="icon-btn download-btn" title="Download">
+                        <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="results-footer">
+          <div className="pagination">
+            <button className="page-btn" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>
+              <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            {[1, 2, 3, 4, 5].map((p) => (
+              <button
+                key={p}
+                className={`page-btn ${p === currentPage ? "page-btn-active" : ""}`}
+                onClick={() => setCurrentPage(p)}
+              >
+                {p}
+              </button>
+            ))}
+            <button className="page-btn" onClick={() => setCurrentPage((p) => Math.min(5, p + 1))}>
+              <svg className="search-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+          <span className="results-showing">Showing 1 to 10 of 42 results</span>
         </div>
       </div>
     </div>
