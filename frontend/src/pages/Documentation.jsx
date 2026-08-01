@@ -1,7 +1,71 @@
+﻿import React, { useState } from "react";
+import "./Documentation.css";
+
+const TABS = [
+  "Overview",
+  "Data Structure",
+  "XML Schema",
+  "Notation Guide",
+  "Data Fields",
+  "Processing Pipeline",
+  "License & Citation",
+  "FAQ",
+];
+
+function BookIcon() {
+  return (
+    <svg className="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg className="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
+    </svg>
+  );
+}
+
 export default function Documentation() {
-    return(
-        <div>
-            Documentation
+  const [activeTab, setActiveTab] = useState("Overview");
+
+  return (
+    <div className="doc-page">
+      {/* Header */}
+      <div className="doc-header">
+        <div className="doc-header-left">
+          <BookIcon />
+          <div>
+            <h1 className="doc-title">Documentation</h1>
+            <p className="doc-subtitle">Complete guide to the Bhatkhande Hindustani Music Dataset</p>
+          </div>
         </div>
-    )
-};
+        <button className="doc-download-btn">
+          <DownloadIcon />
+          Download Documentation (PDF)
+        </button>
+      </div>
+
+      {/* Tabs */}
+      <div className="doc-tabs">
+        {TABS.map((tab) => (
+          <button
+            key={tab}
+            className={`doc-tab ${activeTab === tab ? "doc-tab-active" : ""}`}
+            onClick={() => setActiveTab(tab)}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
+
+      {/* Tab content goes here later */}
+    </div>
+  );
+}
+
