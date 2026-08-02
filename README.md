@@ -44,5 +44,3 @@ The application will usually be available at:
 ```
 http://localhost:5173
 ```
-
-Happy coding! 🎵
