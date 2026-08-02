@@ -6,15 +6,13 @@ import {
   FileText,
   BookOpen,
   CalendarDays,
-  Music2,
+  BadgeInfo,
+  Rows3,
+  Quote,
   FileBadge2,
   GraduationCap,
-  BadgeInfo,
-  LayoutGrid,
-  PenLine,
-  Rows3,
-  Workflow,
-  Quote,
+  Copy,
+  ChevronRight,
 } from "lucide-react";
 
 const overviewStats = [
@@ -36,53 +34,44 @@ const datasetSummary = [
 const namingExamples = ["Bhairav-1-168.xml", "Todi-5-142.xml", "Poorvi-12-185.xml"];
 
 const xmlItems = [
-  ["INFO", "Stores composition information including title, composer and metadata."],
-  ["TAAL", "Stores rhythmic cycle details."],
-  ["RAAG", "Stores melodic properties such as Arohana, Avarohana, Vadi and Samvadi."],
-  ["SHEET", "Contains complete Bhatkhande notation."],
+  ["INFO", "General information about the composition."],
+  ["TAAL", "Taal (rhythmic cycle) information."],
+  ["RAAG", "Raag details, including arohan, avarohan, vadi, etc."],
+  ["SHEET", "Swarlipi notation organized in lines, rows and columns."],
 ];
 
 const metadataRows = [
   ["RAAG_NAME", "Name of the Raag"],
-  ["THAAT", "Parent Thaat"],
-  ["AROHANA", "Ascending Notes"],
-  ["AVAROHANA", "Descending Notes"],
-  ["VADI", "Most Important Swar"],
-  ["SAMVADI", "Second Important Swar"],
-  ["PAKAD", "Characteristic Phrase"],
+  ["THAAT", "Thaat classification"],
+  ["AROHANA", "Ascending scale (Aroh)"],
+  ["AVAROHANA", "Descending scale (Avroh)"],
+  ["VADI", "Vadi (primary note)"],
+  ["SAMVADI", "Samvadi (secondary note)"],
+  ["JAATI", "Jaati (Sampurna / Audav / Shadav)"],
+  ["PAKAD", "Characteristic phrases"],
 ];
 
 const notationRows = [
-  ["S R G M", "Shuddh Swaras"],
-  ["r g d n", "Komal Swaras"],
-  ["M'", "Tivra Madhyam"],
-  ["|", "Measure Line"],
-  ["0", "Rest"],
-  ["( )", "Meend Ornament"],
+  ["s r g m p d n", "Swar (Notes)", "s r g m p d n"],
+  ["S' R' G' M' P' D' N'", "Taar Saptak (Upper)", "S' R' G' M' P' D' N'"],
+  ["s, r, g, m, p, d, n,", "Mandra Saptak (Lower)", "s, r, g, m, p, d, n,"],
+  ["-", "Sustain", "-"],
+  ["|", "Bar line (Matra end)", "p | d n"],
+  ["0 0 g m", "Rest / Khali", "0 0 g m"],
+  ["(g) m p", "Ornament / Meend", "(g) m p"],
+  ["sup", "Octave indicator", "g^"],
 ];
 
 const dataFields = [
-  ["ROW", "Notation Row"],
-  ["COLUMN", "Cell Position"],
-  ["SYMBOL", "Musical Symbol"],
-  ["TEXT", "Lyrics / Annotation"],
+  ["Note Sequence", "Ordered sequence of notes with octave information"],
+  ["Frequency Distribution", "Count of each note occurrence"],
+  ["Taal Alignment", "Notes mapped to matra positions"],
 ];
 
-const pipelineSteps = [
-  "Source Book",
-  "Manual Annotation",
-  "XML Encoding",
-  "Validation",
-  "XML Dataset",
-];
+const citationText = `Misra, C., & Chakraborty, A. (2024). Bhatkhande Hindustani Music Dataset: Symbolic Notation of Compositions from Kramik Pustak Malika. XIM University. [Dataset].
+https://github.com/cmisra/Sangeet`;
 
-const citationText = `Misra, Chandan et al.
-
-SANGEET:
-An XML Dataset for Hindustani
-Music Information Retrieval.
-
-CMMR 2023.`;
+const footerText = "This dataset is released for academic and research purposes.";
 
 function Card({ title, subtitle, children, className = "" }) {
   return (
@@ -103,16 +92,11 @@ export default function Overview() {
     <div className="overview-page">
       <section className="overview-hero">
         <div className="overview-hero-copy">
-          <span className="overview-kicker">Documentation</span>
-          <h2>1. Overview</h2>
+          <span className="overview-kicker">1. Overview</span>
+          <h2>Bhatkhande Dataset</h2>
           <p>
             The Bhatkhande Dataset is a collection of Hindustani music compositions transcribed in the notation system of Pt. Vishnu Narayan Bhatkhande from the book series <strong>"Kramik Pustak Malika"</strong>.
           </p>
-        </div>
-
-        <div className="overview-hero-chip">
-          <Music2 size={18} />
-          <span>Hindustani Music Dataset</span>
         </div>
       </section>
 
@@ -134,7 +118,7 @@ export default function Overview() {
         })}
       </section>
 
-      <section className="overview-row overview-row-3">
+      <section className="overview-row overview-row-3 overview-summary-grid">
         <Card title="Dataset Contents" subtitle="A quick summary of the archive">
           <dl className="overview-table-list">
             {datasetSummary.map(([label, value]) => (
@@ -212,8 +196,8 @@ export default function Overview() {
           </div>
         </Card>
 
-        <Card title="3. Raag Metadata" subtitle="Primary musical attributes captured in the XML">
-          <table className="overview-data-table">
+        <Card title="3. Raag Metadata (RAAG Section)" subtitle="Raag section contains the following elements:">
+          <table className="overview-data-table overview-data-table-with-example">
             <tbody>
               {metadataRows.map(([field, description]) => (
                 <tr key={field}>
@@ -226,12 +210,13 @@ export default function Overview() {
         </Card>
 
         <Card title="4. Notation Guide" subtitle="Symbols used in the notation layer">
-          <table className="overview-data-table">
+          <table className="overview-data-table overview-data-table-with-example">
             <tbody>
-              {notationRows.map(([symbol, meaning]) => (
+              {notationRows.map(([symbol, meaning, example]) => (
                 <tr key={symbol}>
                   <td>{symbol}</td>
                   <td>{meaning}</td>
+                  <td>{example}</td>
                 </tr>
               ))}
             </tbody>
@@ -254,32 +239,22 @@ export default function Overview() {
           </div>
         </Card>
 
-        <Card title="6. Processing Pipeline" subtitle="From source book to structured dataset">
-          <div className="overview-pipeline">
-            {pipelineSteps.map((step, index) => (
-              <React.Fragment key={step}>
-                <div className="overview-pipeline-step">
-                  <Workflow size={16} />
-                  <span>{step}</span>
-                </div>
-                {index < pipelineSteps.length - 1 ? <div className="overview-pipeline-arrow">↓</div> : null}
-              </React.Fragment>
-            ))}
+        <Card title="6. How to Cite" subtitle="If you use this dataset in your research, please cite as:">
+          <div className="overview-cite-box">
+            <p>{citationText}</p>
+            <button type="button" className="overview-copy-btn" aria-label="Copy citation">
+              <Copy size={14} />
+              Copy
+            </button>
           </div>
         </Card>
       </section>
 
-      <Card title="7. License & Citation" subtitle="Use the dataset with attribution">
-        <div className="overview-citation-grid">
-          <div className="overview-citation-box">
-            <p>If you use this dataset in your research, please cite the following paper.</p>
-            <pre>{citationText}</pre>
-          </div>
-
-          <div className="overview-license-box">
-            <span className="overview-license-badge">CC BY-NC 4.0</span>
-            <p>Attribution required. Commercial use is governed by the project’s published terms.</p>
-          </div>
+      <Card title="7. License" subtitle="This dataset is released for academic and research purposes.">
+        <div className="overview-license-box">
+          <span className="overview-license-badge">CC BY-NC 4.0</span>
+          <p>Attribution-NonCommercial 4.0 International</p>
+          <div className="overview-license-note">{footerText}</div>
         </div>
       </Card>
     </div>
