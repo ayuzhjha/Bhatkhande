@@ -392,10 +392,10 @@ function LicenseCitationSection() {
           <p className="lic-terms-label">This license allows you to:</p>
           <ul className="lic-list">
             <li>
-              <strong>Share</strong> â€” copy and redistribute the material in any medium or format
+              <strong>Share</strong> - copy and redistribute the material in any medium or format
             </li>
             <li>
-              <strong>Adapt</strong> â€” remix, transform, and build upon the material for any purpose,
+              <strong>Adapt</strong> - remix, transform, and build upon the material for any purpose,
               even commercially.
             </li>
           </ul>
@@ -403,7 +403,7 @@ function LicenseCitationSection() {
           <p className="lic-terms-label">Under the following terms:</p>
           <ul className="lic-list">
             <li>
-              <strong>Attribution</strong> â€” You must give appropriate credit, provide a link to the
+              <strong>Attribution</strong> - You must give appropriate credit, provide a link to the
               license, and indicate if changes were made. You may do so in any reasonable manner, but
               not in any way that suggests the licensor endorses you or your use.
             </li>
