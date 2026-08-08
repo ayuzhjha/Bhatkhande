@@ -91,16 +91,15 @@ export default function Analytics({ composition, onClose }) {
     [composition]
   );
 
-  const series = useMemo(() => {
-    if (!composition?.frequency) return [];
-    return notes.map((note, idx) => ({
-      id: note,
-      label: note,
-      stack: "frequency",
-      color: NOTE_COLORS[note] || FALLBACK_COLOR,
-      data: notes.map((_, i) => (i === idx ? composition.frequency[note] : null)),
-    }));
-  }, [composition, notes]);
+  const frequencyValues = useMemo(
+    () => notes.map((note) => composition?.frequency?.[note] ?? 0),
+    [composition, notes]
+  );
+
+  const noteColors = useMemo(
+    () => notes.map((note) => NOTE_COLORS[note] || FALLBACK_COLOR),
+    [notes]
+  );
 
   const sequenceText = useMemo(() => {
     if (!composition?.noteSequence) return "";
@@ -230,8 +229,13 @@ export default function Analytics({ composition, onClose }) {
               <div className="frequency-chart">
                 <BarChart
                   height={320}
-                  series={series}
-                  xAxis={[{ data: notes, scaleType: "band", label: "Notes" }]}
+                  series={[{ data: frequencyValues, label: "Frequency" }]}
+                  xAxis={[{
+                    data: notes,
+                    scaleType: "band",
+                    label: "Notes",
+                    colorMap: { type: "ordinal", colors: noteColors },
+                  }]}
                   yAxis={[{ label: "Frequency" }]}
                   barLabel="value"
                   grid={{ horizontal: true }}
