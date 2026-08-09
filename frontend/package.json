@@ -12,7 +12,11 @@
     "vite": "^8.1.1"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.3.1",
+    "@mui/x-charts": "^9.11.1",
     "lucide-react": "^1.27.0",
-    "react-router-dom": "^7.18.1"
+    "react-router-dom": "^7.18.2"
   }
 }

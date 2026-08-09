@@ -1,9 +1,10 @@
 ﻿import React, { useState } from "react";
 import "./Documentation.css";
 
-import { HelpCircle, Scale } from "lucide-react";
+import { HelpCircle, Scale, Settings } from "lucide-react";
 
 import Overview from "./DocumentationComponents/Overview";
+import ProcessingPipeline from "./DocumentationComponents/ProcessingPipeline";
 import Faq from "./DocumentationComponents/Faq";
 import LicenseAndCitation from "./DocumentationComponents/LicenseandCitation";
 
@@ -55,7 +56,7 @@ function DownloadIcon() {
 
 export default function Documentation() {
   const [activeTab, setActiveTab] = useState("Overview");
-
+  const isPipeline = activeTab === "Processing Pipeline";
   const isFaq = activeTab === "FAQ";
   const isLicense = activeTab === "License & Citation";
 
@@ -69,6 +70,8 @@ export default function Documentation() {
             <HelpCircle className="doc-icon" color="#2563eb" />
           ) : isLicense ? (
             <Scale className="doc-icon" color="#2563eb" />
+          ) : isPipeline ? (
+            <Settings className="doc-icon" color="#2563eb" />
           ) : (
             <BookIcon />
           )}
@@ -79,6 +82,8 @@ export default function Documentation() {
                 ? "Frequently Asked Questions (FAQ)"
                 : isLicense
                 ? "License & Citation"
+                : isPipeline
+                ? "Processing Pipeline"
                 : "Documentation"}
             </h1>
 
@@ -87,6 +92,8 @@ export default function Documentation() {
                 ? "Find answers to common questions about the Bhatkhande Dataset."
                 : isLicense
                 ? "Information about the usage license of this dataset and how to cite it in your work."
+                : isPipeline
+                ? "Step-by-step pipeline for creating and processing the Bhatkhande Music Dataset"
                 : "Complete guide to the Bhatkhande Hindustani Music Dataset"}
             </p>
           </div>
@@ -99,6 +106,8 @@ export default function Documentation() {
             ? "Download FAQ (PDF)"
             : isLicense
             ? "Download License (TXT)"
+            : isPipeline
+            ? "Download Pipeline Overview (PDF)"
             : "Download Documentation (PDF)"}
         </button>
       </div>
@@ -119,9 +128,12 @@ export default function Documentation() {
 
       {activeTab === "Overview" && <Overview />}
 
+      {activeTab === "Processing Pipeline" && <ProcessingPipeline />}
+
       {activeTab === "FAQ" && <Faq />}
 
       {activeTab === "License & Citation" && <LicenseAndCitation />}
     </div>
   );
-} 
+}
+
