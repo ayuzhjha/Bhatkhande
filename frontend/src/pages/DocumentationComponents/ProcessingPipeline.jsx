@@ -11,7 +11,7 @@ import {
   Database,
   Download,
   ChevronDown,
-  ArrowRight,
+  ChevronRight,
   CheckCircle2,
   Edit3,
   FileCode2,
@@ -136,20 +136,21 @@ export default function ProcessingPipeline() {
         <div className="pl-flow">
           {pipelineSteps.map((step, index) => {
             const Icon = step.icon;
+            const isLast = index === pipelineSteps.length - 1;
             return (
-              <React.Fragment key={step.id}>
-                <article className={`pl-flow-card tone-${step.tone}`}>
-                  <div className="pl-flow-top">
-                    <span className={`pl-step-badge tone-${step.tone}`}>{step.id}</span>
-                    <Icon size={22} className="pl-flow-icon" />
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.shortDesc}</p>
-                </article>
-                {index < pipelineSteps.length - 1 && (
-                  <ArrowRight className="pl-flow-arrow" size={18} />
+              <article key={step.id} className={`pl-flow-card tone-${step.tone}`}>
+                <div className="pl-flow-top">
+                  <span className={`pl-step-badge tone-${step.tone}`}>{step.id}</span>
+                  <Icon size={22} className="pl-flow-icon" />
+                </div>
+                <h3>{step.title}</h3>
+                <p>{step.shortDesc}</p>
+                {!isLast && (
+                  <span className="pl-flow-connector">
+                    <ChevronRight size={12} />
+                  </span>
                 )}
-              </React.Fragment>
+              </article>
             );
           })}
         </div>
@@ -233,4 +234,3 @@ export default function ProcessingPipeline() {
     </div>
   );
 }
-

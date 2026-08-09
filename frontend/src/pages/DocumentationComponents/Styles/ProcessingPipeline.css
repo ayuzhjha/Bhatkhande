@@ -34,16 +34,15 @@
 /* Top flow strip */
 
 .pl-flow {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
   align-items: stretch;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
 }
 
 .pl-flow-card {
-  flex: 1 1 160px;
-  min-width: 150px;
+  position: relative;
+  min-width: 0;
   border-radius: 14px;
   border: 1px solid #e2e8f0;
   background: #f8fafc;
@@ -75,10 +74,20 @@
   line-height: 1.5;
 }
 
-.pl-flow-arrow {
-  align-self: center;
+.pl-flow-connector {
+  position: absolute;
+  top: 50%;
+  right: -9px;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
   color: #cbd5e1;
-  flex-shrink: 0;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  z-index: 1;
 }
 
 .pl-step-badge {
@@ -140,6 +149,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   background: #fff;
+  flex-wrap: wrap;
 }
 
 .pl-step-title {
@@ -157,6 +167,7 @@
 
 .pl-step-desc {
   flex: 1;
+  min-width: 160px;
   margin: 0;
   font-size: 12.5px;
   color: #475569;
@@ -192,6 +203,7 @@
   padding: 12px;
   border-radius: 12px;
   margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 
 .pl-io-block:last-child {
@@ -206,6 +218,11 @@
 .pl-io-outputs {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
+}
+
+.pl-io-copy {
+  min-width: 0;
+  flex: 1;
 }
 
 .pl-io-copy h3 {
@@ -298,12 +315,11 @@
 }
 
 @media (max-width: 720px) {
-  .pl-flow {
-    flex-wrap: wrap;
-  }
-
-  .pl-flow-arrow {
+  .pl-flow-connector {
     display: none;
   }
-}
 
+  .pl-step-title {
+    width: auto;
+  }
+}
