@@ -1,0 +1,35 @@
+.page-range-card {
+  min-width: 0;
+
+  padding: 9px 10px 8px;
+
+  background: #ffffff;
+  border: 1px solid #e2e7ee;
+  border-radius: 7px;
+
+  overflow: hidden;
+
+  box-shadow: 0 1px 2px rgba(22, 44, 72, 0.025);
+}
+
+.page-range-card h2 {
+  margin: 0;
+
+  color: #28374b;
+  font-size: 9.5px;
+  font-weight: 750;
+}
+
+.page-range-meta {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0 6px;
+
+  color: #758196;
+  font-size: 7.5px;
+}
+
+.page-range-meta b {
+  color: #536176;
+}
