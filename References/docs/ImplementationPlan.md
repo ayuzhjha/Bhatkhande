@@ -12,15 +12,16 @@ for icons : https://lucide.dev/icons
 
 ## pages :
  
-1. dashboard 
-2. document
-3. raagsearch
-4. searchpage
-5. statistics
+1. dashboard (done)
+2. document (ongoing)
+3. raagsearch (ongoing)
+4. searchpage (done)
+5. statistics (ongoing)
 
 ## components : 
 
 1. navbar 
 2. side nav 
-3. 
+
+
 
