@@ -1,0 +1,128 @@
+.composition-charts {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1.45fr;
+  gap: 8px;
+}
+
+.composition-chart-card {
+  position: relative;
+
+  min-width: 0;
+  min-height: 280px;
+
+  padding: 9px 10px 8px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #e2e7ee;
+  border-radius: 7px;
+
+  box-shadow: 0 1px 2px rgba(22, 44, 72, 0.025);
+}
+
+.composition-chart-card h2 {
+  margin: 0;
+
+  color: #28374b;
+  font-size: 9.5px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.raag-chart-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 250px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raag-total {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  pointer-events: none;
+}
+
+.raag-total strong {
+  color: #26354a;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.raag-total span {
+  margin-top: 3px;
+
+  color: #7b8798;
+  font-size: 8px;
+}
+
+.raag-legend {
+  position: absolute;
+
+  top: 77px;
+  right: 4px;
+
+  width: 88px;
+}
+
+.raag-legend-row {
+  display: grid;
+  grid-template-columns: 8px 1fr auto;
+
+  align-items: center;
+
+  gap: 5px;
+
+  margin-bottom: 9px;
+
+  font-size: 8.5px;
+}
+
+.raag-legend-row i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.raag-legend-row span {
+  color: #536174;
+}
+
+.raag-legend-row b {
+  color: #26354a;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .composition-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .composition-taal-card {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 700px) {
+  .composition-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .composition-taal-card {
+    grid-column: auto;
+  }
+}
