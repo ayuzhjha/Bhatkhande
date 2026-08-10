@@ -2,12 +2,12 @@ import React from "react";
 import { Download, KeyboardArrowDown } from "@mui/icons-material";
 import "./statistics.css";
 
-import StatCards from "../components/statisticsComponents/StatCards";
-import CompositionCharts from "../components/statisticsComponents/CompositionCharts";
-import SummaryTables from "../components/statisticsComponents/SummaryTables";
-import FrequencyChart from "../components/statisticsComponents/FrequencyChart";
-import PageRangeChart from "../components/statisticsComponents/PageRangeChart";
-import DataQuality from "../components/statisticsComponents/DataQuality";
+import StatCards from "./statisticsComponents/StatCards";
+import CompositionCharts from "./statisticsComponents/CompositionCharts";
+import SummaryTables from "./statisticsComponents/SummaryTables";
+import FrequencyChart from "./statisticsComponents/FrequencyChart";
+import PageRangeChart from "./statisticsComponents/PageRangeChart";
+import DataQuality from "./statisticsComponents/DataQuality";
 
 const Statistics = () => {
   return (
