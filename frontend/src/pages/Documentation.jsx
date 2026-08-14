@@ -8,6 +8,7 @@ import ProcessingPipeline from "./DocumentationComponents/ProcessingPipeline";
 import Faq from "./DocumentationComponents/Faq";
 import LicenseAndCitation from "./DocumentationComponents/LicenseandCitation";
 import Datastructure from "./DocumentationComponents/Datastructure";
+import DataField from "./DocumentationComponents/DataField";
 
 const TABS = [
   "Overview",
@@ -135,6 +136,8 @@ export default function Documentation() {
       {activeTab === "Overview" && <Overview />}
 
       {activeTab === "Data Structure" && <Datastructure />}
+
+      {activeTab === "Data Fields" && <DataField />}
 
       {activeTab === "Processing Pipeline" && <ProcessingPipeline />}
 
