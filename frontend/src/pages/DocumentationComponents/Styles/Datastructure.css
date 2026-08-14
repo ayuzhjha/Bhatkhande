@@ -1,0 +1,837 @@
+/* =========================================================
+   DATA STRUCTURES PAGE
+========================================================= */
+
+.data-structure-page {
+  width: 100%;
+  min-height: 100%;
+  background: #f5f7fa;
+  color: #172238;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.ds-page-header {
+  min-height: 125px;
+
+  padding: 28px 28px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #dce2ea;
+}
+
+
+.ds-title-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+
+.ds-layers-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #172b49;
+}
+
+
+.ds-title-area h1 {
+  margin: 0;
+
+  font-size: 28px;
+  line-height: 1.2;
+
+  font-weight: 750;
+
+  letter-spacing: -0.5px;
+
+  color: #172238;
+}
+
+
+.ds-title-area p {
+  margin: 7px 0 0;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+  color: #596b83;
+}
+
+
+.download-schema {
+  min-height: 45px;
+
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  border: 1px solid #d3dbe5;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #17253b;
+
+  font-size: 14px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+
+.download-schema:hover {
+  background: #f7f9fc;
+}
+
+
+/* =========================================================
+   TABS
+========================================================= */
+
+.ds-tabs {
+  height: 58px;
+
+  padding: 0 28px;
+
+  display: flex;
+  align-items: stretch;
+
+  gap: 34px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #dce2ea;
+
+  overflow-x: auto;
+}
+
+
+.ds-tabs button {
+  position: relative;
+
+  flex-shrink: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #40516a;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.ds-tabs button.active {
+  color: #0867e8;
+}
+
+
+.ds-tabs button.active::after {
+  content: "";
+
+  position: absolute;
+
+  left: -15px;
+  right: -15px;
+  bottom: -1px;
+
+  height: 3px;
+
+  background: #0874ed;
+
+  border-radius: 3px 3px 0 0;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.ds-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(350px, 1fr)
+    minmax(450px, 1.15fr)
+    minmax(410px, 1fr);
+
+  gap: 12px;
+
+  padding: 12px 18px 24px;
+
+  align-items: start;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.ds-card {
+  background: #ffffff;
+
+  border: 1px solid #dce3eb;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 1px 2px rgba(20, 32, 48, 0.03);
+}
+
+
+.ds-card-header {
+  padding: 21px 16px 15px;
+}
+
+
+.ds-card-header h2 {
+  margin: 0;
+
+  color: #162640;
+
+  font-size: 23px;
+  font-weight: 750;
+
+  letter-spacing: -0.3px;
+}
+
+
+.ds-card-header p {
+  margin: 7px 0 0;
+
+  color: #596b83;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   XML TREE
+========================================================= */
+
+.tree-card {
+  min-height: 760px;
+}
+
+
+.xml-tree {
+  min-height: 650px;
+
+  padding: 5px 16px 16px;
+
+  font-size: 14px;
+
+  color: #2c3c52;
+}
+
+
+.tree-node {
+  position: relative;
+}
+
+
+.tree-row {
+  min-height: 31px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 4px 7px;
+
+  border-radius: 5px;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+
+.tree-row:hover {
+  background: #f2f6fb;
+}
+
+
+.tree-row svg {
+  flex-shrink: 0;
+
+  color: #0874cf;
+
+  width: 16px;
+  height: 16px;
+}
+
+
+.tree-row > svg:first-child {
+  color: #66778d;
+
+  width: 15px;
+  height: 15px;
+}
+
+
+.tree-space {
+  width: 15px;
+  min-width: 15px;
+}
+
+
+.tree-children {
+  margin-left: 16px;
+
+  padding-left: 12px;
+
+  border-left: 1px solid #9edfc9;
+}
+
+
+.tree-leaf {
+  color: #304056;
+}
+
+
+.tree-leaf.selected {
+  background: #e8f3ff;
+
+  color: #086bdc;
+
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   TREE ACTIONS
+========================================================= */
+
+.tree-actions {
+  height: 65px;
+
+  padding: 12px 16px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 30px;
+
+  border-top: 1px solid #e6eaf0;
+}
+
+
+.tree-actions button {
+  height: 38px;
+
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  border: 1px solid #d3dce7;
+
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #0766d8;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+
+.tree-actions button:last-child {
+  color: #26364a;
+}
+
+
+/* =========================================================
+   ELEMENT DETAILS
+========================================================= */
+
+.element-details {
+  padding: 4px 16px 22px;
+}
+
+
+.element-name {
+  margin-bottom: 18px;
+
+  padding: 15px;
+
+  border: 1px solid #d5ebe4;
+
+  border-radius: 7px;
+
+  background: #effaf7;
+
+  color: #116c5e;
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+
+.detail-row {
+  display: grid;
+
+  grid-template-columns: 155px 1fr;
+
+  min-height: 39px;
+
+  font-size: 14px;
+}
+
+
+.detail-label {
+  color: #1c2d43;
+
+  font-weight: 700;
+}
+
+
+.detail-value {
+  color: #3d4d62;
+
+  line-height: 1.55;
+}
+
+
+.notation {
+  color: #0873d8;
+
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   SUB HEADINGS
+========================================================= */
+
+.sub-heading {
+  margin: 24px 0 11px;
+
+  color: #172840;
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   CHILD TABLE
+========================================================= */
+
+.child-table {
+  border: 1px solid #dce2e9;
+
+  border-radius: 7px;
+
+  overflow: hidden;
+}
+
+
+.child-table-header {
+  min-height: 42px;
+
+  display: grid;
+
+  grid-template-columns:
+    1.2fr
+    .8fr
+    .8fr
+    1.6fr;
+
+  align-items: center;
+
+  padding: 0 12px;
+
+  background: #fafbfd;
+
+  border-bottom: 1px solid #dce2e9;
+
+  color: #26364b;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+.child-table-empty {
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #4d5c6f;
+
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   PARENT HIERARCHY
+========================================================= */
+
+.parent-hierarchy {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  flex-wrap: wrap;
+}
+
+
+.parent-hierarchy span {
+  padding: 7px 11px;
+
+  border: 1px solid #d4e9e4;
+
+  border-radius: 6px;
+
+  background: #f2faf8;
+
+  color: #167262;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+
+.parent-hierarchy svg {
+  color: #758398;
+}
+
+
+/* =========================================================
+   RELATED ELEMENTS
+========================================================= */
+
+.related-elements {
+  margin: 0;
+
+  padding-left: 22px;
+
+  color: #075ec4;
+
+  font-size: 14px;
+
+  line-height: 2;
+}
+
+
+.related-elements li {
+  padding-left: 3px;
+}
+
+
+/* =========================================================
+   RIGHT COLUMN
+========================================================= */
+
+.ds-right-column {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+/* =========================================================
+   XML CODE
+========================================================= */
+
+.xml-code {
+  position: relative;
+
+  margin: 0 16px 16px;
+
+  min-height: 430px;
+
+  border: 1px solid #dce2e8;
+
+  border-radius: 7px;
+
+  background: #fbfcfd;
+
+  overflow: hidden;
+}
+
+
+.xml-code pre {
+  margin: 0;
+
+  padding: 17px 18px;
+
+  overflow-x: auto;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    Menlo,
+    monospace;
+
+  font-size: 13px;
+
+  line-height: 1.85;
+
+  color: #26374c;
+}
+
+
+.xml-line {
+  white-space: pre;
+}
+
+
+.xml-tag {
+  color: #00886d;
+}
+
+
+.xml-value {
+  color: #24374e;
+}
+
+
+.copy-xml {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: #718096;
+
+  cursor: pointer;
+
+  z-index: 2;
+}
+
+
+.copy-xml:hover {
+  background: #edf1f5;
+}
+
+
+/* =========================================================
+   SCHEMA INFORMATION
+========================================================= */
+
+.schema-card {
+  padding-bottom: 10px;
+}
+
+
+.schema-info {
+  padding: 2px 16px 14px;
+}
+
+
+.schema-row {
+  min-height: 38px;
+
+  display: grid;
+
+  grid-template-columns: 1.2fr 1fr;
+
+  align-items: center;
+
+  font-size: 14px;
+}
+
+
+.schema-row span {
+  color: #28384e;
+}
+
+
+.schema-row strong {
+  color: #34445a;
+
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   VALIDATION MESSAGE
+========================================================= */
+
+.validation-box {
+  min-height: 76px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  padding: 15px 16px;
+
+  border: 1px solid #c7dcf5;
+
+  border-radius: 7px;
+
+  background: #eff7ff;
+
+  color: #38516f;
+}
+
+
+.validation-icon {
+  width: 21px;
+  height: 21px;
+
+  flex: 0 0 21px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #0672dd;
+}
+
+
+.validation-box p {
+  margin: 0;
+
+  font-size: 14px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1400px) {
+
+  .ds-content {
+    grid-template-columns:
+      minmax(320px, 1fr)
+      minmax(400px, 1.1fr)
+      minmax(370px, 1fr);
+  }
+
+}
+
+
+@media (max-width: 1200px) {
+
+  .ds-content {
+    grid-template-columns:
+      minmax(320px, 1fr)
+      minmax(420px, 1fr);
+  }
+
+  .ds-right-column {
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+}
+
+
+@media (max-width: 900px) {
+
+  .ds-content {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-right-column {
+    grid-column: auto;
+
+    display: flex;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .ds-page-header {
+    padding: 20px;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .ds-title-area h1 {
+    font-size: 24px;
+  }
+
+  .ds-title-area p {
+    font-size: 14px;
+  }
+
+  .download-schema {
+    font-size: 0;
+
+    padding: 0 12px;
+  }
+
+  .ds-tabs {
+    padding: 0 15px;
+
+    gap: 22px;
+  }
+
+  .ds-content {
+    padding: 8px;
+  }
+
+}

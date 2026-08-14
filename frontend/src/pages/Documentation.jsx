@@ -7,6 +7,8 @@ import Overview from "./DocumentationComponents/Overview";
 import ProcessingPipeline from "./DocumentationComponents/ProcessingPipeline";
 import Faq from "./DocumentationComponents/Faq";
 import LicenseAndCitation from "./DocumentationComponents/LicenseandCitation";
+import Datastructure from "./DocumentationComponents/Datastructure";
+import DataField from "./DocumentationComponents/DataField";
 
 const TABS = [
   "Overview",
@@ -59,6 +61,7 @@ export default function Documentation() {
   const isPipeline = activeTab === "Processing Pipeline";
   const isFaq = activeTab === "FAQ";
   const isLicense = activeTab === "License & Citation";
+  const isDataStructure = activeTab === "Data Structure";
 
   return (
     <div className="doc-page">
@@ -84,6 +87,8 @@ export default function Documentation() {
                 ? "License & Citation"
                 : isPipeline
                 ? "Processing Pipeline"
+                : isDataStructure
+                ? "Data Structure"
                 : "Documentation"}
             </h1>
 
@@ -94,6 +99,8 @@ export default function Documentation() {
                 ? "Information about the usage license of this dataset and how to cite it in your work."
                 : isPipeline
                 ? "Step-by-step pipeline for creating and processing the Bhatkhande Music Dataset"
+                : isDataStructure
+                ? "Visual overview of the XML structure and metadata used throughout the dataset."
                 : "Complete guide to the Bhatkhande Hindustani Music Dataset"}
             </p>
           </div>
@@ -127,6 +134,10 @@ export default function Documentation() {
       </div>
 
       {activeTab === "Overview" && <Overview />}
+
+      {activeTab === "Data Structure" && <Datastructure />}
+
+      {activeTab === "Data Fields" && <DataField />}
 
       {activeTab === "Processing Pipeline" && <ProcessingPipeline />}
 
