@@ -169,3 +169,146 @@ nav {
 .main-content.collapsed {
     margin-left: 72px;
 }
+
+/* About */
+
+.dataset-summary {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 12px;
+
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 7px;
+
+  background: ;
+
+  color: #ffffff;
+
+  font-family: inherit;
+}
+
+/* ---------- Title ---------- */
+
+.dataset-summary-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  color: #dbeafe;
+
+  margin-bottom: 12px;
+}
+
+/* ---------- Total ---------- */
+
+.dataset-total {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 12px;
+}
+
+.dataset-total span {
+  font-size: 12px;
+  color: #b7c5d8;
+
+  margin-bottom: 3px;
+}
+
+.dataset-total strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ---------- Raags ---------- */
+
+.dataset-raags {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.dataset-raag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  font-size: 13px;
+}
+
+.dataset-raag-name {
+  font-weight: 500;
+}
+
+.dataset-raag-value {
+  color: #f1f5f9;
+  font-weight: 500;
+}
+
+/* ---------- Divider ---------- */
+
+.dataset-divider {
+  height: 1px;
+
+  margin: 12px 0 10px;
+
+  background: rgba(148, 163, 184, 0.15);
+}
+
+/* ---------- Source ---------- */
+
+.dataset-source {
+  margin-bottom: 12px;
+}
+
+.dataset-source-title {
+  font-size: 13px;
+  color: #cbd5e1;
+
+  margin-bottom: 5px;
+}
+
+.dataset-source-text {
+  font-size: 12px;
+  line-height: 1.6;
+
+  color: #aebdce;
+}
+
+/* ---------- GitHub ---------- */
+
+.dataset-github {
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 6px 8px;
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 3px;
+
+  color: #e2e8f0;
+  text-decoration: none;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dataset-github:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.github-icon {
+  font-size: 27px;
+}
