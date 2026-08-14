@@ -11,6 +11,11 @@
   box-sizing: border-box;
 }
 
+.navbar-logo {
+  height: 30px;
+  width: auto;
+}
+
 .navbar {
   display: flex;
   align-items: center;

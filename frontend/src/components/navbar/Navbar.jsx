@@ -1,6 +1,7 @@
 import "./Navbar.css";
 import { CircleQuestionMark, Info, Music, Menu, Logs } from "lucide-react";
 import { useEffect } from "react";
+import logo from "/public/lgo.png";
 
 export default function Navbar({ isOpen, setIsOpen }) {
   const showMenu = () => {
@@ -31,10 +32,12 @@ export default function Navbar({ isOpen, setIsOpen }) {
           {isOpen ? <Logs /> : <Menu />}
         </div>
 
-        <h2>
+        {/* <h2>
           <Music />
           Bhatkhande Dataset Downloader
-        </h2>
+        </h2> */}
+
+        <img src={logo} alt="Logo" className="navbar-logo" /> 
       </div>
       <div className="navbar-right">
         <button>
