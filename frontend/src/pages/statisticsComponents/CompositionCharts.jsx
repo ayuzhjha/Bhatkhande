@@ -56,42 +56,47 @@ const CompositionCharts = () => {
 
       {/* RAAG */}
       <ChartCard title="Compositions per Raag">
-        <div className="raag-chart-wrapper">
-          <PieChart
-            width={230}
-            height={230}
-            series={[
-              {
-                data: raagData,
-                innerRadius: 45,
-                outerRadius: 90,
-                paddingAngle: 1,
-                cornerRadius: 2,
-              },
-            ]}
-            slotProps={{
-              legend: {
-                hidden: true,
-              },
-            }}
-          />
+  <div className="raag-chart-wrapper">
 
-          <div className="raag-total">
-            <strong>116</strong>
-            <span>Total</span>
-          </div>
+    <div className="raag-chart">
+      <PieChart
+        width={230}
+        height={230}
+        series={[
+          {
+            data: raagData,
+            innerRadius: 45,
+            outerRadius: 90,
+            paddingAngle: 1,
+            cornerRadius: 2,
+          },
+        ]}
+        
+        slotProps={{
+          legend: {
+            hidden: true,
+          },
+        }}
+      />
 
-          <div className="raag-legend">
-            {raagData.map((item) => (
-              <div className="raag-legend-row" key={item.label}>
-                <i style={{ backgroundColor: item.color }} />
-                <span>{item.label}</span>
-                <b>{item.value}</b>
-              </div>
-            ))}
-          </div>
+      <div className="raag-total">
+        <strong>116</strong>
+        <span>Total</span>
+      </div>
+    </div>
+
+    {/* <div className="raag-legend">
+      {raagData.map((item) => (
+        <div className="raag-legend-row" key={item.label}>
+          <i style={{ backgroundColor: item.color }} />
+          <span>{item.label}</span>
+          <b>{item.value}</b>
         </div>
-      </ChartCard>
+      ))}
+    </div> */}
+
+  </div>
+</ChartCard>
 
       {/* TAAL */}
       <ChartCard

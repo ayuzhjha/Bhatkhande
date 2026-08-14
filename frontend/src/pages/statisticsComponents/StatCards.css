@@ -6,7 +6,7 @@
 }
 
 .statistics-card {
-  min-height: 65px;
+  min-height: 75px;
 
   display: flex;
   align-items: center;
@@ -15,10 +15,14 @@
   padding: 10px;
 
   background: #ffffff;
-  border: 1px solid #e2e7ee;
+  border: 1px solid #a8a9ab;
   border-radius: 7px;
 
   box-shadow: 0 1px 2px rgba(22, 44, 72, 0.025);
+}
+
+.statistics-card:hover {
+  transform: scale(1.02);
 }
 
 .statistics-card-icon {
@@ -33,8 +37,8 @@
 }
 
 .statistics-card-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 27px;
+  height: 27px;
 }
 
 .statistics-card-icon.blue {
@@ -69,8 +73,8 @@
 .statistics-card-content span {
   display: block;
 
-  color: #617086;
-  font-size: 8.5px;
+  color: #45474a;
+  font-size: 11.5px;
   line-height: 1.2;
 }
 
@@ -80,8 +84,8 @@
   margin: 2px 0;
 
   color: #1e2c40;
-  font-size: 15px;
-  font-weight: 750;
+  font-size: 16px;
+  font-weight: 950;
   line-height: 1.1;
 }
 
@@ -91,7 +95,7 @@
   overflow: hidden;
 
   color: #617086;
-  font-size: 8.5px;
+  font-size: 11px;
 
   white-space: nowrap;
   text-overflow: ellipsis;

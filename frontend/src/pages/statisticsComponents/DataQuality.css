@@ -14,7 +14,7 @@
   margin: 0;
 
   color: #28374b;
-  font-size: 9.5px;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -46,8 +46,8 @@
 }
 
 .quality-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 27px;
+  height: 27px;
 }
 
 .quality-icon.success {
@@ -68,7 +68,7 @@
 
 .quality-content strong {
   color: #47566b;
-  font-size: 7.8px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -76,12 +76,12 @@
   margin-top: 1px;
 
   color: #7a8798;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .quality-content b {
   color: #526176;
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 500;
 }
 
