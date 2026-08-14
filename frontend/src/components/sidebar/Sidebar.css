@@ -175,6 +175,7 @@ nav {
 .dataset-summary {
   width: 100%;
   box-sizing: border-box;
+  margin-top: 12px;
 
   padding: 14px 12px;
 
