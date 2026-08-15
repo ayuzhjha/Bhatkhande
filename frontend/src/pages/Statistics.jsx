@@ -1,6 +1,6 @@
 import React from "react";
 import { Download, KeyboardArrowDown } from "@mui/icons-material";
-import "./statistics.css";
+import "./Statistics.css";
 
 import StatCards from "./statisticsComponents/StatCards";
 import CompositionCharts from "./statisticsComponents/CompositionCharts";
