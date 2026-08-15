@@ -66,7 +66,7 @@ const CompositionCharts = () => {
           {
             data: raagData,
             innerRadius: 45,
-            outerRadius: 90,
+            outerRadius: 105,
             paddingAngle: 1,
             cornerRadius: 2,
           },
@@ -110,7 +110,7 @@ const CompositionCharts = () => {
               scaleType: "band",
               data: taalData.map((item) => item[0]),
               tickLabelStyle: {
-                fontSize: 9,
+                fontSize: 12,
               },
             },
           ]}
@@ -120,7 +120,7 @@ const CompositionCharts = () => {
               max: 60,
               tickNumber: 4,
               tickLabelStyle: {
-                fontSize: 9,
+                fontSize: 12,
               },
             },
           ]}
@@ -134,7 +134,7 @@ const CompositionCharts = () => {
             top: 20,
             right: 10,
             bottom: 45,
-            left: 40,
+            left: 10,
           }}
           grid={{
             horizontal: true,

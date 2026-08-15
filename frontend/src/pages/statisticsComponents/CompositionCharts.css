@@ -45,9 +45,9 @@
 
 .raag-total {
   position: absolute;
-
+  
   top: 50%;
-  left: 35%;
+  left: 39%;
 
   transform: translate(-50%, -50%);
 
@@ -60,7 +60,7 @@
 
 .raag-total strong {
   color: #26354a;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1;
 }
 
@@ -68,7 +68,7 @@
   margin-top: 3px;
 
   color: #7b8798;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .raag-legend {

@@ -30,7 +30,7 @@ const FrequencyChart = () => {
             scaleType: "band",
             data: notes.map((item) => item[0]),
             tickLabelStyle: {
-              fontSize: 10,
+              fontSize: 12,
             },
           },
         ]}
@@ -40,7 +40,7 @@ const FrequencyChart = () => {
             max: 9000,
             tickNumber: 5,
             tickLabelStyle: {
-              fontSize: 9,
+              fontSize: 12,
             },
           },
         ]}
@@ -54,7 +54,7 @@ const FrequencyChart = () => {
           top: 25,
           right: 10,
           bottom: 42,
-          left: 45,
+          left: 15,
         }}
         grid={{
           horizontal: true,

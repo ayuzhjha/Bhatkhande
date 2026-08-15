@@ -29,7 +29,7 @@ const PageRangeChart = () => {
             scaleType: "band",
             data: ranges.map((item) => item[0]),
             tickLabelStyle: {
-              fontSize: 8,
+              fontSize:10,
             },
           },
         ]}
@@ -39,7 +39,7 @@ const PageRangeChart = () => {
             max: 25,
             tickNumber: 5,
             tickLabelStyle: {
-              fontSize: 9,
+              fontSize:12,
             },
           },
         ]}
@@ -53,7 +53,7 @@ const PageRangeChart = () => {
           top: 22,
           right: 10,
           bottom: 52,
-          left: 38,
+          left: 15,
         }}
         grid={{
           horizontal: true,

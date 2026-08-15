@@ -23,11 +23,11 @@
 .page-range-meta {
   display: flex;
   justify-content: space-between;
-
+  margin: -14px 0px 4px;
   padding: 0 6px;
 
   color: #758196;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .page-range-meta b {
