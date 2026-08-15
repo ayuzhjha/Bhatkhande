@@ -22,7 +22,7 @@
 
 .statistics-card:hover {
   transform: scale(0.98);
-  box-shadow: inset 6px rgba(22, 44, 72, 0.05);
+  box-shadow: inset 6px 0 6px rgba(22, 44, 72, 0.05);
 }
 
 .statistics-card-icon {

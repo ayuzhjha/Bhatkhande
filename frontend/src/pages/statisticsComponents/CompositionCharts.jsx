@@ -159,7 +159,7 @@ const CompositionCharts = () => {
               max: 100,
               tickNumber: 5,
               tickLabelStyle: {
-                fontSize: 9,
+                fontSize: 12,
               },
             },
           ]}
@@ -168,7 +168,7 @@ const CompositionCharts = () => {
               scaleType: "band",
               data: jaatiData.map((item) => item[0]),
               tickLabelStyle: {
-                fontSize: 8,
+                fontSize: 12,
               },
             },
           ]}
@@ -182,9 +182,10 @@ const CompositionCharts = () => {
             top: 12,
             right: 20,
             bottom: 30,
-            left: 105,
+            left: 15,
           }}
-          borderRadius={2}
+          borderRadius={4}
+          
           grid={{
             vertical: true,
           }}
