@@ -9,6 +9,9 @@ import Faq from "./DocumentationComponents/Faq";
 import LicenseAndCitation from "./DocumentationComponents/LicenseandCitation";
 import Datastructure from "./DocumentationComponents/Datastructure";
 import DataField from "./DocumentationComponents/DataField";
+import XmlSchema from "./DocumentationComponents/XmlSchema";
+import NotationGuide from "./DocumentationComponents/NotationGuide";
+
 
 const TABS = [
   "Overview",
@@ -136,6 +139,10 @@ export default function Documentation() {
       {activeTab === "Overview" && <Overview />}
 
       {activeTab === "Data Structure" && <Datastructure />}
+
+      {activeTab === "XML Schema" && <XmlSchema />}
+
+      {activeTab === "Notation Guide" && <NotationGuide />}
 
       {activeTab === "Data Fields" && <DataField />}
 
