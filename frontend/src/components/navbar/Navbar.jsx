@@ -1,7 +1,6 @@
 import "./Navbar.css";
-import { CircleQuestionMark, Info, Music, Menu, Logs } from "lucide-react";
+import { CircleQuestionMark, Info, Menu, Logs } from "lucide-react";
 import { useEffect } from "react";
-import logo from "/public/lgo.png";
 
 export default function Navbar({ isOpen, setIsOpen }) {
   const showMenu = () => {
@@ -13,38 +12,39 @@ export default function Navbar({ isOpen, setIsOpen }) {
   };
 
   useEffect(() => {
-    if (isOpen) {
-      showMenu();
-    } else {
-      hideMenu();
-    }
+    if (isOpen) showMenu();
+    else hideMenu();
   }, [isOpen]);
 
   return (
     <header className="navbar">
       <div className="navbar-left">
-        <div
+        <button
           className="menu"
           onClick={() => setIsOpen((prev) => !prev)}
-          role="button"
           aria-label="Toggle sidebar"
         >
-          {isOpen ? <Logs /> : <Menu />}
+          {isOpen ? <Logs size={24} /> : <Menu size={24} />}
+        </button>
+
+        <div className="logo-container">
+          <img
+            src="/logo.png"
+            alt="Bhatkhande Dataset Downloader"
+            className="navbar-logo"
+          />
         </div>
-
-        {/* <h2>
-          <Music />
-          Bhatkhande Dataset Downloader
-        </h2> */}
-
-        <img src={logo} alt="Logo" className="navbar-logo" /> 
       </div>
+
       <div className="navbar-right">
         <button>
-          <CircleQuestionMark /> Help
+          <CircleQuestionMark size={18} />
+          Help
         </button>
+
         <button>
-          <Info /> About
+          <Info size={18} />
+          About
         </button>
       </div>
     </header>
