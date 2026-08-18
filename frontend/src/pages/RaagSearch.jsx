@@ -1,5 +1,6 @@
 ﻿import React, { useState } from "react";
 import "./RaagSearch.css";
+import Cards from "./RaagComponents/cards";
 
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
