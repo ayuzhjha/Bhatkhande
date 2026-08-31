@@ -1,9 +1,14 @@
 const basex = require("basex");
 
 const session = new basex.Session("localhost",1984,"admin","1234");
-const query = session.query(`for $doc in db:get("BhatkhandeDataset")
-                              where $doc/RAAG/RAAG_NAME = "Bhairav"
-                            return $doc/INFO/TITLE`);
+
+//test query
+
+const query = session.query(`
+    db:get("BhatkhandeDataset")[1]
+`);
+
+
 query.execute((err, result)=>{
     if(err){
         console.error("Query Error:");
