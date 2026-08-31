@@ -7,15 +7,15 @@ async function getDashboardStats() {
     `;
 
     const countRaagQuery = `
-        // your raag query
+         count(distinct-values(db:get("BhatkhandeDataset")//RAAG/RAAG_NAME))
     `;
 
     const countTaalQuery = `
-        // your taal query
+        count(distinct-values(db:get("BhatkhandeDataset")//TAAL/TAAL_NAME))
     `;
 
     const countXMLQuery = `
-        // your XML query
+        count(db:get("BhatkhandeDataset"))
     `;
 
     const compositionResult = await runQuery(countCompositionQuery);
