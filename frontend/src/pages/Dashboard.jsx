@@ -9,52 +9,74 @@ import {
   CalendarDays,
 } from "lucide-react";
 
-const stats = [
-  {
-    icon: <Music4 size={28} />,
-    value: "116",
-    title: "Total Compositions",
-    subtitle: "Across 3 Raags",
-    color: "blue",
-  },
-  {
-    icon: <Disc3 size={28} />,
-    value: "52",
-    title: "Total Raags",
-    subtitle: "Across 10 Thaats",
-    color: "green",
-  },
-  {
-    icon: <Drum size={28} />,
-    value: "14",
-    title: "Total Taals",
-    subtitle: "Across 5 Jaatis",
-    color: "purple",
-  },
-  {
-    icon: <FileText size={28} />,
-    value: "116",
-    title: "XML Files",
-    subtitle: "100% Available",
-    color: "orange",
-  },
-  {
-    icon: <ShieldCheck size={28} />,
-    value: "98%",
-    title: "XML Validity",
-    subtitle: "Quality Verified",
-    color: "cyan",
-  },
-  {
-    icon: <CalendarDays size={28} />,
-    value: "1923",
-    title: "Original Publication",
-    subtitle: "102 Years Old",
-    color: "red",
-  },
-];
+import { useEffect, useState } from "react";
+
 
 export default function Dashboard() {
+
+  const [dashboardData, setDashboardData] = useState(null);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/dashboard/stats")
+      .then(response => response.json())
+      .then(data => {
+        setDashboardData(data);
+      })
+      .catch(error => {
+        console.error("Failed to fetch dashboard stats:", error);
+      });
+  }, []);
+
+  
+  if (!dashboardData) {
+    return <div>Loading...</div>;
+  }
+
+  const stats = [
+    {
+      icon: <Music4 size={28} />,
+      value: dashboardData.totalComposition,
+      title: "Total Compositions",
+      subtitle: `Across ${dashboardData.totalRaags} Raags`,
+      color: "blue",
+    },
+    {
+      icon: <Disc3 size={28} />,
+      value: dashboardData.totalRaags,
+      title: "Total Raags",
+      subtitle: "Across 10 Thaats",
+      color: "green",
+    },
+    {
+      icon: <Drum size={28} />,
+      value: dashboardData.totalTaals,
+      title: "Total Taals",
+      subtitle: "Across 5 Jaatis",
+      color: "purple",
+    },
+    {
+      icon: <FileText size={28} />,
+      value: dashboardData.totalXMLFiles,
+      title: "XML Files",
+      subtitle: "100% Available",
+      color: "orange",
+    },
+    {
+      icon: <ShieldCheck size={28} />,
+      value: `${dashboardData.validity}%`,
+      title: "XML Validity",
+      subtitle: "Quality Verified",
+      color: "cyan",
+    },
+    {
+      icon: <CalendarDays size={28} />,
+      value: dashboardData.publication,
+      title: "Original Publication",
+      subtitle: "102 Years Old",
+      color: "red",
+    },
+  ];
+
   return (
     <div className="dashboard">
       {/* Hero */}

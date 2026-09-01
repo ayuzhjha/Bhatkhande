@@ -18,19 +18,39 @@ async function getDashboardStats() {
         count(db:get("BhatkhandeDataset"))
     `;
 
-    const compositionResult = await runQuery(countCompositionQuery);
-    const raagResult = await runQuery(countRaagQuery);
-    const taalResult = await runQuery(countTaalQuery);
-    const xmlResult = await runQuery(countXMLQuery);
+//raag distribution query
+
+    const raagDistributionQuery = `
+    array {
+        for $raag in distinct-values(
+            db:get("BhatkhandeDataset")//RAAG/RAAG_NAME
+        )
+        let $count := count(
+            db:get("BhatkhandeDataset")//RAAG/RAAG_NAME[. = $raag]
+        )
+        return map {
+            "name": $raag,
+            "count": $count
+        }
+    }
+`;
+
+    const totalCompositions = await runQuery(countCompositionQuery);
+    const totalRaags = await runQuery(countRaagQuery);
+    const totalTaals = await runQuery(countTaalQuery);
+    const totalXMLFiles = await runQuery(countXMLQuery);
+    const raagDistributionResult = await runQuery(raagDistributionQuery);
+    const raagDistribution = JSON.parse(raagDistributionResult);
 
     const validity = 98;
     const publication = 1923;
 
     return {
-        countComposition: compositionResult,
-        countRaag: raagResult,
-        countTaal: taalResult,
-        countXML: xmlResult,
+        totalComposition: Number(totalCompositions),
+        totalRaags: Number(totalRaags),
+        totalTaals: Number(totalTaals),
+        totalXMLFiles: Number(totalXMLFiles),
+        raagDistribution: raagDistribution,
         validity,
         publication
     };
