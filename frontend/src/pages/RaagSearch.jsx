@@ -1,6 +1,6 @@
 ﻿import React, { useState } from "react";
 import "./RaagSearch.css";
-import Cards from "./RaagComponents/RagaCards";
+import Cards from "./RaagComponents/RaagCards";
 
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
@@ -61,7 +61,7 @@ export default function RaagSearch() {
         </div>
       </div>
 
-      <Cards />
+      <Cards viewMode={viewMode} />
 
 
       {/* Raag grid/list results go here */}
