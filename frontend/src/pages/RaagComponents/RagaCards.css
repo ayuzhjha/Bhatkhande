@@ -1,0 +1,226 @@
+/* RagaCards.css
+   Per-card accent colors are set as a CSS variable (--accent) via inline
+   style on the card element, so this file stays static while each raga
+   keeps its own accent tied to its traditional time-of-day mood.
+*/
+
+.raga-section {
+  padding: 16px 0;
+}
+
+.raga-section__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.raga-section__title {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #241d14;
+}
+
+.raga-track-wrapper {
+  position: relative;
+}
+
+.raga-edge-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 36px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.raga-edge-fade--left {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, transparent);
+}
+
+.raga-edge-fade--right {
+  right: 0;
+  width: 56px;
+  background: linear-gradient(to left, #ffffff, transparent);
+}
+
+.raga-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 4px 8px;
+}
+
+.raga-track::-webkit-scrollbar {
+  display: none;
+}
+
+.raga-track {
+  scrollbar-width: none;
+}
+
+.raga-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e7e3da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(36, 29, 20, 0.12);
+  transition: background-color 0.15s ease;
+}
+
+.raga-nav-button:hover {
+  background: #f7f4ec;
+}
+
+.raga-nav-button--left {
+  left: -4px;
+}
+
+.raga-nav-button--right {
+  right: -4px;
+}
+
+/* Card */
+
+.raga-card {
+  min-width: 288px;
+  max-width: 288px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  border: 1px solid #e7e3da;
+  border-top: 3px solid var(--accent, #2d5f8a);
+  background: #fffdf9;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.raga-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.raga-card__title {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #241d14;
+}
+
+.raga-card__chip {
+  background: color-mix(in srgb, var(--accent, #2d5f8a) 8%, transparent);
+  color: var(--accent, #2d5f8a);
+  font-weight: 600;
+  font-size: 0.68rem;
+  height: 22px;
+}
+
+.raga-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.raga-card__meta-line {
+  font-size: 0.8rem;
+  color: #6b6355;
+}
+
+.raga-card__meta-value {
+  color: #241d14;
+  font-weight: 500;
+}
+
+.raga-card__divider {
+  border-color: #ede9e0;
+}
+
+.raga-card__swara-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.raga-card__swara-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.raga-card__swara-cols {
+  display: flex;
+  gap: 16px;
+}
+
+.raga-card__swara-cols > div {
+  flex: 1;
+}
+
+.raga-card__swara-label {
+  font-size: 0.72rem;
+  color: #9a9284;
+  min-width: 58px;
+}
+
+.raga-card__swara-value {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #241d14;
+  letter-spacing: 0.02em;
+}
+
+.raga-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2px;
+}
+
+.raga-card__view-details {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #6b6355;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.raga-card__view-details:hover {
+  color: #241d14;
+}
+
+.raga-card__view-details-text {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.raga-card__explore {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent, #2d5f8a);
+  cursor: pointer;
+}
+
+.raga-card__explore-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+}

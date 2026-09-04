@@ -1,6 +1,6 @@
 ﻿import React, { useState } from "react";
 import "./RaagSearch.css";
-import Cards from "./RaagComponents/cards";
+import Cards from "./RaagComponents/RagaCards";
 
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
@@ -31,55 +31,10 @@ function ListIcon() {
   );
 }
 
-function SearchIcon() {
-  return (
-    <svg className="browse-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="11" cy="11" r="7" />
-      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-    </svg>
-  );
-}
-
-function ClearIcon() {
-  return (
-    <svg className="browse-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <polyline points="1 4 1 10 7 10" />
-      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
-    </svg>
-  );
-}
-
-function FilterSelect({ label, value, onChange, options, allLabel }) {
-  return (
-    <div className="browse-field">
-      <label className="browse-label">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="browse-select">
-        <option value="">{allLabel}</option>
-        {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
 
 export default function RaagSearch() {
   const [viewMode, setViewMode] = useState("grid");
-  const [filters, setFilters] = useState({
-    search: "",
-    thaat: "",
-    jaati: "",
-    vadi: "",
-    notation: "",
-  });
-
-  const update = (key) => (value) => setFilters((f) => ({ ...f, [key]: value }));
-
-  const handleClearFilters = () =>
-    setFilters({ search: "", thaat: "", jaati: "", vadi: "", notation: "" });
-
+ 
   return (
     <div className="browse-page">
       {/* Header */}
@@ -106,37 +61,8 @@ export default function RaagSearch() {
         </div>
       </div>
 
-      {/* Filter bar */}
-      <div className="browse-filter-card">
-        <div className="browse-search-wrap">
-          <input
-            type="text"
-            value={filters.search}
-            onChange={(e) => update("search")(e.target.value)}
-            placeholder="Search Raag..."
-            className="browse-search-input"
-          />
-          <span className="browse-search-icon">
-            <SearchIcon />
-          </span>
-        </div>
+      <Cards />
 
-        <FilterSelect label="Thaat" value={filters.thaat} onChange={update("thaat")} options={THAAT_OPTIONS} allLabel="All Thaat" />
-        <FilterSelect label="Jaati" value={filters.jaati} onChange={update("jaati")} options={JAATI_OPTIONS} allLabel="All Jaati" />
-        <FilterSelect label="Vadi" value={filters.vadi} onChange={update("vadi")} options={VADI_OPTIONS} allLabel="All" />
-        <FilterSelect
-          label="Notation System"
-          value={filters.notation}
-          onChange={update("notation")}
-          options={NOTATION_OPTIONS}
-          allLabel="All"
-        />
-
-        <button onClick={handleClearFilters} className="browse-clear-btn">
-          <ClearIcon />
-          Clear Filters
-        </button>
-      </div>
 
       {/* Raag grid/list results go here */}
     </div>
