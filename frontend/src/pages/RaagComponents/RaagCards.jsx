@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Box, Card, Typography, Chip, Divider } from "@mui/material";
 import {
   ChevronLeft,
@@ -14,11 +14,11 @@ const raags = [
     name: "Bhairav",
     thaat: "Bhairav",
     jaati: "Sampurna - Sampurna",
-    arohan: "S r G M P d N S'",
-    avarohan: "S' N d P M' g r S",
-    vadi: "R",
-    samvadi: "P",
-    pakad: "r G M, P d N, S'",
+    arohan: "S r G m P d N S'",
+    avarohan: "S' N d P m G r S",
+    vadi: "D",
+    samvadi: "R",
+    pakad: "r G m, P d N d P, m G r S",
     compositions: 42,
     accent: "#2D5F8A",
   },
@@ -27,24 +27,24 @@ const raags = [
     thaat: "Todi",
     jaati: "Sampurna - Sampurna",
     arohan: "S r g M' d N S'",
-    avarohan: "S' N d M' g r S",
+    avarohan: "S' N d P M' g r S",
     vadi: "d",
     samvadi: "g",
-    pakad: "g r S, r g M', d N d, P",
+    pakad: "g r S, r g M' d, N d P, M' g r S",
     compositions: 39,
-    accent: "#5B3A9E",
+    accent: "#6B3FA0",
   },
   {
     name: "Poorvi",
     thaat: "Poorvi",
     jaati: "Sampurna - Sampurna",
-    arohan: "S r G M' d N S'",
+    arohan: "S r G M' P d N S'",
     avarohan: "S' N d P M' G r S",
-    vadi: "G",
-    samvadi: "N",
-    pakad: "G M' d, N d P, M' G",
+    vadi: "d",
+    samvadi: "G",
+    pakad: "G M' d N d P, M' G r S",
     compositions: 35,
-    accent: "#C77D2E",
+    accent: "#D89024",
   },
   {
     name: "Yaman",
@@ -72,143 +72,154 @@ const raags = [
   },
 ];
 
-const Swara = ({ label, value }) => (
-  <div className="raag-card__swara-row">
-    <Typography className="raag-card__swara-label">{label}:</Typography>
-    <Typography className="raag-card__swara-value">{value}</Typography>
-  </div>
-);
+function Swara({ label, value }) {
+  return (
+    <div className="swara">
+      <Typography className="label">{label}</Typography>
+      <Typography className="value">{value}</Typography>
+    </div>
+  );
+}
 
-const RaagCard = ({ raag }) => (
-  <Card
-    elevation={0}
-    className="raag-card"
-    style={{ "--accent": raag.accent }}
-  >
-    <div className="raag-card__header">
-      <Typography className="raag-card__title">{raag.name}</Typography>
-      <Chip
-        size="small"
-        label={`${raag.compositions} Compositions`}
-        className="raag-card__chip"
+function RaagCard({ raag, index, selected, onSelect }) {
+  return (
+    <label
+      className={`card ${selected ? "selected" : ""}`}
+      style={{ "--accent": raag.accent }}
+    >
+      <input
+        type="radio"
+        name="selectedRaag"
+        value={index}
+        checked={selected}
+        onChange={() => onSelect(index)}
+        className="radio"
       />
-    </div>
 
-    <div className="raag-card__meta">
-      <Typography className="raag-card__meta-line">
-        Thaat: <span className="raag-card__meta-value">{raag.thaat}</span>
-      </Typography>
-      <Typography className="raag-card__meta-line">
-        Jaati: <span className="raag-card__meta-value">{raag.jaati}</span>
-      </Typography>
-    </div>
+      <Card elevation={0} className="cardContent">
+        <div className="cardHeader">
+          <Typography className="cardTitle">
+            {raag.name}
+          </Typography>
 
-    <Divider className="raag-card__divider" />
+          <Chip
+            size="small"
+            label={`${raag.compositions} Compositions`}
+            className="chip"
+          />
+        </div>
 
-    <div className="raag-card__swara-block">
-      <Swara label="Arohna" value={raag.arohan} />
-      <Swara label="Avarohna" value={raag.avarohan} />
+        <div className="meta">
+          <Typography>
+            <b>Thaat:</b> {raag.thaat}
+          </Typography>
 
-      <div className="raag-card__swara-cols">
-        <Swara label="Vadi" value={raag.vadi} />
-        <Swara label="Samvadi" value={raag.samvadi} />
-      </div>
+          <Typography>
+            <b>Jaati:</b> {raag.jaati}
+          </Typography>
+        </div>
 
-      <Swara label="Pakad" value={raag.pakad} />
-    </div>
+        <Divider />
 
-    <Divider className="raag-card__divider" />
+        <div className="swaraList">
+          <Swara label="Arohan" value={raag.arohan} />
+          <Swara label="Avarohan" value={raag.avarohan} />
 
-    <div className="raag-card__footer">
-      <div className="raag-card__view-details">
-        <Eye size={15} />
-        <Typography className="raag-card__view-details-text">
-          View Details
-        </Typography>
-      </div>
+          <div className="twoColumns">
+            <Swara label="Vadi" value={raag.vadi} />
+            <Swara label="Samvadi" value={raag.samvadi} />
+          </div>
 
-      <div className="raag-card__explore">
-        <Typography className="raag-card__explore-text">
-          Explore {raag.compositions}
-        </Typography>
-        <ArrowRight size={14} />
-      </div>
-    </div>
-  </Card>
-);
+          <Swara label="Pakad" value={raag.pakad} />
+        </div>
+
+        <Divider />
+
+        <div className="footer">
+          <div className="details">
+            <Eye size={15} />
+            <span>View Details</span>
+          </div>
+
+          <div className="explore">
+            <span>Explore {raag.compositions}</span>
+            <ArrowRight size={15} />
+          </div>
+        </div>
+      </Card>
+    </label>
+  );
+}
 
 export default function RaagCards({ items = raags }) {
   const trackRef = useRef(null);
+  const [selectedRaag, setSelectedRaag] = useState(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
-  const updateEdges = () => {
+  const checkScroll = () => {
     const track = trackRef.current;
+
     if (!track) return;
 
-    setAtStart(track.scrollLeft <= 4);
-    setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 4);
+    setAtStart(track.scrollLeft <= 5);
+
+    setAtEnd(
+      track.scrollLeft + track.clientWidth >= track.scrollWidth - 5
+    );
   };
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    updateEdges();
-
-    track.addEventListener("scroll", updateEdges);
-    window.addEventListener("resize", updateEdges);
-
-    return () => {
-      track.removeEventListener("scroll", updateEdges);
-      window.removeEventListener("resize", updateEdges);
-    };
-  }, []);
 
   const scroll = (direction) => {
     trackRef.current?.scrollBy({
-      left: direction * trackRef.current.clientWidth * 0.85,
+      left: direction * 450,
       behavior: "smooth",
     });
   };
 
   return (
-    <Box className="raag-section">
-      <div className="raag-section__header">
-        <Music2 size={18} color="#241D14" />
-        <Typography className="raag-section__title">raags</Typography>
+    <Box className="section">
+      <div className="sectionHeader">
+        <Music2 size={18} />
+        <Typography className="sectionTitle">
+          raags
+        </Typography>
       </div>
 
-      <div className="raag-track-wrapper">
-        {!atStart && <div className="raag-edge-fade raag-edge-fade--left" />}
-        {!atEnd && <div className="raag-edge-fade raag-edge-fade--right" />}
+      <div className="slider">
+        {!atStart && (
+          <button
+            className="navButton left"
+            onClick={() => scroll(-1)}
+            aria-label="Previous raags"
+          >
+            <ChevronLeft size={18} />
+          </button>
+        )}
 
-        <div ref={trackRef} className="raag-track">
-          {items.map((raag) => (
-            <RaagCard key={raag.name} raag={raag} />
+        <div
+          ref={trackRef}
+          className="track"
+          onScroll={checkScroll}
+        >
+          {items.map((raag, index) => (
+            <RaagCard
+              key={`${raag.name}-${index}`}
+              raag={raag}
+              index={index}
+              selected={selectedRaag === index}
+              onSelect={setSelectedRaag}
+            />
           ))}
         </div>
 
-        {!atStart && (
-          <div
-            onClick={() => scroll(-1)}
-            role="button"
-            aria-label="Scroll left"
-            className="raag-nav-button raag-nav-button--left"
-          >
-            <ChevronLeft size={18} color="#241D14" />
-          </div>
-        )}
-
         {!atEnd && (
-          <div
+          <button
+            className="navButton right"
             onClick={() => scroll(1)}
-            role="button"
-            aria-label="Scroll right"
-            className="raag-nav-button raag-nav-button--right"
+            aria-label="Next raags"
           >
-            <ChevronRight size={18} color="#241D14" />
-          </div>
+            <ChevronRight size={18} />
+          </button>
         )}
       </div>
     </Box>
