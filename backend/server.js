@@ -14,6 +14,10 @@ app.use(express.json());
 
 app.use("/api/dashboard", dashboardRoutes);
 
+const raagRoutes = require("./routes/raag.routes");
+
+app.use("/api/raags", raagRoutes);
+
 const PORT = 5000;
 
 app.listen(PORT, () => {

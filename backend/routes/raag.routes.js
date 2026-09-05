@@ -1,8 +1,9 @@
 const express = require("express");
+
 const router = express.Router();
 
-const { getStats } = require("../controllers/raag.controller");
+const { getRaags } = require("../controllers/raag.controller");
 
-router.get("/getRaags", getRaags);
+router.get("/", getRaags);
 
 module.exports = router;
