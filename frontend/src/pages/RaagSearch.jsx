@@ -1,6 +1,7 @@
 ﻿import React, { useState } from "react";
 import "./RaagSearch.css";
 import Cards from "./RaagComponents/RaagCards";
+import { Music2 } from "lucide-react";
 
 const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
 const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
@@ -40,8 +41,9 @@ export default function RaagSearch() {
       {/* Header */}
       <div className="browse-header">
         <div>
-          <h1 className="browse-title">Browse Raag</h1>
-          <p className="browse-subtitle">Explore raags in the dataset and their compositions</p>
+          
+          <h1 className="browse-title"> <Music2 size={18} /> Browse Raag</h1>
+          <p className="browse-subtitle">Select a raag to know more</p>
         </div>
         <div className="browse-view-toggle">
           <button

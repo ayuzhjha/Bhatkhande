@@ -5,9 +5,10 @@ import {
   ChevronRight,
   Eye,
   ArrowRight,
-  Music2,
 } from "lucide-react";
+
 import "./RaagCards.css";
+import RaagDetails from "./RaagDetails";
 
 const raags = [
   {
@@ -82,20 +83,27 @@ function Swara({ label, value }) {
 }
 
 function RaagCard({ raag, index, selected, onSelect }) {
+  const handleClick = () => {
+    onSelect(selected ? null : index);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      handleClick();
+    }
+  };
+
   return (
-    <label
+    <div
       className={`card ${selected ? "selected" : ""}`}
       style={{ "--accent": raag.accent }}
+      role="radio"
+      aria-checked={selected}
+      tabIndex={0}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
     >
-      <input
-        type="radio"
-        name="selectedRaag"
-        value={index}
-        checked={selected}
-        onChange={() => onSelect(index)}
-        className="radio"
-      />
-
       <Card elevation={0} className="cardContent">
         <div className="cardHeader">
           <Typography className="cardTitle">
@@ -147,13 +155,15 @@ function RaagCard({ raag, index, selected, onSelect }) {
           </div>
         </div>
       </Card>
-    </label>
+    </div>
   );
 }
 
 export default function RaagCards({ items = raags }) {
   const trackRef = useRef(null);
+
   const [selectedRaag, setSelectedRaag] = useState(null);
+
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -163,7 +173,6 @@ export default function RaagCards({ items = raags }) {
     if (!track) return;
 
     setAtStart(track.scrollLeft <= 5);
-
     setAtEnd(
       track.scrollLeft + track.clientWidth >= track.scrollWidth - 5
     );
@@ -178,13 +187,6 @@ export default function RaagCards({ items = raags }) {
 
   return (
     <Box className="section">
-      <div className="sectionHeader">
-        <Music2 size={18} />
-        <Typography className="sectionTitle">
-          raags
-        </Typography>
-      </div>
-
       <div className="slider">
         {!atStart && (
           <button
@@ -200,6 +202,8 @@ export default function RaagCards({ items = raags }) {
           ref={trackRef}
           className="track"
           onScroll={checkScroll}
+          role="radiogroup"
+          aria-label="Select a raag"
         >
           {items.map((raag, index) => (
             <RaagCard
@@ -222,6 +226,10 @@ export default function RaagCards({ items = raags }) {
           </button>
         )}
       </div>
+
+      {selectedRaag !== null && (
+        <RaagDetails raag={items[selectedRaag]} />
+      )}
     </Box>
   );
 }
