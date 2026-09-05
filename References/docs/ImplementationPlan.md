@@ -24,4 +24,38 @@ for icons : https://lucide.dev/icons
 2. side nav 
 
 
+# backend 
+React
+ ↓
+Route
+ ↓
+Controller
+ ↓
+Service
+ ↓
+BaseX
+
+# to create a service do 
+
+FOR each raag
+
+    FIND the RAAG node
+
+    GET:
+        name
+        thaat
+        jaati
+        vadi
+        samvadi
+        arohan
+        avarohan
+        pakad
+
+    COUNT compositions
+
+    RETURN all of them
+
+
+
+
 

@@ -1,77 +1,17 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Box, Card, Typography, Chip, Divider } from "@mui/material";
 import {
   ChevronLeft,
   ChevronRight,
   Eye,
   ArrowRight,
+  MousePointerClick
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 import "./RaagCards.css";
 import RaagDetails from "./RaagDetails";
-
-const raags = [
-  {
-    name: "Bhairav",
-    thaat: "Bhairav",
-    jaati: "Sampurna - Sampurna",
-    arohan: "S r G m P d N S'",
-    avarohan: "S' N d P m G r S",
-    vadi: "D",
-    samvadi: "R",
-    pakad: "r G m, P d N d P, m G r S",
-    compositions: 42,
-    accent: "#2D5F8A",
-  },
-  {
-    name: "Todi",
-    thaat: "Todi",
-    jaati: "Sampurna - Sampurna",
-    arohan: "S r g M' d N S'",
-    avarohan: "S' N d P M' g r S",
-    vadi: "d",
-    samvadi: "g",
-    pakad: "g r S, r g M' d, N d P, M' g r S",
-    compositions: 39,
-    accent: "#6B3FA0",
-  },
-  {
-    name: "Poorvi",
-    thaat: "Poorvi",
-    jaati: "Sampurna - Sampurna",
-    arohan: "S r G M' P d N S'",
-    avarohan: "S' N d P M' G r S",
-    vadi: "d",
-    samvadi: "G",
-    pakad: "G M' d N d P, M' G r S",
-    compositions: 35,
-    accent: "#D89024",
-  },
-  {
-    name: "Yaman",
-    thaat: "Kalyan",
-    jaati: "Sampurna - Sampurna",
-    arohan: "N R G M' P D N S'",
-    avarohan: "S' N D P M' G R S",
-    vadi: "G",
-    samvadi: "N",
-    pakad: "N R G, M' D N, R S",
-    compositions: 51,
-    accent: "#3F7D5C",
-  },
-  {
-    name: "Bageshri",
-    thaat: "Kafi",
-    jaati: "Audav - Sampurna",
-    arohan: "S g M D N S'",
-    avarohan: "S' N D M g R S",
-    vadi: "M",
-    samvadi: "S",
-    pakad: "M D N, D M g, R S",
-    compositions: 28,
-    accent: "#A14E67",
-  },
-];
+import { useEffect, useState } from "react";
 
 function Swara({ label, value }) {
   return (
@@ -112,7 +52,7 @@ function RaagCard({ raag, index, selected, onSelect }) {
 
           <Chip
             size="small"
-            label={`${raag.compositions} Compositions`}
+            label={`${raag.compositionCount} Compositions`}
             className="chip"
           />
         </div>
@@ -145,13 +85,21 @@ function RaagCard({ raag, index, selected, onSelect }) {
 
         <div className="footer">
           <div className="details">
-            <Eye size={15} />
+            <MousePointerClick size={22} />
             <span>View Details</span>
           </div>
 
           <div className="explore">
-            <span>Explore {raag.compositions}</span>
-            <ArrowRight size={15} />
+            <button
+              className="explore"
+              onClick={(event) => {
+                event.stopPropagation();
+                navigate(`/search?raag=${encodeURIComponent(raag.name)}`);
+              }}
+            >
+              <span>Explore {raag.compositionCount}</span>
+              <ArrowRight size={15} />
+            </button>
           </div>
         </div>
       </Card>
@@ -159,7 +107,8 @@ function RaagCard({ raag, index, selected, onSelect }) {
   );
 }
 
-export default function RaagCards({ items = raags }) {
+export default function RaagCards() {
+  const navigate = useNavigate();
   const trackRef = useRef(null);
 
   const [selectedRaag, setSelectedRaag] = useState(null);
@@ -178,12 +127,45 @@ export default function RaagCards({ items = raags }) {
     );
   };
 
+  const [raags, setRaags] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   const scroll = (direction) => {
     trackRef.current?.scrollBy({
       left: direction * 450,
       behavior: "smooth",
     });
   };
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/raags")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch raags");
+        }
+
+        return response.json();
+      })
+      .then(data => {
+        setRaags(data);
+      })
+      .catch(error => {
+        console.error(error);
+        setError(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <div>Loading raags...</div>;
+  }
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   return (
     <Box className="section">
@@ -205,7 +187,7 @@ export default function RaagCards({ items = raags }) {
           role="radiogroup"
           aria-label="Select a raag"
         >
-          {items.map((raag, index) => (
+          {raags.map((raag, index) => (
             <RaagCard
               key={`${raag.name}-${index}`}
               raag={raag}
@@ -228,7 +210,7 @@ export default function RaagCards({ items = raags }) {
       </div>
 
       {selectedRaag !== null && (
-        <RaagDetails raag={items[selectedRaag]} />
+        <RaagDetails raag={raags[selectedRaag]} />
       )}
     </Box>
   );
