@@ -1,16 +1,8 @@
-const { runQuery } = require("./basex");
+const express = require("express");
+const router = express.Router();
 
-async function getAllRaags() {
+const { getStats } = require("../controllers/raag.controller");
 
-    const query = `
-        //XQuery
-    `;
+router.get("/getRaags", getRaags);
 
-    const result = await runQuery(query);
-
-    return result;
-}
-
-module.exports = {
-    getAllRaags
-};
+module.exports = router;
