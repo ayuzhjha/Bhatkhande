@@ -1,73 +1,130 @@
 ﻿import React, { useState } from "react";
 import "./RaagSearch.css";
 import Cards from "./RaagComponents/RaagCards";
-import { Music2 } from "lucide-react";
-
-const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
-const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
-const VADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
-const NOTATION_OPTIONS = ["Bhatkhande"];
-
-function GridIcon() {
-  return (
-    <svg className="browse-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <rect x="14" y="14" width="7" height="7" rx="1" />
-    </svg>
-  );
-}
-
-function ListIcon() {
-  return (
-    <svg className="browse-icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <line x1="8" y1="6" x2="21" y2="6" />
-      <line x1="8" y1="12" x2="21" y2="12" />
-      <line x1="8" y1="18" x2="21" y2="18" />
-      <line x1="3" y1="6" x2="3.01" y2="6" />
-      <line x1="3" y1="12" x2="3.01" y2="12" />
-      <line x1="3" y1="18" x2="3.01" y2="18" />
-    </svg>
-  );
-}
-
+import { Music2, Languages } from "lucide-react";
 
 export default function RaagSearch() {
   const [viewMode, setViewMode] = useState("grid");
- 
+  const [language, setLanguage] = useState("ome-swarlipi");
+  const [languageOpen, setLanguageOpen] = useState(false);
+
   return (
     <div className="browse-page">
-      {/* Header */}
       <div className="browse-header">
         <div>
-          
-          <h1 className="browse-title"> <Music2 size={18} /> Browse Raag</h1>
-          <p className="browse-subtitle">Select a raag to know more</p>
+          <h1 className="browse-title">
+            <Music2 size={18} />
+            Browse Raag
+          </h1>
+
+          <p className="browse-subtitle">
+            Select a raag to know more
+          </p>
         </div>
+
         <div className="browse-view-toggle">
+
+          {/* Grid */}
           <button
-            className={`browse-view-btn ${viewMode === "grid" ? "browse-view-btn-active" : ""}`}
+            className={`browse-view-btn ${viewMode === "grid"
+                ? "browse-view-btn-active"
+                : ""
+              }`}
             onClick={() => setViewMode("grid")}
           >
-            <GridIcon />
             Grid View
           </button>
+
+          {/* List */}
           <button
-            className={`browse-view-btn ${viewMode === "list" ? "browse-view-btn-active" : ""}`}
+            className={`browse-view-btn ${viewMode === "list"
+                ? "browse-view-btn-active"
+                : ""
+              }`}
             onClick={() => setViewMode("list")}
           >
-            <ListIcon />
             List View
           </button>
+
+          {/* Language */}
+          <div className="language-switcher">
+            <button
+              type="button"
+              className="browse-view-btn"
+              onClick={() => setLanguageOpen((prev) => !prev)}
+            >
+              <Languages size={18} />
+              Switch
+            </button>
+
+            {languageOpen && (
+              <div className="language-menu">
+                <button
+                  type="button"
+                  className={language === "ome-bhatkhande-bangla" ? "selected" : ""}
+                  onClick={() => {
+                    setLanguage("ome-bhatkhande-bangla");
+                    setLanguageOpen(false);
+                  }}
+                >
+                  Ome Bhatkhande Bangla
+                </button>
+
+                <button
+                  type="button"
+                  className={language === "ome-bhatkhande-eng" ? "selected" : ""}
+                  onClick={() => {
+                    setLanguage("ome-bhatkhande-eng");
+                    setLanguageOpen(false);
+                  }}
+                >
+                  Ome Bhatkhande English
+                </button>
+
+                <button
+                  type="button"
+                  className={language === "ome-bhatkhande-hindi" ? "selected" : ""}
+                  onClick={() => {
+                    setLanguage("ome-bhatkhande-hindi");
+                    setLanguageOpen(false);
+                  }}
+                >
+                  Ome Bhatkhande Hindi
+                </button>
+
+                <button
+                  type="button"
+                  className={language === "ome-bhatkhande-punjabi" ? "selected" : ""}
+                  onClick={() => {
+                    setLanguage("ome-bhatkhande-punjabi");
+                    setLanguageOpen(false);
+                  }}
+                >
+                  Ome Bhatkhande Punjabi
+                </button>
+
+                <button
+                  type="button"
+                  className={language === "ome-swarlipi" ? "selected" : ""}
+                  onClick={() => {
+                    setLanguage("ome-swarlipi");
+                    setLanguageOpen(false);
+                  }}
+                >
+                  Ome Swarlipi
+                </button>
+              </div>
+            )}
+          </div>
+
         </div>
       </div>
 
-      <Cards viewMode={viewMode} />
-
-
-      {/* Raag grid/list results go here */}
+      {/* Pass states DOWN */}
+      <Cards
+        viewMode={viewMode}
+        language={language}
+      />
     </div>
   );
 }
-

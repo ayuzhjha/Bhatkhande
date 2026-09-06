@@ -3,8 +3,36 @@
    ========================= */
 
 @font-face {
-  font-family: "OmeSwara";
+  font-family: "OmeSwaralipi";
   src: url("/fonts/OmeSwarlipi.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeBangla";
+  src: url("/fonts/OmeBhatkhandeBangla.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeEnglish";
+  src: url("/fonts/OmeBhatkhandeEnglish.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeHindi";
+  src: url("/fonts/OmeBhatkhandeHindi.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandePunjabi";
+  src: url("/fonts/OmeBhatkhandePunjabi.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
@@ -433,8 +461,8 @@
   color: #252a33 !important;
 }
 
-.value {
-  font-family: "OmeSwara" !important;
+.swara .value {
+  font-family: var(--swara-font), sans-serif !important;
 
   font-size: 0.92rem !important;
   font-weight: 700 !important;
@@ -442,7 +470,6 @@
   color: #414650 !important;
 
   letter-spacing: 0.025em;
-
   white-space: nowrap;
 }
 

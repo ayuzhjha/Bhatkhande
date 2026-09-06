@@ -1,28 +1,66 @@
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
+
 import { Box, Card, Typography, Chip, Divider } from "@mui/material";
+
 import {
   ChevronLeft,
   ChevronRight,
-  Eye,
   ArrowRight,
   MousePointerClick
 } from "lucide-react";
+
 import { useNavigate } from "react-router-dom";
 
 import "./RaagCards.css";
 import RaagDetails from "./RaagDetails";
-import { useEffect, useState } from "react";
+
+
+// ======================================================
+// LANGUAGE → FONT MAPPING
+// ======================================================
+
+const languageFonts = {
+  "ome-bhatkhande-bangla": "OmeBhatkhandeBangla",
+  "ome-bhatkhande-eng": "OmeBhatkhandeEnglish",
+  "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
+  "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
+  "ome-swarlipi": "OmeSwaralipi",
+};
+
+
+// ======================================================
+// SWARA
+// ======================================================
 
 function Swara({ label, value }) {
   return (
     <div className="swara">
-      <Typography className="label">{label}</Typography>
-      <Typography className="value">{value}</Typography>
+      <Typography className="label">
+        {label}
+      </Typography>
+
+      <Typography className="value">
+        {value}
+      </Typography>
     </div>
   );
 }
 
-function RaagCard({ raag, index, selected, onSelect }) {
+
+// ======================================================
+// RAAG CARD
+// ======================================================
+
+function RaagCard({
+  raag,
+  index,
+  selected,
+  onSelect,
+  language
+}) {
+
+  const navigate = useNavigate();
+
   const handleClick = () => {
     onSelect(selected ? null : index);
   };
@@ -37,15 +75,27 @@ function RaagCard({ raag, index, selected, onSelect }) {
   return (
     <div
       className={`card ${selected ? "selected" : ""}`}
-      style={{ "--accent": raag.accent }}
+      style={{
+        "--accent": raag.accent,
+        "--swara-font":
+          languageFonts[language] || "OmeSwaralipi"
+      }}
       role="radio"
       aria-checked={selected}
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
     >
-      <Card elevation={0} className="cardContent">
+
+      <Card
+        elevation={0}
+        className="cardContent"
+      >
+
+        {/* ================= HEADER ================= */}
+
         <div className="cardHeader">
+
           <Typography className="cardTitle">
             {raag.name}
           </Typography>
@@ -55,9 +105,14 @@ function RaagCard({ raag, index, selected, onSelect }) {
             label={`${raag.compositionCount} Compositions`}
             className="chip"
           />
+
         </div>
 
+
+        {/* ================= META ================= */}
+
         <div className="meta">
+
           <Typography>
             <b>Thaat:</b> {raag.thaat}
           </Typography>
@@ -65,99 +120,215 @@ function RaagCard({ raag, index, selected, onSelect }) {
           <Typography>
             <b>Jaati:</b> {raag.jaati}
           </Typography>
+
         </div>
 
+
         <Divider />
+
+
+        {/* ================= SWARAS ================= */}
 
         <div className="swaraList">
-          <Swara label="Arohan" value={raag.arohan} />
-          <Swara label="Avarohan" value={raag.avarohan} />
+
+          <Swara
+            label="Arohan"
+            value={raag.arohan}
+          />
+
+          <Swara
+            label="Avarohan"
+            value={raag.avarohan}
+          />
 
           <div className="twoColumns">
-            <Swara label="Vadi" value={raag.vadi} />
-            <Swara label="Samvadi" value={raag.samvadi} />
+
+            <Swara
+              label="Vadi"
+              value={raag.vadi}
+            />
+
+            <Swara
+              label="Samvadi"
+              value={raag.samvadi}
+            />
+
           </div>
 
-          <Swara label="Pakad" value={raag.pakad} />
+          <Swara
+            label="Pakad"
+            value={raag.pakad}
+          />
+
         </div>
+
 
         <Divider />
 
+
+        {/* ================= FOOTER ================= */}
+
         <div className="footer">
+
           <div className="details">
+
             <MousePointerClick size={22} />
-            <span>View Details</span>
+
+            <span>
+              View Details
+            </span>
+
           </div>
 
+
           <div className="explore">
+
             <button
+              type="button"
               className="explore"
               onClick={(event) => {
+
                 event.stopPropagation();
-                navigate(`/search?raag=${encodeURIComponent(raag.name)}`);
+
+                navigate(
+                  `/search?raag=${encodeURIComponent(
+                    raag.name
+                  )}`
+                );
+
               }}
             >
-              <span>Explore {raag.compositionCount}</span>
+
+              <span>
+                Explore {raag.compositionCount}
+              </span>
+
               <ArrowRight size={15} />
+
             </button>
+
           </div>
+
         </div>
+
       </Card>
+
     </div>
   );
 }
 
-export default function RaagCards() {
-  const navigate = useNavigate();
+
+// ======================================================
+// RAAG CARDS
+// ======================================================
+
+export default function RaagCards({
+  viewMode,
+  language
+}) {
+
   const trackRef = useRef(null);
 
-  const [selectedRaag, setSelectedRaag] = useState(null);
+  const [selectedRaag, setSelectedRaag] =
+    useState(null);
 
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
+  const [atStart, setAtStart] =
+    useState(true);
+
+  const [atEnd, setAtEnd] =
+    useState(false);
+
+  const [raags, setRaags] =
+    useState([]);
+
+  const [loading, setLoading] =
+    useState(true);
+
+  const [error, setError] =
+    useState(null);
+
+
+  // ====================================================
+  // CHECK SCROLL
+  // ====================================================
 
   const checkScroll = () => {
+
     const track = trackRef.current;
 
     if (!track) return;
 
-    setAtStart(track.scrollLeft <= 5);
+    setAtStart(
+      track.scrollLeft <= 5
+    );
+
     setAtEnd(
-      track.scrollLeft + track.clientWidth >= track.scrollWidth - 5
+      track.scrollLeft + track.clientWidth >=
+      track.scrollWidth - 5
     );
   };
 
-  const [raags, setRaags] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+
+  // ====================================================
+  // SCROLL
+  // ====================================================
 
   const scroll = (direction) => {
+
     trackRef.current?.scrollBy({
       left: direction * 450,
-      behavior: "smooth",
+      behavior: "smooth"
     });
+
   };
 
+
+  // ====================================================
+  // FETCH RAAGS
+  // ====================================================
+
   useEffect(() => {
+
     fetch("http://localhost:5000/api/raags")
-      .then(response => {
+
+      .then((response) => {
+
         if (!response.ok) {
-          throw new Error("Failed to fetch raags");
+          throw new Error(
+            "Failed to fetch raags"
+          );
         }
 
         return response.json();
+
       })
-      .then(data => {
+
+      .then((data) => {
+
         setRaags(data);
+
       })
-      .catch(error => {
+
+      .catch((error) => {
+
         console.error(error);
+
         setError(error.message);
+
       })
+
       .finally(() => {
+
         setLoading(false);
+
       });
+
   }, []);
+
+
+  // ====================================================
+  // LOADING / ERROR
+  // ====================================================
 
   if (loading) {
     return <div>Loading raags...</div>;
@@ -167,10 +338,21 @@ export default function RaagCards() {
     return <div>Error: {error}</div>;
   }
 
+
+  // ====================================================
+  // RENDER
+  // ====================================================
+
   return (
+
     <Box className="section">
+
       <div className="slider">
+
+        {/* LEFT BUTTON */}
+
         {!atStart && (
+
           <button
             className="navButton left"
             onClick={() => scroll(-1)}
@@ -178,7 +360,11 @@ export default function RaagCards() {
           >
             <ChevronLeft size={18} />
           </button>
+
         )}
+
+
+        {/* CARDS */}
 
         <div
           ref={trackRef}
@@ -187,18 +373,29 @@ export default function RaagCards() {
           role="radiogroup"
           aria-label="Select a raag"
         >
+
           {raags.map((raag, index) => (
+
             <RaagCard
               key={`${raag.name}-${index}`}
               raag={raag}
               index={index}
-              selected={selectedRaag === index}
+              selected={
+                selectedRaag === index
+              }
               onSelect={setSelectedRaag}
+              language={language}
             />
+
           ))}
+
         </div>
 
+
+        {/* RIGHT BUTTON */}
+
         {!atEnd && (
+
           <button
             className="navButton right"
             onClick={() => scroll(1)}
@@ -206,12 +403,23 @@ export default function RaagCards() {
           >
             <ChevronRight size={18} />
           </button>
+
         )}
+
       </div>
 
+
+      {/* ================= DETAILS ================= */}
+
       {selectedRaag !== null && (
-        <RaagDetails raag={raags[selectedRaag]} />
+
+        <RaagDetails
+          raag={raags[selectedRaag]}
+          language={language}
+        />
+
       )}
+
     </Box>
   );
 }
