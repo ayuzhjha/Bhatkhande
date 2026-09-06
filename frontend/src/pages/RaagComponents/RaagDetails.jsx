@@ -10,6 +10,14 @@ import {
 } from "lucide-react";
 import "./RaagDetails.css";
 
+const languageFonts = {
+  "ome-bhatkhande-bangla": "OmeBhatkhandeBangla",
+  "ome-bhatkhande-eng": "OmeBhatkhandeEnglish",
+  "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
+  "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
+  "ome-swarlipi": "OmeSwaralipi",
+};
+
 const details = {
   Bhairav: {
     notation: "Bhatkhande",
@@ -141,16 +149,19 @@ const details = {
   },
 };
 
-function InfoRow({ label, value }) {
+function InfoRow({ label, value, notation = false }) {
   return (
     <div className="infoRow">
       <span>{label}</span>
-      <strong>{value}</strong>
+
+      <strong className={notation ? "notationValue" : ""}>
+        {value}
+      </strong>
     </div>
   );
 }
 
-function NoteChart({ notes }) {
+function NoteChart({ notes, notationFont }) {
   return (
     <div className="chart">
       <div className="chartYAxis">
@@ -172,7 +183,14 @@ function NoteChart({ notes }) {
               style={{ height: `${item.value}%` }}
             />
 
-            <span className="barLabel">{item.note}</span>
+            <span
+              className="barLabel"
+              style={{
+                fontFamily: `"${notationFont}", sans-serif`,
+              }}
+            >
+              {item.note}
+            </span>
           </div>
         ))}
       </div>
@@ -209,13 +227,21 @@ function CompositionTable({ compositions }) {
   );
 }
 
-export default function RaagDetails({ raag }) {
+export default function RaagDetails({ raag, language }) {
   if (!raag) return null;
 
   const data = details[raag.name] || details.Bhairav;
 
+  const notationFont =
+    languageFonts[language] || "OmeSwaralipi";
+
   return (
-    <div className="detailsSection">
+    <div
+      className="detailsSection"
+      style={{
+        "--details-notation-font": notationFont,
+      }}
+    >
       {/* HEADER */}
 
       <div className="detailsHeader">
@@ -232,12 +258,6 @@ export default function RaagDetails({ raag }) {
         </div>
       </div>
 
-      {/* TABS */}
-
-      <div className="tabs">
-        <button className="tab active">Overview</button>
-      </div>
-
       {/* MAIN CONTENT */}
 
       <div className="detailsGrid">
@@ -251,11 +271,30 @@ export default function RaagDetails({ raag }) {
 
           <InfoRow label="Thaat" value={raag.thaat} />
           <InfoRow label="Jaati" value={raag.jaati} />
-          <InfoRow label="Vadi" value={raag.vadi} />
-          <InfoRow label="Samvadi" value={raag.samvadi} />
-          <InfoRow label="Arohana" value={raag.arohan} />
-          <InfoRow label="Avarohana" value={raag.avarohan} />
-          <InfoRow label="Pakad" value={raag.pakad} />
+          <InfoRow
+            label="Vadi"
+            value={raag.vadi}
+            notation
+          />
+
+          <InfoRow
+            label="Samvadi"
+            value={raag.samvadi}
+            notation
+          />
+
+          <InfoRow label="Arohana" value={raag.arohan} notation />
+
+          <InfoRow
+            label="Avarohana"
+            value={raag.avarohan}
+            notation />
+
+          <InfoRow
+            label="Pakad"
+            value={raag.pakad}
+            notation
+          />
           <InfoRow label="Notation System" value={data.notation} />
           <InfoRow
             label="Total Compositions"
@@ -273,7 +312,10 @@ export default function RaagDetails({ raag }) {
             <span> (Aggregate)</span>
           </Typography>
 
-          <NoteChart notes={data.notes} />
+          <NoteChart
+            notes={data.notes}
+            notationFont={notationFont}
+          />
 
           <Typography className="chartNote">
             Note: Counts are aggregated across all compositions of

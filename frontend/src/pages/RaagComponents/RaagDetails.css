@@ -1,3 +1,47 @@
+/* =========================
+   OME SWARA FONT
+   ========================= */
+
+@font-face {
+  font-family: "OmeSwaralipi";
+  src: url("/fonts/OmeSwarlipi.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeBangla";
+  src: url("/fonts/OmeBhatkhandeBangla.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeEnglish";
+  src: url("/fonts/OmeBhatkhandeEnglish.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandeHindi";
+  src: url("/fonts/OmeBhatkhandeHindi.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "OmeBhatkhandePunjabi";
+  src: url("/fonts/OmeBhatkhandePunjabi.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.notationValue {
+  font-family: var(--details-notation-font), sans-serif;
+  font-weight: 700;
+}
+
 .detailsSection {
   margin-top: 20px;
 
@@ -24,7 +68,7 @@
 }
 
 .detailsTitle {
-  font-size: 1rem !important;
+  font-size: 1.1rem !important;
   font-weight: 700 !important;
   color: #20252d;
 }
@@ -49,7 +93,7 @@
 
   color: #343941;
 
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
 
   cursor: pointer;
@@ -59,33 +103,6 @@
   background: #f8f6f2;
 }
 
-/* TABS */
-
-.tabs {
-  height: 1px;
-
-  position: relative;
-
-  margin-left: 110px;
-}
-
-.tab {
-  position: absolute;
-
-  bottom: 0;
-
-  height: 1px;
-
-  width: 90px;
-
-  border: none;
-
-  background: #2878df;
-
-  color: transparent;
-
-  cursor: pointer;
-}
 
 /* MAIN GRID */
 
@@ -115,7 +132,7 @@
 .panelTitle {
   margin-bottom: 7px !important;
 
-  font-size: 0.76rem !important;
+  font-size: 0.86rem !important;
   font-weight: 700 !important;
 
   color: #27303b;
@@ -136,10 +153,10 @@
   min-height: 20px;
 
   border-bottom: 1px solid #f1eee8;
-
+  padding: 4px 0;
   align-items: center;
 
-  font-size: 0.65rem;
+  font-size: 0.80rem;
 }
 
 .infoRow span {
@@ -158,11 +175,12 @@
 /* CHART */
 
 .chart {
-  height: 205px;
+  height: 90%;
 
   display: flex;
 
-  padding-top: 8px;
+  padding-top: 14px;
+  padding-bottom: 10px;
 }
 
 .chartYAxis {
@@ -174,7 +192,7 @@
 
   padding-bottom: 25px;
 
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   color: #5c636c;
 }
 
@@ -209,11 +227,11 @@
 }
 
 .bar {
-  width: 15px;
+  width: 30px;
 
   min-height: 3px;
 
-  border-radius: 2px 2px 0 0;
+  border-radius: 4px 4px 0 0;
 
   background: var(--bar-color, #3689df);
 }
@@ -237,10 +255,10 @@
 .barValue {
   position: absolute;
 
-  top: 4px;
+  top: -15px;
 
-  font-size: 0.58rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
 
   color: #414852;
 }
@@ -249,16 +267,17 @@
   height: 23px;
 
   padding-top: 5px;
-
-  font-size: 0.62rem;
-
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: -var(omeBhatkhandeHindi) !important;
   color: #3d434b;
 }
 
 .chartNote {
-  margin-top: 2px !important;
+  margin-top: 5px !important;
 
-  font-size: 0.58rem !important;
+  font-size: 0.78rem !important;
 
   color: #777c83;
 }
@@ -288,7 +307,7 @@
 
   background: #f7f5f1;
 
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   font-weight: 700;
 
   color: #363c45;
@@ -299,7 +318,7 @@
 
   border-top: 1px solid #efede8;
 
-  font-size: 0.6rem;
+  font-size: 0.76rem;
 
   color: #4f555d;
 }
@@ -330,7 +349,7 @@
 
   color: #2878df;
 
-  font-size: 0.66rem;
+  font-size: 0.86rem;
   font-weight: 600;
 
   cursor: pointer;
@@ -351,7 +370,7 @@
 .exploreTitle {
   margin-bottom: 8px !important;
 
-  font-size: 0.75rem !important;
+  font-size: 0.85rem !important;
   font-weight: 700 !important;
 
   color: #27303b;
@@ -388,9 +407,9 @@
 }
 
 .exploreCard:hover {
-  transform: translateY(-1px);
+  transform: scale(0.99);
 
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+  box-shadow:  -10px rgba(0, 0, 0, 0.07);
 }
 
 .exploreCard > span:last-child {
@@ -400,18 +419,18 @@
 }
 
 .exploreCard strong {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .exploreCard small {
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   color: #656b73;
 }
 
 .exploreIcon {
-  width: 28px;
-  height: 28px;
+  width: 38px;
+  height: 38px;
 
   flex-shrink: 0;
 
