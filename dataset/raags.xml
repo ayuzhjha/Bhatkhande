@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RAAGS>
+  <RAAG id="R001">
+    <RAAG_NAME>Bhairav</RAAG_NAME>
+    <THAAT>Bhairav</THAAT>
+    <AROHANA>s-R-g-m-p-D-n-su</AROHANA>
+    <AVAROHANA>su-n-D-p-m-g-R-s</AVAROHANA>
+    <VADI>D</VADI>
+    <SAMVADI>R</SAMVADI>
+    <JAATI>Sampoorna-Sampoorna</JAATI>
+    <PAKAD>s-g-m-p-D-p</PAKAD>
+    <CATEGORY>Bhairav</CATEGORY>
+  </RAAG>
+  <RAAG id="R002">
+    <RAAG_NAME>Poorvi</RAAG_NAME>
+    <THAAT>Poorvi</THAAT>
+    <AROHANA>s-R-g-M-p-D-n-su</AROHANA>
+    <AVAROHANA>su-n-D-p-M-g-R-s</AVAROHANA>
+    <VADI>g</VADI>
+    <SAMVADI>n</SAMVADI>
+    <JAATI>Sampoorna-Sampoorna</JAATI>
+    <PAKAD>nl-s-R-g-m-g-N-g-R-g-R-s</PAKAD>
+    <CATEGORY>Poorvi</CATEGORY>
+  </RAAG>
+  <RAAG id="R003">
+    <RAAG_NAME>Todi</RAAG_NAME>
+    <THAAT>Todi</THAAT>
+    <AROHANA>s-R-G-M-p-D-n-su</AROHANA>
+    <AVAROHANA>su-n-D-p-M-G-R-s</AVAROHANA>
+    <VADI>d</VADI>
+    <SAMVADI>g</SAMVADI>
+    <JAATI>Sampoorna-Sampoorna</JAATI>
+    <PAKAD>Dl-nl-s-R-G-R-s-M-G-R-G-R-s</PAKAD>
+    <CATEGORY>Todi</CATEGORY>
+  </RAAG>
+</RAAGS>

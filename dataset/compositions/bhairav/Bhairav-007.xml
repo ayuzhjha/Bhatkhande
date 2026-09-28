@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<COMPOSITION id="Bhairav-007">
+  <INFO>
+    <TITLE>Composition 121 Volume 2 Kramik Pustak Malika</TITLE>
+    <COMPOSER>Vishnu Narayan Bhatkhande</COMPOSER>
+    <NOTATION-SYSTEM>Bhatkhande</NOTATION-SYSTEM>
+    <YEAR>1923</YEAR>
+    <GENRE>Hindusthani Sangeet</GENRE>
+    <ADDITIONAL>http://ndl.iitkgp.ac.in/document/R2pPWGRxdkRWWnlvOVdPYzdzaWpTV0pYYTFIT0VnNTB6V1dnR1dJVW1kUT0</ADDITIONAL>
+  </INFO>
+  <CATEGORY>Bhairav</CATEGORY>
+  <RAAG_REF>R001</RAAG_REF>
+  <TAAL_REF>T002</TAAL_REF>
+  <SHEET>
+    <TOTAL_LINES>5</TOTAL_LINES>
+    <LINES>
+      <LINE INDEX="0">
+        <ROW INDEX="0">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;m  m  N  D</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>p  p  @pD  @mp</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>@DD @pm  p  -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>m  g  p  @mg </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="1">
+        <ROW INDEX="1">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;R  -  -  -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;R  R  s  -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;Dl  Dl  nl  s</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;R  R  s  -</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="2">
+        <ROW INDEX="2">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;nl  s  &lt;sup&gt;m&lt;/sup&gt;g  m</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>p  -  D  p</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>@pD  @ns  su  &lt;sup&gt;s&lt;/sup&gt;qD</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>eN  @Dp  m  @gm</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="3">
+        <ROW INDEX="3">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;m&lt;/sup&gt;g  m  p  p</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D  D  n  n</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>su  su  su  su</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>n  su  su  -</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="4">
+        <ROW INDEX="4">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;su&lt;/sup&gt;Ru  -  gu  @mugu</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;gu&lt;/sup&gt;Ru  -  su  -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;p&lt;/sup&gt;D  Ru  su  &lt;sup&gt;n&lt;/sup&gt;D</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>N  @Dp  m  @gm</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+    </LINES>
+  </SHEET>
+  <SOURCE_FILE>Bhairav-15-185.xml</SOURCE_FILE>
+</COMPOSITION>

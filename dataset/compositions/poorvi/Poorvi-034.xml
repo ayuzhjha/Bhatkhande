@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<COMPOSITION id="Poorvi-034">
+  <INFO>
+    <TITLE>Composition 156 Volume 2 Kramik Pustak Malika</TITLE>
+    <COMPOSER>Vishnu Narayan Bhatkhande</COMPOSER>
+    <NOTATION-SYSTEM>Bhatkhande</NOTATION-SYSTEM>
+    <YEAR>1923</YEAR>
+    <GENRE>Hindusthani Sangeet</GENRE>
+    <ADDITIONAL>http://ndl.iitkgp.ac.in/document/R2pPWGRxdkRWWnlvOVdPYzdzaWpTV0pYYTFIT0VnNTB6V1dnR1dJVW1kUT0</ADDITIONAL>
+  </INFO>
+  <CATEGORY>Poorvi</CATEGORY>
+  <RAAG_REF>R002</RAAG_REF>
+  <TAAL_REF>T002</TAAL_REF>
+  <SHEET>
+    <TOTAL_LINES>8</TOTAL_LINES>
+    <LINES>
+      <LINE INDEX="0">
+        <ROW INDEX="0">
+          <COL INDEX="0">
+            <CONTENT> s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="1">
+        <ROW INDEX="1">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;@nlR  g  &lt;sup&gt;D&lt;/sup&gt;M  D </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>@MD  @nsu  n  D </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> -  p  (p) q-w </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>w eg  m  g &lt;sup&gt;M&lt;/sup&gt;D </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="2">
+        <ROW INDEX="2">
+          <COL INDEX="0">
+            <CONTENT>M   g   R   s </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>-   &lt;sup&gt;n&lt;/sup&gt;su  -  n </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> D  p  M  p </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> M  g  m  g </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="3">
+        <ROW INDEX="3">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;nl  R   g   M </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;D&lt;/sup&gt;M &lt;sup&gt;D&lt;/sup&gt;@MD  M  g </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>@MR  g  -  M </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> g  R  s  s </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="4">
+        <ROW INDEX="4">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;M  M   g   - </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;D&lt;/sup&gt;M  M   D  - </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;su  su  su  - </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> Ru  - su   - </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="5">
+        <ROW INDEX="5">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;su  -   su   su </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>n  @nD   n  D </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;su&lt;/sup&gt;n  @nRu n  D </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> n  -  D  p </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="6">
+        <ROW INDEX="6">
+          <COL INDEX="0">
+            <CONTENT>@Mp #MpD  M  @pM </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;M&lt;/sup&gt;g  m   g  g </CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;nl  R  g  M </CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;D&lt;/sup&gt;M  @MD M  g </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="7">
+        <ROW INDEX="7">
+          <COL INDEX="0">
+            <CONTENT>M   R   g   M </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT> g  R   s  s </CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+    </LINES>
+  </SHEET>
+  <SOURCE_FILE>Poorvi-8-245.xml</SOURCE_FILE>
+</COMPOSITION>

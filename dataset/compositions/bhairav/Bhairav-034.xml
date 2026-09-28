@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<COMPOSITION id="Bhairav-034">
+  <INFO>
+    <TITLE>Composition 110 Volume 2 Kramik Pustak Malika</TITLE>
+    <COMPOSER>Vishnu Narayan Bhatkhande</COMPOSER>
+    <NOTATION-SYSTEM>Bhatkhande</NOTATION-SYSTEM>
+    <YEAR>1923</YEAR>
+    <GENRE>Hindusthani Sangeet</GENRE>
+    <ADDITIONAL>http://ndl.iitkgp.ac.in/document/R2pPWGRxdkRWWnlvOVdPYzdzaWpTV0pYYTFIT0VnNTB6V1dnR1dJVW1kUT0</ADDITIONAL>
+  </INFO>
+  <CATEGORY>Bhairav</CATEGORY>
+  <RAAG_REF>R001</RAAG_REF>
+  <TAAL_REF>T002</TAAL_REF>
+  <SHEET>
+    <TOTAL_LINES>7</TOTAL_LINES>
+    <LINES>
+      <LINE INDEX="0">
+        <ROW INDEX="0">
+          <COL INDEX="0">
+            <CONTENT>@sR &lt;sup&gt;m&lt;/sup&gt;g R s</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;n s R s</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;Dl - n n</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>s - s s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="1">
+        <ROW INDEX="1">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;m&lt;/sup&gt;g - m m</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;m m &lt;sup&gt;g&lt;/sup&gt;R R</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>R @gR @gm &lt;sup&gt;p&lt;/sup&gt;m</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;m R s s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="2">
+        <ROW INDEX="2">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;s&lt;/sup&gt;n s &lt;sup&gt;m&lt;/sup&gt;g m</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D - p -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;m R @gm &lt;sup&gt;p&lt;/sup&gt;m</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;R - s s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="3">
+        <ROW INDEX="3">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;m&lt;/sup&gt;p - p p</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D - n n</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>su - su &lt;sup&gt;su&lt;/sup&gt;n</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>su n su n</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="4">
+        <ROW INDEX="4">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;su&lt;/sup&gt;D - D D</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>n n su su</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;su&lt;/sup&gt;R - su su</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;su&lt;/sup&gt;n su &lt;sup&gt;n&lt;/sup&gt;D p</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="5">
+        <ROW INDEX="5">
+          <COL INDEX="0">
+            <CONTENT>&lt;sup&gt;g&lt;/sup&gt;m - g m</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>p - p p</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D D mu mu</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D - p p</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="6">
+        <ROW INDEX="6">
+          <COL INDEX="0">
+            <CONTENT>p D su -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>&lt;sup&gt;n&lt;/sup&gt;D D p -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>@mg @mR @gm p</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>m g R s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+    </LINES>
+  </SHEET>
+  <SOURCE_FILE>Bhairav-4-172.xml</SOURCE_FILE>
+</COMPOSITION>

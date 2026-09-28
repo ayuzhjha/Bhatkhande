@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='utf-8'?>
+<COMPOSITION id="Bhairav-020">
+  <INFO>
+    <TITLE>Composition 133 Volume 2 Kramik Pustak Malika</TITLE>
+    <COMPOSER>Vishnu Narayan Bhatkhande</COMPOSER>
+    <NOTATION-SYSTEM>Bhatkhande</NOTATION-SYSTEM>
+    <YEAR>1923</YEAR>
+    <GENRE>Hindusthani Sangeet</GENRE>
+    <ADDITIONAL>http://ndl.iitkgp.ac.in/document/R2pPWGRxdkRWWnlvOVdPYzdzaWpTV0pYYTFIT0VnNTB6V1dnR1dJVW1kUT0</ADDITIONAL>
+  </INFO>
+  <CATEGORY>Bhairav</CATEGORY>
+  <RAAG_REF>R001</RAAG_REF>
+  <TAAL_REF>T005</TAAL_REF>
+  <SHEET>
+    <TOTAL_LINES>10</TOTAL_LINES>
+    <LINES>
+      <LINE INDEX="0">
+        <ROW INDEX="0">
+          <COL INDEX="0">
+            <CONTENT> &lt;sup&gt; s&lt;/sup&gt;R -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>R -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> &lt;sup&gt; g&lt;/sup&gt;R -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>- R</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>s -</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="1">
+        <ROW INDEX="1">
+          <COL INDEX="0">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;s - </CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;Dl -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>s -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>nl s</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>s -</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="2">
+        <ROW INDEX="2">
+          <COL INDEX="0">
+            <CONTENT>R -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>s s</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> &lt;sup&gt; m&lt;/sup&gt;g @mg</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>m  &lt;sup&gt; m&lt;/sup&gt;R</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- m</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="3">
+        <ROW INDEX="3">
+          <COL INDEX="0">
+            <CONTENT> &lt;sup&gt; s&lt;/sup&gt;n  s</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>g m</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D D</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>p  -</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="4">
+        <ROW INDEX="4">
+          <COL INDEX="0">
+            <CONTENT>@mg @mR</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>g p</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>m g</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>m R</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="5">
+        <ROW INDEX="5">
+          <COL INDEX="0">
+            <CONTENT>n -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>- D</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>- -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>p -</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- m</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="6">
+        <ROW INDEX="6">
+          <COL INDEX="0">
+            <CONTENT>p p</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>D -</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>n n</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>s s</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="7">
+        <ROW INDEX="7">
+          <COL INDEX="0">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D -</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>- n</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>s R</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT> &lt;sup&gt; s&lt;/sup&gt;n s</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D p</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="8">
+        <ROW INDEX="8">
+          <COL INDEX="0">
+            <CONTENT>g m</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT>p p</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D -</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>mu  &lt;sup&gt; n&lt;/sup&gt;D</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- p</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+      <LINE INDEX="9">
+        <ROW INDEX="9">
+          <COL INDEX="0">
+            <CONTENT>D s</CONTENT>
+          </COL>
+          <COL INDEX="1">
+            <CONTENT> &lt;sup&gt; n&lt;/sup&gt;D p</CONTENT>
+          </COL>
+          <COL INDEX="2">
+            <CONTENT>m g</CONTENT>
+          </COL>
+          <COL INDEX="3">
+            <CONTENT>m  &lt;sup&gt; g&lt;/sup&gt;R</CONTENT>
+          </COL>
+          <COL INDEX="4">
+            <CONTENT>- s</CONTENT>
+          </COL>
+        </ROW>
+      </LINE>
+    </LINES>
+  </SHEET>
+  <SOURCE_FILE>Bhairav-27-202.xml</SOURCE_FILE>
+</COMPOSITION>
