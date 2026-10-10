@@ -22,18 +22,18 @@ async function getDashboardStats() {
 
     const raagDistributionQuery = `
     array {
-        for $raag in distinct-values(
-            db:get("Bhatkhande")//RAAG/RAAG_NAME
-        )
-        let $count := count(
-            db:get("Bhatkhande")//RAAG/RAAG_NAME[. = $raag]
-        )
-        return map {
-            "name": $raag,
-            "count": $count
-        }
+    for $raag in db:get("Bhatkhande")//RAAG/RAAG_NAME
+    let $name := normalize-space(string($raag))
+    let $count := count(
+        db:get("Bhatkhande")//COMPOSITION[
+            normalize-space(string(CATEGORY)) = $name
+        ]
+    )
+    return map {
+        "name": $name,
+        "count": $count
     }
-`;
+}`;
 
     const totalCompositions = await runQuery(countCompositionQuery);
     const totalRaags = await runQuery(countRaagQuery);
@@ -45,7 +45,7 @@ async function getDashboardStats() {
     // const validity = 98;
 
     //actual validity based on req fields and valid raag taal 
-    
+
     const validityQuery = `
     let $compositions := db:get("Bhatkhande")//COMPOSITION
     let $raags := db:get("Bhatkhande")//RAAGS/RAAG

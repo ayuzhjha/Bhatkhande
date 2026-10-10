@@ -11,6 +11,8 @@ import {
 
 import { useEffect, useState } from "react";
 
+import { PieChart } from "@mui/x-charts/PieChart";
+
 
 export default function Dashboard() {
 
@@ -27,7 +29,7 @@ export default function Dashboard() {
       });
   }, []);
 
-  
+
   if (!dashboardData) {
     return <div>Loading...</div>;
   }
@@ -113,6 +115,7 @@ export default function Dashboard() {
 
       {/* Bottom Section */}
       <section className="bottom-grid">
+
         {/* Left Card */}
         <div className="bottom-card">
           <h2 className="card-title">RAAG DISTRIBUTION</h2>
@@ -121,44 +124,75 @@ export default function Dashboard() {
 
           <div className="chart-section">
             <div className="chart-placeholder">
-              <div className="circle">
-                <h2>116</h2>
+              <PieChart
+                series={[
+                  {
+                    data: dashboardData.raagDistribution.map((raag, index) => ({
+                      id: index,
+                      value: raag.count,
+                      label: raag.name,
+                      color: [
+                        "#3b82f6",
+                        "#22c55e",
+                        "#f97316",
+                        "#8b5cf6",
+                        "#14b8a6",
+                        "#ef4444",
+                      ][index % 6],
+                    })),
+                    innerRadius: 55,
+                    outerRadius: 80,
+                    paddingAngle: 2,
+                    cornerRadius: 3,
+                  },
+                ]}
+                width={180}
+                height={180}
+                hideLegend
+              />
+
+              {/* Centre label overlay — no extra circle */}
+              <div className="chart-center-label">
+                <h2>{dashboardData.totalComposition}</h2>
                 <span>Total</span>
               </div>
             </div>
 
             <div className="legend">
-              <div>
-                <span className="dot blue"></span>
-                Bhairav (36%)
-              </div>
+              {dashboardData.raagDistribution.map((raag, index) => (
+                <div className="legend-item" key={raag.name}>
+                  <span
+                    className="dot"
+                    style={{
+                      backgroundColor: [
+                        "#3b82f6",
+                        "#22c55e",
+                        "#f97316",
+                        "#8b5cf6",
+                        "#14b8a6",
+                        "#ef4444",
+                      ][index % 6],
+                    }}
+                  />
 
-              <div>
-                <span className="dot purple"></span>
-                Todi (34%)
-              </div>
+                  <span>{raag.name}</span>
 
-              <div>
-                <span className="dot orange"></span>
-                Poorvi (34%)
-              </div>
-
-              <div>
-                <span className="dot green"></span>
-                Kalyan (10%)
-              </div>
-
-              <div>
-                <span className="dot teal"></span>
-                Khamaj (7%)
-              </div>
+                  <span className="percentage">
+                    {(
+                      (raag.count / dashboardData.totalComposition) *
+                      100
+                    ).toFixed(2)}%
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
           <p className="dataset-note">
-            * Dataset currently contains 10 Raags.
+            * Dataset currently contains {dashboardData.totalRaags} Raags.
           </p>
         </div>
+
 
         {/* Right Card */}
         <div className="bottom-card">

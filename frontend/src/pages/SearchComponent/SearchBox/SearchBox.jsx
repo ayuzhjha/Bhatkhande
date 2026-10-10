@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import "./SearchBox.css";
 
+
+
 // --- Static option lists (swap for API data / props as needed) ---
 const RAAG_OPTIONS = ["Yaman", "Bhairav", "Bhupali", "Bageshri", "Malkauns", "Kafi", "Todi", "Bhairavi"];
 const TAAL_OPTIONS = ["Teentaal", "Ektaal", "Jhaptaal", "Rupak", "Dadra", "Keherwa"];
