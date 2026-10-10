@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Music, Disc3, CircleDot, Target, Layers, Shapes,
   FileText, Calendar, Type, CheckCircle2,
@@ -8,14 +8,14 @@ import "./SearchBox.css";
 
 
 
-// --- Static option lists (swap for API data / props as needed) ---
-const RAAG_OPTIONS = ["Yaman", "Bhairav", "Bhupali", "Bageshri", "Malkauns", "Kafi", "Todi", "Bhairavi"];
-const TAAL_OPTIONS = ["Teentaal", "Ektaal", "Jhaptaal", "Rupak", "Dadra", "Keherwa"];
-const VADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
-const SAMVADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
-const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
-const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
-const NOTATION_OPTIONS = ["Bhatkhande", "Paluskar"];
+// // --- Static option lists (swap for API data / props as needed) ---
+// const RAAG_OPTIONS = ["Yaman", "Bhairav", "Bhupali", "Bageshri", "Malkauns", "Kafi", "Todi", "Bhairavi"];
+// const TAAL_OPTIONS = ["Teentaal", "Ektaal", "Jhaptaal", "Rupak", "Dadra", "Keherwa"];
+// const VADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
+// const SAMVADI_OPTIONS = ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"];
+// const THAAT_OPTIONS = ["Bilawal", "Kalyan", "Khamaj", "Bhairav", "Bhairavi", "Kafi", "Asavari", "Todi", "Purvi", "Marwa"];
+// const JAATI_OPTIONS = ["Audav", "Shadav", "Sampoorna"];
+// const NOTATION_OPTIONS = ["Bhatkhande", "Paluskar"];
 
 const INITIAL_FILTERS = {
   raag: "",
@@ -58,6 +58,27 @@ export default function SearchBox({ onSearch, onReset }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
 
+  const [options, setOptions] = useState(null);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/search/options")
+      .then((res) => res.json())
+      .then((data) => {
+        setOptions(data);
+      })
+      .catch(err => console.error("Failed to get Search Options", err));
+  }, []);
+
+  //searchOptions 
+
+  const RAAG_OPTIONS = options?.raag || [];
+  const TAAL_OPTIONS = options?.taal || [];
+  const VADI_OPTIONS = options?.vadi || [];
+  const SAMVADI_OPTIONS = options?.samvadi || [];
+  const THAAT_OPTIONS = options?.thaat || [];
+  const JAATI_OPTIONS = options?.jaati || [];
+  const NOTATION_OPTIONS = options?.notation || [];
+
   const update = (key) => (value) => setFilters((f) => ({ ...f, [key]: value }));
 
   const handleReset = () => {
@@ -73,21 +94,21 @@ export default function SearchBox({ onSearch, onReset }) {
 
   // Build active filter summary for the collapsed view — each has icon + color theme
   const activeFilters = [
-    filters.raag      && { label: "Raag",     value: filters.raag,     icon: Music,        color: "tag-violet" },
-    filters.taal      && { label: "Taal",     value: filters.taal,     icon: Disc3,        color: "tag-amber" },
-    filters.vadi      && { label: "Vadi",     value: filters.vadi,     icon: CircleDot,    color: "tag-emerald" },
-    filters.samvadi   && { label: "Samvadi",  value: filters.samvadi,  icon: Target,       color: "tag-cyan" },
-    filters.thaat     && { label: "Thaat",    value: filters.thaat,    icon: Layers,       color: "tag-rose" },
-    filters.jaati     && { label: "Jaati",    value: filters.jaati,    icon: Shapes,       color: "tag-sky" },
-    filters.notation  && { label: "Notation", value: filters.notation, icon: FileText,     color: "tag-indigo" },
+    filters.raag && { label: "Raag", value: filters.raag, icon: Music, color: "tag-violet" },
+    filters.taal && { label: "Taal", value: filters.taal, icon: Disc3, color: "tag-amber" },
+    filters.vadi && { label: "Vadi", value: filters.vadi, icon: CircleDot, color: "tag-emerald" },
+    filters.samvadi && { label: "Samvadi", value: filters.samvadi, icon: Target, color: "tag-cyan" },
+    filters.thaat && { label: "Thaat", value: filters.thaat, icon: Layers, color: "tag-rose" },
+    filters.jaati && { label: "Jaati", value: filters.jaati, icon: Shapes, color: "tag-sky" },
+    filters.notation && { label: "Notation", value: filters.notation, icon: FileText, color: "tag-indigo" },
     (filters.yearFrom || filters.yearTo) && {
       label: "Year",
       value: `${filters.yearFrom || "*"} – ${filters.yearTo || "*"}`,
       icon: Calendar,
       color: "tag-orange",
     },
-    filters.searchText    && { label: "Text",  value: filters.searchText,  icon: Type,          color: "tag-teal" },
-    filters.onlyWithPakad && { label: "Pakad", value: "Yes",               icon: CheckCircle2,  color: "tag-fuchsia" },
+    filters.searchText && { label: "Text", value: filters.searchText, icon: Type, color: "tag-teal" },
+    filters.onlyWithPakad && { label: "Pakad", value: "Yes", icon: CheckCircle2, color: "tag-fuchsia" },
   ].filter(Boolean);
 
   return (

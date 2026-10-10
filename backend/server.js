@@ -18,6 +18,10 @@ const raagRoutes = require("./routes/raag.routes");
 
 app.use("/api/raags", raagRoutes);
 
+const searchRoutes = require("./routes/search.routes");
+
+app.use("/api/search", searchRoutes);
+
 const PORT = 5000;
 
 app.listen(PORT, () => {
