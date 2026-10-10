@@ -5,17 +5,17 @@ async function getAllRaags() {
     const query = `
         array {
             for $name in distinct-values(
-                db:get("BhatkhandeDataset")//RAAG/RAAG_NAME
+                db:get("Bhatkhande")//RAAG/RAAG_NAME
             )
 
             let $raag := (
-                db:get("BhatkhandeDataset")//RAAG[
+                db:get("Bhatkhande")//RAAG[
                     RAAG_NAME = $name
                 ]
             )[1]
 
             let $compositionCount := count(
-                db:get("BhatkhandeDataset")//RAAG/RAAG_NAME[
+                db:get("Bhatkhande")//RAAG/RAAG_NAME[
                     . = $name
                 ]
             )

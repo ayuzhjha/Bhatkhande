@@ -3,30 +3,30 @@ const { runQuery } = require("./basex");
 async function getDashboardStats() {
 
     const countCompositionQuery = `
-        count(db:get("BhatkhandeDataset"))
+        count(db:get("Bhatkhande")//COMPOSITION)
     `;
 
     const countRaagQuery = `
-         count(distinct-values(db:get("BhatkhandeDataset")//RAAG/RAAG_NAME))
+         count(distinct-values(db:get("Bhatkhande")//RAAG/RAAG_NAME))
     `;
 
     const countTaalQuery = `
-        count(distinct-values(db:get("BhatkhandeDataset")//TAAL/TAAL_NAME))
+        count(distinct-values(db:get("Bhatkhande")//TAAL/TAAL_NAME))
     `;
 
     const countXMLQuery = `
-        count(db:get("BhatkhandeDataset"))
+        count(db:get("Bhatkhande"))
     `;
 
-//raag distribution query
+    //raag distribution query
 
     const raagDistributionQuery = `
     array {
         for $raag in distinct-values(
-            db:get("BhatkhandeDataset")//RAAG/RAAG_NAME
+            db:get("Bhatkhande")//RAAG/RAAG_NAME
         )
         let $count := count(
-            db:get("BhatkhandeDataset")//RAAG/RAAG_NAME[. = $raag]
+            db:get("Bhatkhande")//RAAG/RAAG_NAME[. = $raag]
         )
         return map {
             "name": $raag,
@@ -42,7 +42,37 @@ async function getDashboardStats() {
     const raagDistributionResult = await runQuery(raagDistributionQuery);
     const raagDistribution = JSON.parse(raagDistributionResult);
 
-    const validity = 98;
+    // const validity = 98;
+
+    //actual validity based on req fields and valid raag taal 
+    
+    const validityQuery = `
+    let $compositions := db:get("Bhatkhande")//COMPOSITION
+    let $raags := db:get("Bhatkhande")//RAAGS/RAAG
+    let $taals := db:get("Bhatkhande")//TAALS/TAAL
+
+    let $total := count($compositions)
+
+    let $valid := count(
+        $compositions[
+            INFO
+            and SHEET
+            and CATEGORY
+            and RAAG_REF
+            and TAAL_REF
+            and RAAG_REF = $raags/@id
+            and TAAL_REF = $taals/@id
+        ]
+    )
+
+    return
+        if ($total = 0)
+        then 0
+        else round($valid div $total * 100)`;
+
+    const validityResult = await runQuery(validityQuery);
+    const validity = Number(validityResult);
+
     const publication = 1923;
 
     return {
