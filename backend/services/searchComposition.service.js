@@ -24,9 +24,6 @@ async function searchOptions() {
     const jaatiOptions = await runQuery(jaatis);
     const notationOptions = await runQuery(notations);
 
-    //searchResults
-
-
     return {
         raag: JSON.parse(raagOptions || "[]"),
         taal: JSON.parse(taalOptions || "[]"),
@@ -40,4 +37,59 @@ async function searchOptions() {
 
 }
 
-module.exports = { searchOptions };
+async function searchCompositions(filters) {
+    const { raag, taal, vadi, thaat, yearFrom, yearTo } = filters;
+
+    const values = {
+        raag: filters.raag || "",
+        taal: filters.taal || "",
+        vadi: filters.vadi || "",
+        samvadi: filters.samvadi || "",
+        thaat: filters.thaat || "",
+        jaati: filters.jaati || "",
+    };
+
+    const query = `declare variable $raag external := "";
+                    declare variable $taal external := "";
+                    declare variable $vadi external := "";
+                    declare variable $samvadi external := "";
+                    declare variable $thaat external := "";
+                    declare variable $jaati external := "";
+
+                    for $c in db:get("Bhatkhande")//COMPOSITION
+                    let $r := db:get("Bhatkhande")//RAAG[@id = $c/RAAG_REF]
+                    let $t := db:get("Bhatkhande")//TAAL[@id = $c/TAAL_REF]
+
+                    where
+                    ($raag = "" or $r/RAAG_NAME = $raag)
+                    and ($taal = "" or $t/TAAL_NAME = $taal)
+                    and ($vadi = "" or $r/VADI = $vadi)
+                    and ($samvadi = "" or $r/SAMVADI = $samvadi)
+                    and ($thaat = "" or $r/THAAT = $thaat)
+                    and ($jaati = "" or $r/JAATI = $jaati)
+
+                    return [
+                            string($c/SOURCE_FILE),
+                            string($r/RAAG_NAME),
+                            string($t/TAAL_NAME),
+                            concat(string($t/TAAL_NAME), " (", string($t/MAATRA), " Matra)"),
+                            string($r/VADI),
+                            string($r/SAMVADI),
+                            string($r/THAAT),
+                            string($r/JAATI),
+                            concat(string($r/JAATI), " - ", string($r/JAATI)),
+                            string($r/AROHANA),
+                            string($r/AVAROHANA),
+                            string($r/PAKAD),
+                            string($c/INFO/NOTATION-SYSTEM),
+                            string($c/INFO/PAGE-NO),
+                            string($c/INFO/YEAR),
+                            $c/SHEET/LINES/LINE/ROW/COL/CONTENT/string()
+                    ]`
+    const compositionResult = await runQuery(query, values);
+
+    return JSON.parse(compositionResult || "[]");
+
+}
+
+module.exports = { searchOptions, searchCompositions };
