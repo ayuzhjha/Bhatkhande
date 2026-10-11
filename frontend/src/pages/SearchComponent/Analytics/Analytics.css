@@ -9,6 +9,15 @@
   overflow: hidden;
 }
 
+.note-badge sup {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  font-weight: 700;
+  margin-right: 1px;
+}
+
+
 .analytics-topbar {
   display: flex;
   align-items: center;
@@ -270,4 +279,101 @@
   max-height: 420px;
   overflow-y: auto;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* --- Frequency Distribution Chart --- */
+.custom-chart-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 16px 8px 8px;
+  box-sizing: border-box;
+}
+
+.custom-chart-y-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+  padding-left: 36px;
+}
+
+.custom-chart-main {
+  display: flex;
+  height: 260px;
+  gap: 12px;
+  width: 100%;
+}
+
+.custom-chart-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-align: right;
+  padding-bottom: 28px;
+}
+
+.custom-chart-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  border-bottom: 2px solid #cbd5e1;
+  background-image: repeating-linear-gradient(to bottom,
+      transparent 0,
+      transparent 54px,
+      #f1f5f9 55px);
+  padding: 0 8px;
+  height: calc(100% - 28px);
+}
+
+.custom-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+  min-width: 28px;
+  flex: 1;
+  max-width: 44px;
+}
+
+.custom-bar-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.custom-bar-fill {
+  width: 28px;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+
+.custom-bar-fill:hover {
+  filter: brightness(1.1);
+}
+
+.custom-bar-lbl {
+  position: absolute;
+  bottom: -28px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  padding-top: 6px;
+}
+
+.custom-chart-x-title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 36px;
 }

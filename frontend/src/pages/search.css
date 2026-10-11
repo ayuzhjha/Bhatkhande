@@ -4,3 +4,112 @@
   padding: 0 24px 24px;
   box-sizing: border-box;
 }
+
+/* ---- Search page header (language switcher bar) ---- */
+
+.search-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 20px;
+}
+
+/* ---- Language switcher (shared with Raag page) ---- */
+
+.search-page .language-switcher {
+  position: relative;
+}
+
+.search-page .browse-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 40px;
+  padding: 8px 16px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+
+  background: #ffffff;
+  color: #475569;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.search-page .browse-view-btn:hover {
+  background: #f8fafc;
+}
+
+.search-page .language-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+
+  min-width: 230px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 5px;
+
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.05),
+    0 10px 20px rgba(0, 0, 0, 0.08);
+
+  z-index: 1000;
+}
+
+.search-page .language-menu button {
+  width: 100%;
+
+  padding: 9px 11px;
+
+  border: none;
+  border-radius: 5px;
+
+  background: transparent;
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  text-align: left;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.search-page .language-menu button:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+.search-page .language-menu button.selected {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.search-page .language-menu button.selected:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+}

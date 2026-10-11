@@ -1,8 +1,17 @@
 import React, { useState } from "react";
-import { Eye, Download, ArrowDownToLine, Columns3, ChevronDown } from "lucide-react";
+import { Eye, ArrowDownToLine, Columns3, ChevronDown } from "lucide-react";
 import "./Results.css";
 
-export default function Results({ results, onView, selectedId }) {
+const LANGUAGE_FONTS = {
+  "ome-bhatkhande-bangla": "OmeBhatkhandeBangla",
+  "ome-bhatkhande-eng": "OmeBhatkhandeEnglish",
+  "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
+  "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
+  "ome-swarlipi": "OmeSwaralipi",
+};
+
+export default function Results({ results, onView, selectedId, language = "ome-bhatkhande-eng" }) {
+  const currentFont = LANGUAGE_FONTS[language] || "OmeBhatkhandeEnglish";
   const [currentPage, setCurrentPage] = useState(1);
 
   const pageSize = 5;
@@ -13,6 +22,8 @@ export default function Results({ results, onView, selectedId }) {
     (currentPage - 1) * pageSize,
     currentPage * pageSize
   );
+
+
 
   return (
     <div className="results-card">
@@ -50,7 +61,7 @@ export default function Results({ results, onView, selectedId }) {
               <th>Samvadi</th>
               <th>Thaat</th>
               <th>Jaati</th>
-              <th>Page No.</th>
+              {/* <th>Page No.</th> */}
               <th>Year</th>
               <th>Actions</th>
             </tr>
@@ -68,11 +79,11 @@ export default function Results({ results, onView, selectedId }) {
                 <td>{row.fileName}</td>
                 <td>{row.raag}</td>
                 <td>{row.taal}</td>
-                <td>{row.vadi}</td>
-                <td>{row.samvadi}</td>
+                <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.vadi}</td>
+                <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.samvadi}</td>
                 <td>{row.thaat}</td>
                 <td>{row.jaati}</td>
-                <td>{row.pageNo}</td>
+                {/* <td>{row.pageNo}</td> */}
                 <td>{row.year}</td>
 
                 <td>
@@ -83,11 +94,11 @@ export default function Results({ results, onView, selectedId }) {
                       title="View analytics"
                       onClick={() => onView?.(row)}
                     >
-                      <Eye size={16} className="search-icon-inline" />
+                      <Eye size={15} className="search-icon-inline" /> View
                     </button>
 
-                    <button className="icon-btn download-btn" title="Download">
-                      <Download size={16} className="search-icon-inline" />
+                    <button className="action-btn download-btn" title="Download">
+                      <ArrowDownToLine size={15} className="search-icon-inline" /> Download
                     </button>
                   </div>
                 </td>
@@ -96,7 +107,8 @@ export default function Results({ results, onView, selectedId }) {
 
             {results.length === 0 && (
               <tr>
-                <td colSpan={11} style={{ textAlign: "center" }}>
+                <td colSpan={10} style={{ textAlign: "center" }}>
+                  {/* <td colSpan={11} style={{ textAlign: "center" }}> */}
                   No compositions found.
                 </td>
               </tr>

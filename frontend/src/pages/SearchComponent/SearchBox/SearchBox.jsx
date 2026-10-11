@@ -31,14 +31,20 @@ const INITIAL_FILTERS = {
   onlyWithPakad: false,
 };
 
-function FilterSelect({ label, value, onChange, options }) {
+function FilterSelect({ label, value, onChange, options, font = "" }) {
+  const style = font ? { fontFamily: font } : {};
   return (
     <div className="search-field">
       <label className="search-label">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="search-select">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="search-select"
+        style={style}
+      >
         <option value="">Select {label}</option>
         {options.map((opt) => (
-          <option key={opt} value={opt}>
+          <option key={opt} value={opt} style={style}>
             {opt}
           </option>
         ))}
@@ -47,14 +53,18 @@ function FilterSelect({ label, value, onChange, options }) {
   );
 }
 
-/**
- * SearchBox
- * ---------
- * Props:
- *   onSearch(filters) -> called when the user clicks "Search"
- *   onReset()          -> called when the user clicks "Reset"
- */
-export default function SearchBox({ onSearch, onReset }) {
+
+const LANGUAGE_FONTS = {
+  "ome-bhatkhande-bangla": "OmeBhatkhandeBangla",
+  "ome-bhatkhande-eng": "OmeBhatkhandeEnglish",
+  "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
+  "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
+  "ome-swarlipi": "OmeSwaralipi",
+};
+
+export default function SearchBox({ onSearch, onReset, language = "ome-bhatkhande-eng" }) {
+  const currentFont = LANGUAGE_FONTS[language] || "OmeBhatkhandeEnglish";
+
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [filters, setFilters] = useState(INITIAL_FILTERS);
 
@@ -158,8 +168,8 @@ export default function SearchBox({ onSearch, onReset }) {
           <div className="search-grid">
             <FilterSelect label="Raag" value={filters.raag} onChange={update("raag")} options={RAAG_OPTIONS} />
             <FilterSelect label="Taal" value={filters.taal} onChange={update("taal")} options={TAAL_OPTIONS} />
-            <FilterSelect label="Vadi" value={filters.vadi} onChange={update("vadi")} options={VADI_OPTIONS} />
-            <FilterSelect label="Samvadi" value={filters.samvadi} onChange={update("samvadi")} options={SAMVADI_OPTIONS} />
+            <FilterSelect label="Vadi" value={filters.vadi} onChange={update("vadi")} options={VADI_OPTIONS} isMusical />
+            <FilterSelect label="Samvadi" value={filters.samvadi} onChange={update("samvadi")} options={SAMVADI_OPTIONS} isMusical />
           </div>
 
           {/* Row 2 */}

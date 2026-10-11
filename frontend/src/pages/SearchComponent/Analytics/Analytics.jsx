@@ -1,9 +1,17 @@
 import React, { useMemo, useState } from "react";
-import { BarChart } from "@mui/x-charts/BarChart";
 import {
-  X, Copy, Check, Download, AudioLines, BarChart3, FileCode2,
+  X, Copy, Check, ArrowDownToLine, AudioLines, BarChart3, FileCode2,
 } from "lucide-react";
 import "./Analytics.css";
+
+// Language → font-family mapping (matches RaagCards)
+const LANGUAGE_FONTS = {
+  "ome-bhatkhande-bangla": "OmeBhatkhandeBangla",
+  "ome-bhatkhande-eng": "OmeBhatkhandeEnglish",
+  "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
+  "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
+  "ome-swarlipi": "OmeSwaralipi",
+};
 
 // Distinct color per swara, used to color both the note-sequence badges
 // and the frequency-distribution bars.
@@ -25,14 +33,29 @@ const NOTE_COLORS = {
 
 const FALLBACK_COLOR = "#64748b";
 
+const CANONICAL_SWARAS = ["s", "S", "r", "R", "g", "G", "m", "M", "p", "P", "d", "D", "n", "N"];
+
+function getNoteColor(text) {
+  if (!text) return FALLBACK_COLOR;
+  const clean = text.replace(/<[^>]+>/g, "").trim();
+  if (NOTE_COLORS[clean]) return NOTE_COLORS[clean];
+  const match = clean.match(/[sSrRgGmMpPdDnN]/);
+  if (match && NOTE_COLORS[match[0]]) {
+    return NOTE_COLORS[match[0]];
+  }
+  return FALLBACK_COLOR;
+}
+
+
+
 const TABS = [
   { key: "sequence", label: "Note Sequence", icon: AudioLines },
   { key: "frequency", label: "Frequency Distribution", icon: BarChart3 },
   { key: "xml", label: "XML Preview", icon: FileCode2 },
 ];
 
-function buildXmlPreview(composition) {
-  const flatNotes = (composition.noteSequence || [])
+function buildXmlPreview(composition, noteSequence) {
+  const flatNotes = (noteSequence || [])
     .flat()
     .map((n) => `    <note>${n}</note>`)
     .join("\n");
@@ -46,7 +69,7 @@ function buildXmlPreview(composition) {
     <samvadi>${composition.samvadi}</samvadi>
     <thaat>${composition.thaat}</thaat>
     <jaati>${composition.jaatiDetail || composition.jaati}</jaati>
-    <notationSystem>${composition.notation}</notationSystem>
+    <notationSystem>${composition.notationSystem}</notationSystem>
     <pageNo>${composition.pageNo}</pageNo>
     <year>${composition.year}</year>
   </metadata>
@@ -72,43 +95,50 @@ function downloadTextFile(filename, contents, mime = "text/plain") {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Analytics
- * ---------
- * Renders the "Note Sequence / Frequency Distribution / XML Preview" panel
- * for a single composition (Material UI Charts powers the frequency bar chart).
- *
- * Props:
- *   composition -> row object from Results (see Results.jsx for shape)
- *   onClose()   -> called when the user closes the panel
- */
-export default function Analytics({ composition, onClose }) {
+export default function Analytics({ composition, onClose, language = "ome-bhatkhande-eng" }) {
+  const currentFont = LANGUAGE_FONTS[language] || "OmeBhatkhandeEnglish";
   const [activeTab, setActiveTab] = useState("sequence");
   const [copied, setCopied] = useState(false);
 
-  const notes = useMemo(
-    () => (composition?.frequency ? Object.keys(composition.frequency) : []),
-    [composition]
-  );
-
-  const frequencyValues = useMemo(
-    () => notes.map((note) => composition?.frequency?.[note] ?? 0),
-    [composition, notes]
-  );
-
-  const noteColors = useMemo(
-    () => notes.map((note) => NOTE_COLORS[note] || FALLBACK_COLOR),
-    [notes]
-  );
-
-  const sequenceText = useMemo(() => {
-    if (!composition?.noteSequence) return "";
-    return composition.noteSequence.map((line) => line.join(" ")).join(" | ") + " ||";
+  const noteSequence = useMemo(() => {
+    const raw = composition?.content;
+    if (!raw || !Array.isArray(raw) || raw.length === 0) return [];
+    const filtered = raw.map((n) => n.trim()).filter(Boolean);
+    return filtered.length > 0 ? [filtered] : [];
   }, [composition]);
 
-  const xmlPreview = useMemo(() => (composition ? buildXmlPreview(composition) : ""), [composition]);
+  const frequency = useMemo(() => {
+    const raw = composition?.content;
+    if (!raw || !Array.isArray(raw)) return {};
+    const freq = {};
+    raw.forEach((cell) => {
+      const cleaned = cell.replace(/<[^>]+>/g, "");
+      const swaras = cleaned.match(/[sSrRgGmMpPdDnN]/g) || [];
+      swaras.forEach((s) => {
+        freq[s] = (freq[s] || 0) + 1;
+      });
+    });
+    return freq;
+  }, [composition]);
+
+  const chartNotes = useMemo(() => {
+    return CANONICAL_SWARAS.filter((s) => (frequency[s] || 0) > 0);
+  }, [frequency]);
+
+  const maxFreq = useMemo(() => {
+    const vals = chartNotes.map((n) => frequency[n] || 0);
+    return vals.length > 0 ? Math.max(...vals, 5) : 50;
+  }, [chartNotes, frequency]);
+
+  const sequenceText = useMemo(() => {
+    if (noteSequence.length === 0) return "";
+    return noteSequence.map((line) => line.join(" ")).join(" | ") + " ||";
+  }, [noteSequence]);
+
+  const xmlPreview = useMemo(() => (composition ? buildXmlPreview(composition, noteSequence) : ""), [composition, noteSequence]);
 
   if (!composition) return null;
+
 
   const handleCopySequence = async () => {
     try {
@@ -121,7 +151,7 @@ export default function Analytics({ composition, onClose }) {
   };
 
   const handleDownloadCsv = () => {
-    const rows = ["Note,Frequency", ...notes.map((n) => `${n},${composition.frequency[n]}`)];
+    const rows = ["Note,Frequency", ...notes.map((n) => `${n},${frequency[n]}`)];
     downloadTextFile(`${composition.fileName.replace(/\.xml$/, "")}-frequency.csv`, rows.join("\n"), "text/csv");
   };
 
@@ -145,22 +175,22 @@ export default function Analytics({ composition, onClose }) {
 
           <div className="analytics-details-label">Composition Details</div>
           <dl className="analytics-details-list">
-            <div className="analytics-details-row"><dt>Raag</dt><dd>{composition.raag}</dd></div>
-            <div className="analytics-details-row"><dt>Taal</dt><dd>{composition.taalDetail || composition.taal}</dd></div>
-            <div className="analytics-details-row"><dt>Vadi</dt><dd>{composition.vadi}</dd></div>
-            <div className="analytics-details-row"><dt>Samvadi</dt><dd>{composition.samvadi}</dd></div>
-            <div className="analytics-details-row"><dt>Thaat</dt><dd>{composition.thaat}</dd></div>
-            <div className="analytics-details-row"><dt>Jaati</dt><dd>{composition.jaatiDetail || composition.jaati}</dd></div>
-            <div className="analytics-details-row"><dt>Arohana</dt><dd>{composition.arohana}</dd></div>
-            <div className="analytics-details-row"><dt>Avarohana</dt><dd>{composition.avarohana}</dd></div>
-            <div className="analytics-details-row"><dt>Pakad</dt><dd>{composition.pakad}</dd></div>
-            <div className="analytics-details-row"><dt>Notation System</dt><dd>{composition.notation}</dd></div>
-            <div className="analytics-details-row"><dt>Page No.</dt><dd>{composition.pageNo}</dd></div>
-            <div className="analytics-details-row"><dt>Year</dt><dd>{composition.year}</dd></div>
+            <div className="analytics-details-row"><dt>Raag</dt><dd style={{ fontFamily: currentFont }}>{composition.raag}</dd></div>
+            <div className="analytics-details-row"><dt>Taal</dt><dd style={{ fontFamily: currentFont }}>{composition.taalDetail || composition.taal}</dd></div>
+            <div className="analytics-details-row"><dt>Vadi</dt><dd style={{ fontFamily: currentFont }}>{composition.vadi}</dd></div>
+            <div className="analytics-details-row"><dt>Samvadi</dt><dd style={{ fontFamily: currentFont }}>{composition.samvadi}</dd></div>
+            <div className="analytics-details-row"><dt>Thaat</dt><dd style={{ fontFamily: currentFont }}>{composition.thaat}</dd></div>
+            <div className="analytics-details-row"><dt>Jaati</dt><dd style={{ fontFamily: currentFont }}>{composition.jaatiDetail || composition.jaati}</dd></div>
+            <div className="analytics-details-row"><dt>Arohana</dt><dd style={{ fontFamily: currentFont }}>{composition.arohana}</dd></div>
+            <div className="analytics-details-row"><dt>Avarohana</dt><dd style={{ fontFamily: currentFont }}>{composition.avarohana}</dd></div>
+            <div className="analytics-details-row"><dt>Pakad</dt><dd style={{ fontFamily: currentFont }}>{composition.pakad}</dd></div>
+            <div className="analytics-details-row"><dt>Notation System</dt><dd style={{ fontFamily: currentFont }}>{composition.notationSystem}</dd></div>
+            {/* <div className="analytics-details-row"><dt>Page No.</dt><dd style={{ fontFamily: currentFont }}>{composition.pageNo}</dd></div> */}
+            <div className="analytics-details-row"><dt>Year</dt><dd style={{ fontFamily: currentFont }}>{composition.year}</dd></div>
           </dl>
 
           <button className="analytics-download-xml-btn" onClick={handleDownloadXml}>
-            <Download size={16} />
+            <ArrowDownToLine size={16} />
             Download XML
           </button>
         </div>
@@ -193,22 +223,28 @@ export default function Analytics({ composition, onClose }) {
                 </button>
               </div>
 
-              <div className="note-sequence">
-                {composition.noteSequence.map((line, li) => (
+              <div className="note-sequence" style={{ fontFamily: currentFont }}>
+                {noteSequence.map((line, li) => (
                   <React.Fragment key={li}>
                     {li > 0 && <span className="note-bar">|</span>}
-                    {line.map((note, ni) => (
-                      <span
-                        key={`${li}-${ni}`}
-                        className="note-badge"
-                        style={{
-                          color: NOTE_COLORS[note] || FALLBACK_COLOR,
-                          background: `${NOTE_COLORS[note] || FALLBACK_COLOR}1a`,
-                        }}
-                      >
-                        {note}
-                      </span>
-                    ))}
+                    {line.map((note, ni) => {
+                      const badgeColor = getNoteColor(note);
+                      return (
+                        <span
+                          key={`${li}-${ni}`}
+                          className="note-badge"
+                          style={{
+                            fontFamily: currentFont,
+                            color: badgeColor,
+                            background: `${badgeColor}18`,
+                            border: `1px solid ${badgeColor}33`,
+                          }}
+                          dangerouslySetInnerHTML={{ __html: note }}
+                        />
+                      );
+                    })}
+
+
                   </React.Fragment>
                 ))}
                 <span className="note-bar note-bar--final">||</span>
@@ -221,37 +257,67 @@ export default function Analytics({ composition, onClose }) {
               <div className="analytics-panel-header">
                 <h4>Frequency Distribution</h4>
                 <button className="analytics-action-btn" onClick={handleDownloadCsv}>
-                  <Download size={14} />
+                  <ArrowDownToLine size={14} />
                   Download Data (CSV)
                 </button>
               </div>
 
-              <div className="frequency-chart">
-                <BarChart
-                  height={320}
-                  series={[{ data: frequencyValues, label: "Frequency" }]}
-                  xAxis={[{
-                    data: notes,
-                    scaleType: "band",
-                    label: "Notes",
-                    colorMap: { type: "ordinal", colors: noteColors },
-                  }]}
-                  yAxis={[{ label: "Frequency" }]}
-                  barLabel="value"
-                  grid={{ horizontal: true }}
-                  margin={{ top: 30, right: 20, bottom: 40, left: 55 }}
-                  slotProps={{ legend: { hidden: true } }}
-                />
+              <div className="custom-chart-container">
+                <div className="custom-chart-y-title">Frequency</div>
+
+                <div className="custom-chart-main">
+                  {/* Y-axis tick values */}
+                  <div className="custom-chart-yaxis">
+                    <span>{maxFreq}</span>
+                    <span>{Math.round(maxFreq * 0.75)}</span>
+                    <span>{Math.round(maxFreq * 0.5)}</span>
+                    <span>{Math.round(maxFreq * 0.25)}</span>
+                    <span>0</span>
+                  </div>
+
+                  {/* Bars */}
+                  <div className="custom-chart-bars">
+                    {chartNotes.map((note) => {
+                      const count = frequency[note] || 0;
+                      const heightPct = Math.max(4, Math.round((count / maxFreq) * 100));
+                      const color = NOTE_COLORS[note] || FALLBACK_COLOR;
+                      return (
+                        <div key={note} className="custom-bar-col">
+                          <span className="custom-bar-val">{count}</span>
+                          <div
+                            className="custom-bar-fill"
+                            style={{
+                              height: `${heightPct}%`,
+                              background: color,
+                            }}
+                          />
+                          <span
+                            className="custom-bar-lbl"
+                            style={{
+                              fontFamily: currentFont,
+                              color: color,
+                            }}
+                          >
+                            {note}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="custom-chart-x-title">Notes</div>
               </div>
             </div>
           )}
+
 
           {activeTab === "xml" && (
             <div className="analytics-panel">
               <div className="analytics-panel-header">
                 <h4>XML Preview</h4>
                 <button className="analytics-action-btn" onClick={handleDownloadXml}>
-                  <Download size={14} />
+                  <ArrowDownToLine size={14} />
                   Download XML
                 </button>
               </div>

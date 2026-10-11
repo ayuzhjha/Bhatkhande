@@ -70,7 +70,7 @@ async function searchCompositions(filters) {
 
                     return map
                         {
-                            "fileName": string($c/SOURCE_FILE),
+                            "fileName": tokenize(base-uri($c), '/')[last()],
                             "raag": string($r/RAAG_NAME),
                             "taal": string($t/TAAL_NAME),
                             "taalDetail": concat(string($t/TAAL_NAME), " (", string($t/MAATRA), " Matra)"),
