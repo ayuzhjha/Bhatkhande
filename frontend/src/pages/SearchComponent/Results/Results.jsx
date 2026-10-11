@@ -2,10 +2,10 @@ import React, { useState } from "react";
 import { Eye, Download, ArrowDownToLine, Columns3, ChevronDown } from "lucide-react";
 import "./Results.css";
 
-export default function Results({ results = [], onView, selectedId }) {
+export default function Results({ results, onView, selectedId }) {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const pageSize = 10;
+  const pageSize = 5;
   const totalCount = results.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
 

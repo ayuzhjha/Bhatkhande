@@ -68,27 +68,32 @@ async function searchCompositions(filters) {
                     and ($thaat = "" or $r/THAAT = $thaat)
                     and ($jaati = "" or $r/JAATI = $jaati)
 
-                    return [
-                            string($c/SOURCE_FILE),
-                            string($r/RAAG_NAME),
-                            string($t/TAAL_NAME),
-                            concat(string($t/TAAL_NAME), " (", string($t/MAATRA), " Matra)"),
-                            string($r/VADI),
-                            string($r/SAMVADI),
-                            string($r/THAAT),
-                            string($r/JAATI),
-                            concat(string($r/JAATI), " - ", string($r/JAATI)),
-                            string($r/AROHANA),
-                            string($r/AVAROHANA),
-                            string($r/PAKAD),
-                            string($c/INFO/NOTATION-SYSTEM),
-                            string($c/INFO/PAGE-NO),
-                            string($c/INFO/YEAR),
-                            $c/SHEET/LINES/LINE/ROW/COL/CONTENT/string()
-                    ]`
+                    return map
+                        {
+                            "fileName": string($c/SOURCE_FILE),
+                            "raag": string($r/RAAG_NAME),
+                            "taal": string($t/TAAL_NAME),
+                            "taalDetail": concat(string($t/TAAL_NAME), " (", string($t/MAATRA), " Matra)"),
+                            "vadi": string($r/VADI),
+                            "samvadi": string($r/SAMVADI),
+                            "thaat": string($r/THAAT),
+                            "jaati": string($r/JAATI),
+                            "jaatiDetail": concat(string($r/JAATI), " - ", string($r/JAATI)),
+                            "arohana": string($r/AROHANA),
+                            "avarohana": string($r/AVAROHANA),
+                            "pakad": string($r/PAKAD),
+                            "notationSystem": string($c/INFO/NOTATION-SYSTEM),
+                            "pageNo": string($c/INFO/PAGE-NO),
+                            "year": string($c/INFO/YEAR),
+                            "content": array {
+                                $c/SHEET/LINES/LINE/ROW/COL/CONTENT/string()
+                            }
+                            }`
     const compositionResult = await runQuery(query, values);
 
-    return JSON.parse(compositionResult || "[]");
+    const raw = (compositionResult || "").trim();
+    if (!raw) return [];
+    return JSON.parse(`[${raw.replace(/}\s*{/g, '},{')}]`);
 
 }
 

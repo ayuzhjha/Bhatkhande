@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.2",
     "vite": "^8.1.1"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "@mui/material": "^9.4.0",
     "@mui/x-charts": "^9.11.1",
     "lucide-react": "^1.40.0",
+    "plugin-react": "^0.0.1-security",
     "react-router-dom": "^7.18.2"
   }
 }

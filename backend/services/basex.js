@@ -1,8 +1,8 @@
+
 const basex = require("basex");
 
-function runQuery(queryString) {
+function runQuery(queryString, bindings = {}) {
     return new Promise((resolve, reject) => {
-
         const session = new basex.Session(
             "localhost",
             1984,
@@ -11,9 +11,11 @@ function runQuery(queryString) {
         );
 
         const query = session.query(queryString);
+        for (const [key, value] of Object.entries(bindings)) {
+            query.bind(key, String(value));
+        }
 
         query.execute((err, result) => {
-
             if (err) {
                 query.close(() => {
                     session.close();
