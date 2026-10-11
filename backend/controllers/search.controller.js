@@ -18,7 +18,7 @@ async function getCompositions(req, res) {
     try {
         const results = await searchCompositions(req.body);
 
-        res.json(results);
+        res.json({ results });
     } catch (error) {
         console.error("Search Error:", error);
 
