@@ -162,8 +162,6 @@ export default function SearchBox({ onSearch, onReset, language = "ome-bhatkhand
       {/* Expandable filter body */}
       {!isCollapsed && (
         <>
-          <h1 className="search-title">Search Compositions</h1>
-
           {/* Row 1 */}
           <div className="search-grid">
             <FilterSelect label="Raag" value={filters.raag} onChange={update("raag")} options={RAAG_OPTIONS} />

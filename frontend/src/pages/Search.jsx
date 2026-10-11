@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Languages } from "lucide-react";
+import { Languages, AudioLines } from "lucide-react";
 import SearchBox from "./SearchComponent/SearchBox/SearchBox";
 import Results from "./SearchComponent/Results/Results";
 import Analytics from "./SearchComponent/Analytics/Analytics";
@@ -76,6 +76,7 @@ export default function Search() {
     <div className="search-page">
       {/* Language switcher bar */}
       <div className="search-page-header">
+        <h1 className="search-header-title"> <AudioLines size={32} color="#000000ff" /> Search Compositions </h1>
         <div className="language-switcher" ref={langRef}>
           <button
             type="button"

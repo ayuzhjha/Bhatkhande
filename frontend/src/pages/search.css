@@ -6,12 +6,21 @@
 }
 
 /* ---- Search page header (language switcher bar) ---- */
-
 .search-page-header {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding-top: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 24px;
+  margin-bottom: 4px;
+}
+
+.search-header-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
 }
 
 /* ---- Language switcher (shared with Raag page) ---- */
