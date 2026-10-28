@@ -31,7 +31,7 @@
   padding: 22px 36px;
   background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(20px) saturate(76%);
-  -webkit-backdrop-filter: blur(5px) saturate(76%);
+  -webkit-backdrop-filter: blur(10px) saturate(76%);
   border-radius: 23px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
@@ -40,12 +40,10 @@
   display: inline-block;
   margin-bottom: 16px;
   padding: 8px 18px;
-  background: #e0e5ec;
-  border-radius: 8px;
-  box-shadow:
-    2px 2px 39px #d0d8e2,
-    -2px -2px 39px #f0f2f6;
-  ;
+  background-color: #e0e0e014;
+  border-radius: 50px;
+  box-shadow: inset 2px 2px 3px #bcbcbc, inset -4px -4px 10px #ffffff1e;
+  border: 2px solid rgba(206, 206, 206, 0.319);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
