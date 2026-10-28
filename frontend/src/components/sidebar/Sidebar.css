@@ -1,173 +1,178 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
-    --bg: #0b1220;
-    --sidebar: #111827;
-    --card: #18233a;
+  --bg: #0b1220;
+  --sidebar: #111827;
+  --card: #98addc;
 
-    --primary: red;
+  --primary: red;
 
-    --text: #ffffff;
-    --text-light: #a8b3cf;
+  --text: #ffffff;
+  --text-light: #a8b3cf;
 
-    --border: rgba(255,255,255,.08);
+  --border: rgba(255, 255, 255, .08);
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
 }
 
 /* Sidebar */
 
 .sidebar.collapsed {
-    width: 72px;
+  width: 72px;
 }
 
 .sidebar.collapsed .nav-item {
-    justify-content: center;
-    padding: 14px 0;
+  justify-content: center;
+  padding: 14px 0;
 }
 
 
 .sidebar {
-    position: fixed;
-    top: 80px; 
-    left: 0;
+  position: fixed;
+  top: 80px;
+  left: 0;
 
-    width: 260px;
-    height: calc(100vh - 80px);
+  width: 260px;
+  height: calc(100vh - 80px);
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    padding: 10px;
-    overflow: hidden;
+  padding: 10px;
+  overflow: hidden;
 
-    background: var(--sidebar);
-    transition: width 0.25s ease;
+  background: var(--sidebar);
+  transition: width 0.25s ease;
 }
 
 
 .sidebar.collapsed .nav-label {
-    opacity: 0;
-    width: 0;
-    height: 0;
-    overflow: hidden;
-    display: none;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  display: none;
 }
 
 /* Logo */
 
 .logo {
-    color: var(--text);
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 30px;
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
 }
 
 /* Navigation */
 
 nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .nav-label {
-    transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease;
 }
+
 .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 
-    padding: 14px 16px;
-    font-size: 15px;
+  padding: 14px 16px;
+  font-size: 15px;
 
-    border-radius: 10px;
+  border-radius: 10px;
 
-    color: var(--text-light);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background .2s;
+  color: var(--text-light);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s;
 }
 
 .nav-item:hover {
-    background: rgba(255,255,255,.06);
-    color: var(--text);
+  background: rgba(255, 255, 255, .06);
+  color: var(--text);
 }
 
 .nav-item.active {
-    background: purple;
-    color: rgb(120, 180, 230);
+  background-color: #432554;
+  border-radius: 8px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(7.3px);
+  -webkit-backdrop-filter: blur(7.3px);
 }
 
 /* Bottom Card */
 
 .sidebar-bottom {
-    margin-top: auto;
+  margin-top: auto;
 }
 
 .summary-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--text);
 }
 
 .summary-card h3 {
-    margin-bottom: 10px;
-    font-size: 16px;
+  margin-bottom: 10px;
+  font-size: 16px;
 }
 
 .summary-card p {
-    margin-bottom: 6px;
-    color: var(--text-light);
-    font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--text-light);
+  font-size: 14px;
 }
 
 /* GitHub Button */
 
 .github-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    margin-top: 16px;
-    padding: 12px;
+  margin-top: 16px;
+  padding: 12px;
 
-    border-radius: 10px;
+  border-radius: 10px;
 
-    background: var(--card);
-    color: var(--text);
+  background: var(--card);
+  color: var(--text);
 
-    text-decoration: none;
-    border: 1px solid var(--border);
+  text-decoration: none;
+  border: 1px solid var(--border);
 }
 
 .github-btn:hover {
-    background: #223252;
+  background: #223252;
 }
 
 /* Main Content */
 
 .main-content {
-    margin-left: 260px;
-    margin-top: 0; /* was 72px */
+  margin-left: 260px;
+  margin-top: 0;
+  /* was 72px */
 
-    min-height: calc(100vh - 80px);
-    padding: 0;
+  min-height: calc(100vh - 80px);
+  padding: 0;
 
-    background: #f6f8fc;
-    transition: margin-left 0.25s ease;
+  background: #f6f8fc;
+  transition: margin-left 0.25s ease;
 }
 
 .main-content.collapsed {
-    margin-left: 72px;
+  margin-left: 72px;
 }
 
 /* About */
