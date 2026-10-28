@@ -29,19 +29,23 @@
   width: 97%;
   max-width: 1600px;
   padding: 22px 36px;
-  border-radius: 18px;
-  background: rgba(20, 25, 45, 0.3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(76%);
+  -webkit-backdrop-filter: blur(5px) saturate(76%);
+  border-radius: 23px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 .badge {
   display: inline-block;
   margin-bottom: 16px;
   padding: 8px 18px;
-  border-radius: 25px;
-  background: rgba(255, 255, 255, 0.18);
+  background: #e0e5ec;
+  border-radius: 8px;
+  box-shadow:
+    2px 2px 39px #d0d8e2,
+    -2px -2px 39px #f0f2f6;
+  ;
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -80,17 +84,24 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
+
+  background: linear-gradient(145deg, #f2f2f2, #6481ba0d);
+  border-radius: 8px;
+  box-shadow:
+    2px 2px 4px #91a3bc,
+    -2px -2px 4px #ffffff;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    background 0.5s ease;
 }
 
 .stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  background: #e0e5ec;
+  border-radius: 8px;
+  box-shadow:
+    inset 2px 2px 4px #91a3bc,
+    inset -2px -2px 4px #ffffff;
 }
 
 .stat-icon {
@@ -175,7 +186,11 @@
 .bottom-card {
   min-width: 0;
   padding: 20px;
-  background: #fff;
+  background: linear-gradient(145deg, #f2f2f2, #6481ba0d);
+  border-radius: 8px;
+  box-shadow:
+    2px 2px 4px #91a3bc,
+    -2px -2px 4px #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
@@ -304,7 +319,7 @@
   font-size: 12px;
 }
 
-.recent-item > span {
+.recent-item>span {
   color: #9ca3af;
   font-size: 12px;
   white-space: nowrap;
