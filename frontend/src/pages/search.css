@@ -1,8 +1,26 @@
 .search-page {
+  position: relative;
+  isolation: isolate;
   min-height: 100%;
-  background: #f8f9fb;
   padding: 0 24px 24px;
   box-sizing: border-box;
+  background: #f8f9fb;
+}
+
+/* Background image */
+.search-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+
+  background: url("/images/searchpage.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: -1;
 }
 
 /* ---- Search page header (language switcher bar) ---- */
@@ -17,9 +35,9 @@
 }
 
 .search-header-title {
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 700;
-  color: #1e293b;
+  color: #000000;
   margin: 0;
 }
 

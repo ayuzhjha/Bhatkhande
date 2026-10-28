@@ -1,9 +1,12 @@
 .search-card {
   width: 100%;
   margin-top: 20px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  /* From https://css.glass */
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2.4px);
+  -webkit-backdrop-filter: blur(8.4px);
   padding: 28px 32px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   box-sizing: border-box;
@@ -104,35 +107,105 @@
 }
 
 /* --- Tag color variants --- */
-.tag-violet { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
-.tag-violet .search-filter-tag-label { color: #7c3aed; }
+.tag-violet {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
 
-.tag-amber { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-.tag-amber .search-filter-tag-label { color: #d97706; }
+.tag-violet .search-filter-tag-label {
+  color: #7c3aed;
+}
 
-.tag-emerald { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
-.tag-emerald .search-filter-tag-label { color: #059669; }
+.tag-amber {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
 
-.tag-cyan { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
-.tag-cyan .search-filter-tag-label { color: #0891b2; }
+.tag-amber .search-filter-tag-label {
+  color: #d97706;
+}
 
-.tag-rose { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
-.tag-rose .search-filter-tag-label { color: #e11d48; }
+.tag-emerald {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
 
-.tag-sky { background: #f0f9ff; color: #0c4a6e; border-color: #bae6fd; }
-.tag-sky .search-filter-tag-label { color: #0284c7; }
+.tag-emerald .search-filter-tag-label {
+  color: #059669;
+}
 
-.tag-indigo { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
-.tag-indigo .search-filter-tag-label { color: #4f46e5; }
+.tag-cyan {
+  background: #ecfeff;
+  color: #155e75;
+  border-color: #a5f3fc;
+}
 
-.tag-orange { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
-.tag-orange .search-filter-tag-label { color: #ea580c; }
+.tag-cyan .search-filter-tag-label {
+  color: #0891b2;
+}
 
-.tag-teal { background: #f0fdfa; color: #134e4a; border-color: #99f6e4; }
-.tag-teal .search-filter-tag-label { color: #0d9488; }
+.tag-rose {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fecdd3;
+}
 
-.tag-fuchsia { background: #fdf4ff; color: #86198f; border-color: #f0abfc; }
-.tag-fuchsia .search-filter-tag-label { color: #c026d3; }
+.tag-rose .search-filter-tag-label {
+  color: #e11d48;
+}
+
+.tag-sky {
+  background: #f0f9ff;
+  color: #0c4a6e;
+  border-color: #bae6fd;
+}
+
+.tag-sky .search-filter-tag-label {
+  color: #0284c7;
+}
+
+.tag-indigo {
+  background: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
+.tag-indigo .search-filter-tag-label {
+  color: #4f46e5;
+}
+
+.tag-orange {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+
+.tag-orange .search-filter-tag-label {
+  color: #ea580c;
+}
+
+.tag-teal {
+  background: #f0fdfa;
+  color: #134e4a;
+  border-color: #99f6e4;
+}
+
+.tag-teal .search-filter-tag-label {
+  color: #0d9488;
+}
+
+.tag-fuchsia {
+  background: #fdf4ff;
+  color: #86198f;
+  border-color: #f0abfc;
+}
+
+.tag-fuchsia .search-filter-tag-label {
+  color: #c026d3;
+}
 
 /* "Modify Search" button */
 .search-btn-expand {
@@ -162,11 +235,15 @@
 }
 
 @media (max-width: 900px) {
-  .search-grid { grid-template-columns: repeat(2, 1fr); }
+  .search-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 560px) {
-  .search-grid { grid-template-columns: 1fr; }
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .search-field {
@@ -224,7 +301,9 @@
   box-sizing: border-box;
 }
 
-.search-date-input::placeholder { color: #94a3b8; }
+.search-date-input::placeholder {
+  color: #94a3b8;
+}
 
 .search-date-input:focus {
   outline: none;
@@ -291,7 +370,9 @@
   box-sizing: border-box;
 }
 
-.search-text-input::placeholder { color: #94a3b8; }
+.search-text-input::placeholder {
+  color: #94a3b8;
+}
 
 .search-text-input:focus {
   outline: none;
@@ -342,7 +423,9 @@
   color: #ffffff;
 }
 
-.search-btn-primary:hover { background: #1d4ed8; }
+.search-btn-primary:hover {
+  background: #1d4ed8;
+}
 
 .search-btn-secondary {
   background: #ffffff;
@@ -350,4 +433,6 @@
   border-color: #cbd5e1;
 }
 
-.search-btn-secondary:hover { background: #f8fafc; }
+.search-btn-secondary:hover {
+  background: #f8fafc;
+}
