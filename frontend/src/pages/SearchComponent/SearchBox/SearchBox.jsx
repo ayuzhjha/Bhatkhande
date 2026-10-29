@@ -4,6 +4,7 @@ import {
   FileText, Calendar, Type, CheckCircle2,
   SlidersHorizontal, ChevronDown,
 } from "lucide-react";
+import { FormControl, Select, MenuItem } from "@mui/material";
 import "./SearchBox.css";
 
 
@@ -31,24 +32,100 @@ const INITIAL_FILTERS = {
   onlyWithPakad: false,
 };
 
-function FilterSelect({ label, value, onChange, options, font = "" }) {
+function FilterSelect({ label, value, onChange, options = [], font = "" }) {
   const style = font ? { fontFamily: font } : {};
   return (
     <div className="search-field">
       <label className="search-label">{label}</label>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="search-select"
-        style={style}
-      >
-        <option value="">Select {label}</option>
-        {options.map((opt) => (
-          <option key={opt} value={opt} style={style}>
-            {opt}
-          </option>
-        ))}
-      </select>
+      <FormControl fullWidth size="small">
+        <Select
+          value={value || ""}
+          onChange={(e) => onChange(e.target.value)}
+          displayEmpty
+          renderValue={(selected) => {
+            if (!selected) {
+              return <span style={{ color: "#94a3b8" }}>Select {label}</span>;
+            }
+            return <span style={style}>{selected}</span>;
+          }}
+          sx={{
+            height: "40px",
+            backgroundColor: "rgba(255, 255, 255, 0.95)",
+            borderRadius: "9px",
+            fontSize: "14px",
+            color: "#334155",
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#cbd5e1",
+              borderRadius: "9px",
+              transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#94a3b8",
+            },
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#3b82f6",
+              borderWidth: "1.5px",
+              boxShadow: "0 0 0 3px rgba(59, 130, 246, 0.15)",
+            },
+            "& .MuiSelect-select": {
+              padding: "0 12px",
+              height: "40px",
+              display: "flex",
+              alignItems: "center",
+              boxSizing: "border-box",
+              ...style,
+            },
+            "& .MuiSelect-icon": {
+              color: "#94a3b8",
+              right: "8px",
+            },
+          }}
+          MenuProps={{
+            PaperProps: {
+              sx: {
+                maxHeight: 280,
+                borderRadius: "10px",
+                marginTop: "6px",
+                boxShadow:
+                  "0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)",
+                border: "1px solid #e2e8f0",
+                "& .MuiList-root": {
+                  padding: "6px",
+                },
+                "& .MuiMenuItem-root": {
+                  fontSize: "14px",
+                  borderRadius: "6px",
+                  padding: "8px 12px",
+                  margin: "2px 0",
+                  color: "#334155",
+                  transition: "all 0.15s ease",
+                  "&:hover": {
+                    backgroundColor: "#f1f5f9",
+                    color: "#1e293b",
+                  },
+                  "&.Mui-selected": {
+                    backgroundColor: "#e0e7ff",
+                    color: "#3730a3",
+                    fontWeight: 600,
+                    "&:hover": {
+                      backgroundColor: "#c7d2fe",
+                    },
+                  },
+                },
+              },
+            },
+          }}
+        >
+          <MenuItem value="">
+            <span style={{ color: "#94a3b8" }}>Select {label}</span>
+          </MenuItem>
+          {options.map((opt) => (
+            <MenuItem key={opt} value={opt} style={style}>
+              {opt}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
     </div>
   );
 }

@@ -76,7 +76,7 @@ export default function Search() {
     <div className="search-page">
       {/* Language switcher bar */}
       <div className="search-page-header">
-        <h1 className="search-header-title"> <AudioLines size={32} color="#000000ff" /> Search Compositions </h1>
+        <h1 className="search-header-title"> <AudioLines size={32} color="#ffffffff" /> Search Compositions </h1>
         <div className="language-switcher" ref={langRef}>
           <button
             type="button"

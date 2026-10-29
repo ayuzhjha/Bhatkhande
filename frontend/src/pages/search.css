@@ -13,7 +13,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 420px;
-
+  position: fixed;
   background: url("/images/searchpage.png");
 
   background-size: cover;
@@ -37,7 +37,7 @@
 .search-header-title {
   font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #ffffff;
   margin: 0;
 }
 
@@ -52,22 +52,18 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   height: 40px;
   padding: 8px 16px;
-
+  background-color: #00000048;
+  border-style: solid;
+  border-width: 2px 2px 2px 2px;
+  border-color: rgba(255, 255, 255, 0.333);
+  border-radius: 10px 20px 10px 20px;
   font-size: 14px;
   font-weight: 500;
-
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-
-  background: #ffffff;
-  color: #475569;
-
   cursor: pointer;
+  color: white;
   white-space: nowrap;
-
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
@@ -75,7 +71,8 @@
 }
 
 .search-page .browse-view-btn:hover {
-  background: #f8fafc;
+  box-shadow: -2px -1px 8px 0px #ffffff00, 2px 1px 8px 0px rgb(95 157 231 / 48%);
+  background-color: #02020248;
 }
 
 .search-page .language-menu {
@@ -89,9 +86,10 @@
   flex-direction: column;
 
   padding: 5px;
+  border: 0.5px solid #e0e8ef48;
 
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: #56565648;
+  backdrop-filter: blur(10px);
   border-radius: 8px;
 
   box-shadow:
@@ -110,7 +108,7 @@
   border-radius: 5px;
 
   background: transparent;
-  color: #334155;
+  color: #ffffff;
 
   font-size: 13px;
   font-weight: 500;
@@ -126,14 +124,14 @@
 }
 
 .search-page .language-menu button:hover {
-  background: #f1f5f9;
-  color: #2563eb;
+  background: #56565648;
+  color: #ffffff;
 }
 
 .search-page .language-menu button.selected {
-  background: #eff6ff;
-  color: #2563eb;
-  font-weight: 600;
+  background: #eff6ff7a;
+  color: #432554;
+  font-weight: 800;
 }
 
 .search-page .language-menu button.selected:hover {
