@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Eye, ArrowDownToLine, Columns3, ChevronDown } from "lucide-react";
 import "./Results.css";
 
@@ -10,20 +10,28 @@ const LANGUAGE_FONTS = {
   "ome-swarlipi": "OmeSwaralipi",
 };
 
-export default function Results({ results, onView, selectedId, language = "ome-bhatkhande-eng" }) {
+// Shows a small window of page numbers 
+function getPageNumbers(current, total, windowSize = 2) {
+  const pages = [];
+  const start = Math.max(1, current - windowSize);
+  const end = Math.min(total, current + windowSize);
+  for (let p = start; p <= end; p++) pages.push(p);
+  return pages;
+}
+
+export default function Results({
+  results,
+  total,
+  page,
+  totalPages,
+  pageSize,
+  loading = false,
+  onPageChange,
+  onView,
+  selectedId,
+  language = "ome-bhatkhande-eng",
+}) {
   const currentFont = LANGUAGE_FONTS[language] || "OmeBhatkhandeEnglish";
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const pageSize = 5;
-  const totalCount = results.length;
-  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-
-  const paginatedResults = results.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  );
-
-
 
   return (
     <div className="results-card">
@@ -31,7 +39,7 @@ export default function Results({ results, onView, selectedId, language = "ome-b
         <h2 className="results-title">
           Search Results{" "}
           <span className="results-count">
-            ({totalCount} compositions found)
+            ({total} compositions found)
           </span>
         </h2>
 
@@ -49,7 +57,10 @@ export default function Results({ results, onView, selectedId, language = "ome-b
         </div>
       </div>
 
-      <div className="results-table-wrap">
+      <div
+        className="results-table-wrap"
+        style={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.15s" }}
+      >
         <table className="results-table">
           <thead>
             <tr>
@@ -68,14 +79,14 @@ export default function Results({ results, onView, selectedId, language = "ome-b
           </thead>
 
           <tbody>
-            {paginatedResults.map((row, idx) => (
+            {results.map((row, idx) => (
               <tr
-                key={row.id ?? row.fileName}
+                key={row.fileName}
                 className={
-                  row.id === selectedId ? "results-row--active" : ""
+                  row.fileName === selectedId ? "results-row--active" : ""
                 }
               >
-                <td>{(currentPage - 1) * pageSize + idx + 1}</td>
+                <td>{(page - 1) * pageSize + idx + 1}</td>
                 <td>{row.fileName}</td>
                 <td>{row.raag}</td>
                 <td>{row.taal}</td>
@@ -89,7 +100,7 @@ export default function Results({ results, onView, selectedId, language = "ome-b
                 <td>
                   <div className="results-actions-cell">
                     <button
-                      className={`icon-btn view-btn ${row.id === selectedId ? "view-btn--active" : ""
+                      className={`icon-btn view-btn ${row.fileName === selectedId ? "view-btn--active" : ""
                         }`}
                       title="View analytics"
                       onClick={() => onView?.(row)}
@@ -105,10 +116,9 @@ export default function Results({ results, onView, selectedId, language = "ome-b
               </tr>
             ))}
 
-            {results.length === 0 && (
+            {total === 0 && !loading && (
               <tr>
                 <td colSpan={10} style={{ textAlign: "center" }}>
-                  {/* <td colSpan={11} style={{ textAlign: "center" }}> */}
                   No compositions found.
                 </td>
               </tr>
@@ -121,10 +131,8 @@ export default function Results({ results, onView, selectedId, language = "ome-b
         <div className="pagination">
           <button
             className="page-btn"
-            disabled={currentPage === 1}
-            onClick={() =>
-              setCurrentPage((p) => Math.max(1, p - 1))
-            }
+            disabled={page === 1 || loading}
+            onClick={() => onPageChange(page - 1)}
           >
             <svg
               className="search-icon-inline"
@@ -137,12 +145,12 @@ export default function Results({ results, onView, selectedId, language = "ome-b
             </svg>
           </button>
 
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+          {getPageNumbers(page, totalPages).map((p) => (
             <button
               key={p}
-              className={`page-btn ${p === currentPage ? "page-btn-active" : ""
-                }`}
-              onClick={() => setCurrentPage(p)}
+              className={`page-btn ${p === page ? "page-btn-active" : ""}`}
+              disabled={loading}
+              onClick={() => onPageChange(p)}
             >
               {p}
             </button>
@@ -150,10 +158,8 @@ export default function Results({ results, onView, selectedId, language = "ome-b
 
           <button
             className="page-btn"
-            disabled={currentPage === totalPages}
-            onClick={() =>
-              setCurrentPage((p) => Math.min(totalPages, p + 1))
-            }
+            disabled={page === totalPages || loading}
+            onClick={() => onPageChange(page + 1)}
           >
             <svg
               className="search-icon-inline"
@@ -168,12 +174,11 @@ export default function Results({ results, onView, selectedId, language = "ome-b
         </div>
 
         <span className="results-showing">
-          Showing{" "}
-          {totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1}
+          Showing {total === 0 ? 0 : (page - 1) * pageSize + 1}
           {" to "}
-          {Math.min(currentPage * pageSize, totalCount)}
+          {(page - 1) * pageSize + results.length}
           {" of "}
-          {totalCount} results
+          {total} results
         </span>
       </div>
     </div>

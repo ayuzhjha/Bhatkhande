@@ -13,10 +13,17 @@ const LANGUAGE_OPTIONS = [
   { key: "ome-swarlipi", label: "Ome Swarlipi" },
 ];
 
+const PAGE_SIZE = 5;
+
 export default function Search() {
   const [hasSearched, setHasSearched] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const [results, setResults] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [page, setPage] = useState(1);
+  const [activeFilters, setActiveFilters] = useState(null); // filters used for the last search
+  const [loading, setLoading] = useState(false);
   const [language, setLanguage] = useState("ome-bhatkhande-eng");
   const [languageOpen, setLanguageOpen] = useState(false);
   const langRef = useRef(null);
@@ -32,34 +39,57 @@ export default function Search() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSearch = async (filters) => {
-    setHasSearched(true);
-    setSelectedRow(null);
-
+  const fetchPage = async (pageNumber, filters) => {
+    setLoading(true);
     try {
       const response = await fetch("/api/search/compositions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(filters),
+        body: JSON.stringify({ ...filters, page: pageNumber, pageSize: PAGE_SIZE }),
       });
 
       if (!response.ok) {
-        throw new Error(`Search failed: ${response.status} `);
+        throw new Error(`Search failed: ${response.status}`);
       }
 
       const data = await response.json();
       setResults(data.results ?? []);
+      setTotal(data.total ?? 0);
+      setTotalPages(data.totalPages || 1);
+      setPage(data.page ?? pageNumber);
     } catch (error) {
       console.error("Search error:", error);
       setResults([]);
+      setTotal(0);
+      setTotalPages(1);
       alert("Search failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
+  };
+
+  // Search button: always starts at page 1 and remembers the filters
+  const handleSearch = async (filters) => {
+    setHasSearched(true);
+    setSelectedRow(null);
+    setActiveFilters(filters);
+    await fetchPage(1, filters);
+  };
+
+  // Page buttons: reuse the filters from the last search, not the form's current values
+  const handlePageChange = (newPage) => {
+    setSelectedRow(null);
+    fetchPage(newPage, activeFilters);
   };
 
   const handleReset = () => {
     setHasSearched(false);
     setSelectedRow(null);
     setResults([]);
+    setTotal(0);
+    setTotalPages(1);
+    setPage(1);
+    setActiveFilters(null);
   };
 
   const handleView = (row) => {
@@ -112,8 +142,14 @@ export default function Search() {
       {hasSearched && (
         <Results
           results={results}
+          total={total}
+          page={page}
+          totalPages={totalPages}
+          pageSize={PAGE_SIZE}
+          loading={loading}
+          onPageChange={handlePageChange}
           onView={handleView}
-          selectedId={selectedRow?.id ?? null}
+          selectedId={selectedRow?.fileName ?? null}
           language={language}
         />
       )}
