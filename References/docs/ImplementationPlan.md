@@ -55,7 +55,33 @@ FOR each raag
 
     RETURN all of them
 
+# up until now 
 
+- Analyzed and normalized the 116 XML files.
+
+- Classified compositions into Bhairav, Poorvi and Todi.
+
+- Set up BaseX database and explored XQuery.
+
+- Built backend APIs using Node.js and Express.
+
+- Implemented search queries with filters and variable bindings.
+
+- Built React + Vite frontend using MUI.
+
+- Connected frontend filters with backend search APIs.
+
+- Added search results and frontend pagination.
+
+- Added dataset stats and charts using MUI X Charts.
+
+- Fixed JSON response, query binding and rendering issues.
+
+- Worked on displaying actual XML filenames in results.
+
+- Checked dataset count mismatches and XML consistency.
+
+- Improved UI with dropdown styling, active nav states and glass effects.
 
 
 
