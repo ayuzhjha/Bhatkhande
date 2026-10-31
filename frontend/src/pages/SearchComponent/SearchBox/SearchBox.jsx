@@ -81,34 +81,36 @@ function FilterSelect({ label, value, onChange, options = [], font = "" }) {
             },
           }}
           MenuProps={{
-            PaperProps: {
-              sx: {
-                maxHeight: 280,
-                borderRadius: "10px",
-                marginTop: "6px",
-                boxShadow:
-                  "0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)",
-                border: "1px solid #e2e8f0",
-                "& .MuiList-root": {
-                  padding: "6px",
-                },
-                "& .MuiMenuItem-root": {
-                  fontSize: "14px",
-                  borderRadius: "6px",
-                  padding: "8px 12px",
-                  margin: "2px 0",
-                  color: "#334155",
-                  transition: "all 0.15s ease",
-                  "&:hover": {
-                    backgroundColor: "#f1f5f9",
-                    color: "#1e293b",
+            slotProps: {
+              PaperProps: {
+                sx: {
+                  maxHeight: 280,
+                  borderRadius: "10px",
+                  marginTop: "6px",
+                  boxShadow:
+                    "0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)",
+                  border: "1px solid #e2e8f0",
+                  "& .MuiList-root": {
+                    padding: "6px",
                   },
-                  "&.Mui-selected": {
-                    backgroundColor: "#e0e7ff",
-                    color: "#3730a3",
-                    fontWeight: 600,
+                  "& .MuiMenuItem-root": {
+                    fontSize: "14px",
+                    borderRadius: "6px",
+                    padding: "8px 12px",
+                    margin: "2px 0",
+                    color: "#334155",
+                    transition: "all 0.15s ease",
                     "&:hover": {
-                      backgroundColor: "#c7d2fe",
+                      backgroundColor: "#f1f5f9",
+                      color: "#1e293b",
+                    },
+                    "&.Mui-selected": {
+                      backgroundColor: "#e0e7ff",
+                      color: "#3730a3",
+                      fontWeight: 600,
+                      "&:hover": {
+                        backgroundColor: "#c7d2fe",
+                      },
                     },
                   },
                 },

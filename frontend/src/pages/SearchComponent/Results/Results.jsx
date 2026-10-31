@@ -37,6 +37,8 @@ export default function Results({
   loading = false,
   onPageChange,
   onView,
+  onExport,
+  exporting = false,
   selectedId,
   language = "ome-bhatkhande-eng",
 }) {
@@ -53,9 +55,11 @@ export default function Results({
         </h2>
 
         <div className="results-actions">
-          <button className="results-btn">
+          <button className="results-btn" onClick={onExport}
+            disabled={exporting || total === 0}
+          >
             <ArrowDownToLine size={16} className="search-icon-inline" />
-            Export Results (CSV)
+            {exporting ? "Exporting..." : "Export Results (CSV)"}
           </button>
 
           {/* <button className="results-btn">
