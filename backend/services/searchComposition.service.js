@@ -155,4 +155,66 @@ async function getCompositionXml(fileName) {
     return (xml || "").trim() || null;
 }
 
-module.exports = { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml };
+function csvCell(value) {
+    const s = String(value ?? "");
+    // Quote the cell if it contains a comma, quote, or newline
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+async function exportCompositionsCsv(filters) {
+    const values = {
+        raag: filters.raag || "",
+        taal: filters.taal || "",
+        vadi: filters.vadi || "",
+        samvadi: filters.samvadi || "",
+        thaat: filters.thaat || "",
+        jaati: filters.jaati || "",
+    };
+
+    const query = `
+        declare variable $raag external := "";
+        declare variable $taal external := "";
+        declare variable $vadi external := "";
+        declare variable $samvadi external := "";
+        declare variable $thaat external := "";
+        declare variable $jaati external := "";
+
+        let $rows :=
+            for $c in db:get("Bhatkhande")//COMPOSITION
+            let $r := db:get("Bhatkhande")//RAAG[@id = $c/RAAG_REF]
+            let $t := db:get("Bhatkhande")//TAAL[@id = $c/TAAL_REF]
+            where
+                ($raag = "" or $r/RAAG_NAME = $raag)
+                and ($taal = "" or $t/TAAL_NAME = $taal)
+                and ($vadi = "" or $r/VADI = $vadi)
+                and ($samvadi = "" or $r/SAMVADI = $samvadi)
+                and ($thaat = "" or $r/THAAT = $thaat)
+                and ($jaati = "" or $r/JAATI = $jaati)
+            order by base-uri($c)
+            return map {
+                "fileName": tokenize(base-uri($c), '/')[last()],
+                "raag": string($r/RAAG_NAME),
+                "taal": string($t/TAAL_NAME),
+                "vadi": string($r/VADI),
+                "samvadi": string($r/SAMVADI),
+                "thaat": string($r/THAAT),
+                "jaati": string($r/JAATI),
+                "year": string($c/INFO/YEAR)
+            }
+        return map { "results": array { $rows } }`;
+
+    const raw = await runQuery(query, values);
+    const data = JSON.parse(raw || '{"results":[]}');
+
+    const header = ["#", "File Name", "Raag", "Taal", "Vadi", "Samvadi", "Thaat", "Jaati", "Year"];
+    const lines = data.results.map((r, i) =>
+        [i + 1, r.fileName, r.raag, r.taal, r.vadi, r.samvadi, r.thaat, r.jaati, r.year]
+            .map(csvCell)
+            .join(",")
+    );
+
+    // "\uFEFF" (BOM) makes Excel read the file as UTF-8
+    return "\uFEFF" + [header.map(csvCell).join(","), ...lines].join("\r\n");
+}
+
+module.exports = { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml, exportCompositionsCsv };
