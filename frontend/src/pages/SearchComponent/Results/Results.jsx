@@ -19,6 +19,15 @@ function getPageNumbers(current, total, windowSize = 2) {
   return pages;
 }
 
+function downloadComposition(fileName) {
+  const link = document.createElement("a");
+  link.href = `/api/search/compositions/${encodeURIComponent(fileName)}/download`;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
 export default function Results({
   results,
   total,
@@ -49,11 +58,11 @@ export default function Results({
             Export Results (CSV)
           </button>
 
-          <button className="results-btn">
+          {/* <button className="results-btn">
             <Columns3 size={16} className="search-icon-inline" />
             Columns
             <ChevronDown size={14} className="search-icon-inline" />
-          </button>
+          </button> */}
         </div>
       </div>
 
@@ -102,16 +111,15 @@ export default function Results({
                   <td>
                     <div className="results-actions-cell">
                       <button
-                        className={`icon-btn view-btn ${
-                          row.fileName === selectedId ? "view-btn--active" : ""
-                        }`}
+                        className={`icon-btn view-btn ${row.fileName === selectedId ? "view-btn--active" : ""
+                          }`}
                         title="View analytics"
                         onClick={() => onView?.(row)}
                       >
                         <Eye size={15} className="search-icon-inline" /> View
                       </button>
 
-                      <button className="action-btn download-btn" title="Download">
+                      <button className="action-btn download-btn" onClick={() => downloadComposition(row.fileName)} title="Download">
                         <ArrowDownToLine size={15} className="search-icon-inline" /> Download
                       </button>
                     </div>
