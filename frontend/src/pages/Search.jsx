@@ -27,6 +27,7 @@ export default function Search() {
   const [language, setLanguage] = useState("ome-bhatkhande-eng");
   const [languageOpen, setLanguageOpen] = useState(false);
   const langRef = useRef(null);
+  const [exporting, setExporting] = useState(false);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -80,6 +81,33 @@ export default function Search() {
   const handlePageChange = (newPage) => {
     setSelectedRow(null);
     fetchPage(newPage, activeFilters);
+  };
+  const handleExport = async () => {
+    if (!activeFilters) return;
+    setExporting(true);
+    try {
+      const response = await fetch("/api/search/compositions/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(activeFilters),
+      });
+      if (!response.ok) throw new Error(`Export failed: ${response.status}`);
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "compositions.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Export error:", error);
+      alert("Export failed. Please try again.");
+    } finally {
+      setExporting(false);
+    }
   };
 
   const handleReset = () => {
@@ -152,6 +180,8 @@ export default function Search() {
 
       {hasSearched && (
         <Results
+          onExport={handleExport}
+          exporting={exporting}
           results={results}
           total={total}
           page={page}
@@ -164,6 +194,7 @@ export default function Search() {
           language={language}
         />
       )}
+
 
       {selectedRow && (
         <Analytics

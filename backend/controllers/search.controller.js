@@ -1,4 +1,17 @@
-const { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml } = require("../services/searchComposition.service");
+const { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml, exportCompositionsCsv } = require("../services/searchComposition.service");
+
+async function exportCompositions(req, res) {
+    try {
+        const csv = await exportCompositionsCsv(req.body || {});
+
+        res.setHeader("Content-Type", "text/csv; charset=utf-8");
+        res.setHeader("Content-Disposition", 'attachment; filename="compositions.csv"');
+        res.send(csv);
+    } catch (error) {
+        console.error("Export Error:", error);
+        res.status(500).json({ error: "Failed to export compositions" });
+    }
+}
 
 async function downloadComposition(req, res) {
     try {
@@ -60,4 +73,4 @@ async function getCompositions(req, res) {
     }
 }
 
-module.exports = { getOptions, getCompositions, getComposition, downloadComposition };
+module.exports = { getOptions, getCompositions, getComposition, downloadComposition, exportCompositions };
