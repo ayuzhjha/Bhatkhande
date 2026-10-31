@@ -60,4 +60,4 @@ async function getCompositions(req, res) {
     }
 }
 
-module.exports = { getOptions, getCompositions, getComposition };
+module.exports = { getOptions, getCompositions, getComposition, downloadComposition };
