@@ -1,5 +1,6 @@
 import React from "react";
 import { Eye, ArrowDownToLine, Columns3, ChevronDown } from "lucide-react";
+import Loader from "../../../components/loaders/Loader";
 import "./Results.css";
 
 const LANGUAGE_FONTS = {
@@ -10,7 +11,6 @@ const LANGUAGE_FONTS = {
   "ome-swarlipi": "OmeSwaralipi",
 };
 
-// Shows a small window of page numbers 
 function getPageNumbers(current, total, windowSize = 2) {
   const pages = [];
   const start = Math.max(1, current - windowSize);
@@ -57,10 +57,7 @@ export default function Results({
         </div>
       </div>
 
-      <div
-        className="results-table-wrap"
-        style={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.15s" }}
-      >
+      <div className="results-table-wrap">
         <table className="results-table">
           <thead>
             <tr>
@@ -72,49 +69,56 @@ export default function Results({
               <th>Samvadi</th>
               <th>Thaat</th>
               <th>Jaati</th>
-              {/* <th>Page No.</th> */}
               <th>Year</th>
               <th>Actions</th>
             </tr>
           </thead>
 
           <tbody>
-            {results.map((row, idx) => (
-              <tr
-                key={row.fileName}
-                className={
-                  row.fileName === selectedId ? "results-row--active" : ""
-                }
-              >
-                <td>{(page - 1) * pageSize + idx + 1}</td>
-                <td>{row.fileName}</td>
-                <td>{row.raag}</td>
-                <td>{row.taal}</td>
-                <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.vadi}</td>
-                <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.samvadi}</td>
-                <td>{row.thaat}</td>
-                <td>{row.jaati}</td>
-                {/* <td>{row.pageNo}</td> */}
-                <td>{row.year}</td>
-
-                <td>
-                  <div className="results-actions-cell">
-                    <button
-                      className={`icon-btn view-btn ${row.fileName === selectedId ? "view-btn--active" : ""
-                        }`}
-                      title="View analytics"
-                      onClick={() => onView?.(row)}
-                    >
-                      <Eye size={15} className="search-icon-inline" /> View
-                    </button>
-
-                    <button className="action-btn download-btn" title="Download">
-                      <ArrowDownToLine size={15} className="search-icon-inline" /> Download
-                    </button>
-                  </div>
+            {loading ? (
+              <tr>
+                <td colSpan={10} style={{ textAlign: "center", padding: "48px 0" }}>
+                  <Loader />
                 </td>
               </tr>
-            ))}
+            ) : (
+              results.map((row, idx) => (
+                <tr
+                  key={row.fileName}
+                  className={
+                    row.fileName === selectedId ? "results-row--active" : ""
+                  }
+                >
+                  <td>{(page - 1) * pageSize + idx + 1}</td>
+                  <td>{row.fileName}</td>
+                  <td>{row.raag}</td>
+                  <td>{row.taal}</td>
+                  <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.vadi}</td>
+                  <td style={{ fontFamily: currentFont, fontWeight: 700 }}>{row.samvadi}</td>
+                  <td>{row.thaat}</td>
+                  <td>{row.jaati}</td>
+                  <td>{row.year}</td>
+
+                  <td>
+                    <div className="results-actions-cell">
+                      <button
+                        className={`icon-btn view-btn ${
+                          row.fileName === selectedId ? "view-btn--active" : ""
+                        }`}
+                        title="View analytics"
+                        onClick={() => onView?.(row)}
+                      >
+                        <Eye size={15} className="search-icon-inline" /> View
+                      </button>
+
+                      <button className="action-btn download-btn" title="Download">
+                        <ArrowDownToLine size={15} className="search-icon-inline" /> Download
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
 
             {total === 0 && !loading && (
               <tr>

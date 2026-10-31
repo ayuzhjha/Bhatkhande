@@ -10,12 +10,10 @@ import {
 } from "lucide-react";
 
 import { useEffect, useState } from "react";
-
 import { PieChart } from "@mui/x-charts/PieChart";
-
+import Loader from "../components/loaders/Loader";
 
 export default function Dashboard() {
-
   const [dashboardData, setDashboardData] = useState(null);
 
   useEffect(() => {
@@ -29,9 +27,12 @@ export default function Dashboard() {
       });
   }, []);
 
-
   if (!dashboardData) {
-    return <div>Loading...</div>;
+    return (
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "80vh" }}>
+        <Loader />
+      </div>
+    );
   }
 
   const stats = [
@@ -81,7 +82,6 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      {/* Hero */}
       <section className="hero">
         <div className="hero-card">
           <span className="badge">Bhatkhande Dataset</span>
@@ -96,7 +96,6 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Statistics */}
       <section className="stats-grid">
         {stats.map((item, index) => (
           <div className="stat-card" key={index}>
@@ -113,10 +112,7 @@ export default function Dashboard() {
         ))}
       </section>
 
-      {/* Bottom Section */}
       <section className="bottom-grid">
-
-        {/* Left Card */}
         <div className="bottom-card">
           <h2 className="card-title">RAAG DISTRIBUTION</h2>
 
@@ -151,7 +147,6 @@ export default function Dashboard() {
                 hideLegend
               />
 
-              {/* Centre label overlay — no extra circle */}
               <div className="chart-center-label">
                 <h2>{dashboardData.totalComposition}</h2>
                 <span>Total</span>
@@ -193,8 +188,6 @@ export default function Dashboard() {
           </p>
         </div>
 
-
-        {/* Right Card */}
         <div className="bottom-card">
           <h2 className="card-title">
             RECENTLY VIEWED / DOWNLOADED
