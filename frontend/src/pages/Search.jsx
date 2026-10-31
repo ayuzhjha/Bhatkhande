@@ -92,8 +92,19 @@ export default function Search() {
     setActiveFilters(null);
   };
 
-  const handleView = (row) => {
-    setSelectedRow(row);
+  const handleView = async (row) => {
+    try {
+      const response = await fetch(
+        `/api/search/compositions/${encodeURIComponent(row.fileName)}`
+      );
+      if (!response.ok) throw new Error(`Failed: ${response.status}`);
+
+      const full = await response.json();
+      setSelectedRow({ ...row, ...full }); // merge list row + full details
+    } catch (error) {
+      console.error("View error:", error);
+      alert("Could not load composition details.");
+    }
   };
 
   const handleCloseAnalytics = () => {

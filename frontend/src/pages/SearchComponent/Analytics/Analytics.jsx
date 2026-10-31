@@ -151,8 +151,7 @@ export default function Analytics({ composition, onClose, language = "ome-bhatkh
   };
 
   const handleDownloadCsv = () => {
-    const rows = ["Note,Frequency", ...notes.map((n) => `${n},${frequency[n]}`)];
-    downloadTextFile(`${composition.fileName.replace(/\.xml$/, "")}-frequency.csv`, rows.join("\n"), "text/csv");
+    const rows = ["Note,Frequency", ...chartNotes.map((n) => `${n},${frequency[n]}`)]; downloadTextFile(`${composition.fileName.replace(/\.xml$/, "")}-frequency.csv`, rows.join("\n"), "text/csv");
   };
 
   const handleDownloadXml = () => {

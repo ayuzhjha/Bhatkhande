@@ -114,5 +114,35 @@ async function searchCompositions(filters) {
         totalPages: Math.ceil(data.total / pageSize),
     };
 }
+async function getCompositionByFileName(fileName) {
+    const query = `
+        declare variable $fileName external := "";
 
-module.exports = { searchOptions, searchCompositions };
+        let $c := (db:get("Bhatkhande")[ends-with(base-uri(.), "/" || $fileName)]//COMPOSITION)[1]
+        let $r := db:get("Bhatkhande")//RAAG[@id = $c/RAAG_REF]
+        let $t := db:get("Bhatkhande")//TAAL[@id = $c/TAAL_REF]
+        return if (empty($c)) then map { "found": 0 } else map {
+            "found": 1,
+            "fileName": $fileName,
+            "raag": string($r/RAAG_NAME),
+            "taal": string($t/TAAL_NAME),
+            "taalDetail": concat(string($t/TAAL_NAME), " (", string($t/MAATRA), " Matra)"),
+            "vadi": string($r/VADI),
+            "samvadi": string($r/SAMVADI),
+            "thaat": string($r/THAAT),
+            "jaati": string($r/JAATI),
+            "arohana": string($r/AROHANA),
+            "avarohana": string($r/AVAROHANA),
+            "pakad": string($r/PAKAD),
+            "notationSystem": string($c/INFO/NOTATION-SYSTEM),
+            "pageNo": string($c/INFO/PAGE-NO),
+            "year": string($c/INFO/YEAR),
+            "content": array { $c/SHEET/LINES/LINE/ROW/COL/CONTENT/string() }
+        }`;
+
+    const raw = await runQuery(query, { fileName });
+    const data = JSON.parse(raw || '{"found":0}');
+    return data.found === 1 ? data : null;
+}
+
+module.exports = { searchOptions, searchCompositions, getCompositionByFileName };
