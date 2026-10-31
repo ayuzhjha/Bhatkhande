@@ -145,4 +145,14 @@ async function getCompositionByFileName(fileName) {
     return data.found === 1 ? data : null;
 }
 
-module.exports = { searchOptions, searchCompositions, getCompositionByFileName };
+async function getCompositionXml(fileName) {
+    const query = `
+        declare variable $fileName external := "";
+
+        (db:get("Bhatkhande")[ends-with(base-uri(.), "/" || $fileName)])[1]`;
+
+    const xml = await runQuery(query, { fileName });
+    return (xml || "").trim() || null;
+}
+
+module.exports = { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml };
