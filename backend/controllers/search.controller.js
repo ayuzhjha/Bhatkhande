@@ -1,4 +1,21 @@
-const { searchOptions, searchCompositions, getCompositionByFileName } = require("../services/searchComposition.service");
+const { searchOptions, searchCompositions, getCompositionByFileName, getCompositionXml } = require("../services/searchComposition.service");
+
+async function downloadComposition(req, res) {
+    try {
+        const xml = await getCompositionXml(req.params.fileName);
+
+        if (!xml) {
+            return res.status(404).json({ error: "Composition not found" });
+        }
+
+        res.attachment(req.params.fileName); // sets Content-Disposition: attachment
+        res.type("application/xml");
+        res.send(xml);
+    } catch (error) {
+        console.error("Download Error:", error);
+        res.status(500).json({ error: "Failed to download composition" });
+    }
+}
 
 async function getComposition(req, res) {
     try {
