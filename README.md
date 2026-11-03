@@ -1,4 +1,4 @@
-# 🎼 Bhatkhande Music Information Retrieval System
+# 🎼 Bhatkhande Dataset Downloader
 
 > 🚧 **This project is currently under development.**
 
