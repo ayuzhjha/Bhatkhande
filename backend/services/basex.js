@@ -1,14 +1,23 @@
-
 const basex = require("basex");
 
 function runQuery(queryString, bindings = {}) {
     return new Promise((resolve, reject) => {
-        const session = new basex.Session(
-            process.env.BASEX_HOST || "127.0.0.1",
-            parseInt(process.env.BASEX_PORT || "1984"),
-            process.env.BASEX_USR || "admin",
-            process.env.BASEX_PASS || "1234"
-        );
+        let session;
+        try {
+            session = new basex.Session(
+                process.env.BASEX_HOST || "127.0.0.1",
+                parseInt(process.env.BASEX_PORT || "1984"),
+                process.env.BASEX_USR || "admin",
+                process.env.BASEX_PASS || "1234"
+            );
+        } catch (err) {
+            return reject(err);
+        }
+
+        session.on("error", (err) => {
+            console.error("BaseX session socket error:", err);
+            reject(err);
+        });
 
         const query = session.query(queryString);
         for (const [key, value] of Object.entries(bindings)) {
@@ -20,7 +29,6 @@ function runQuery(queryString, bindings = {}) {
                 query.close(() => {
                     session.close();
                 });
-
                 reject(err);
                 return;
             }

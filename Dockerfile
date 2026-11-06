@@ -8,22 +8,22 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     procps \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/basexdb/basex:latest /opt/basex /opt/basex
+# BaseX 10.7 is required because npm 'basex' uses Digest MD5 authentication,
+# which was deprecated and completely removed in BaseX 13.
+COPY --from=ghcr.io/basexdb/basex:10.7 /opt/basex /opt/basex
 ENV PATH="/opt/basex/bin:${PATH}"
 
-ENV BASEX_JVM="-Xmx128m -Xms64m -XX:+UseSerialGC"
-
-# Explicit shared data directory for both standalone basex and basexserver
-ENV BASEX_PATH=/app/basex-data
+# Consistent data directory across all working directories
+ENV BASEX_JVM="-Xmx128m -Xms64m -XX:+UseSerialGC -Dorg.basex.path=/opt/basex/data"
 
 WORKDIR /app
 
 COPY dataset ./dataset
 
-# Create BaseX database at build time (cache bust: v2)
-RUN basex -c "ALTER PASSWORD admin 1234" && \
-    basex -c "CREATE DB Bhatkhande /app/dataset" && \
-    echo "Build-time basex data dir:" && ls -la /app/basex-data/ 2>/dev/null || true
+# Create BaseX database & set password to 1234 at build time
+RUN mkdir -p /opt/basex/data && \
+    basex -c "PASSWORD 1234" && \
+    basex -c "CREATE DB Bhatkhande /app/dataset"
 
 WORKDIR /app/backend
 COPY backend/package*.json ./

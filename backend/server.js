@@ -10,11 +10,18 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "https://bhatkhande.vercel.app",
-    process.env.ORIGIN
+    (process.env.ORIGIN || "").replace(/\/$/, "")
 ].filter(Boolean);
 
 app.use(cors({
-    origin: allowedOrigins
+    origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const cleanOrigin = origin.replace(/\/$/, "");
+        if (allowedOrigins.some(o => o.replace(/\/$/, "") === cleanOrigin)) {
+            return callback(null, true);
+        }
+        return callback(new Error("CORS not allowed"));
+    }
 }));
 
 app.use(express.json());
