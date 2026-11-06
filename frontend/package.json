@@ -18,6 +18,7 @@
     "@mui/icons-material": "^9.3.1",
     "@mui/material": "^9.4.0",
     "@mui/x-charts": "^9.11.1",
+    "dotenv": "^18.0.9",
     "lucide-react": "^1.40.0",
     "plugin-react": "^0.0.1-security",
     "react-router-dom": "^7.18.2"
