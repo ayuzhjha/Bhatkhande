@@ -12,15 +12,18 @@ COPY --from=ghcr.io/basexdb/basex:latest /opt/basex /opt/basex
 ENV PATH="/opt/basex/bin:${PATH}"
 
 ENV BASEX_JVM="-Xmx128m -Xms64m -XX:+UseSerialGC"
-ENV BASEX_ADMIN_PASSWORD=1234
+
+# Explicit shared data directory for both standalone basex and basexserver
+ENV BASEX_PATH=/app/basex-data
 
 WORKDIR /app
 
 COPY dataset ./dataset
 
-# Create BaseX database at build time
+# Create BaseX database at build time (cache bust: v2)
 RUN basex -c "ALTER PASSWORD admin 1234" && \
-    basex -c "CREATE DB Bhatkhande /app/dataset"
+    basex -c "CREATE DB Bhatkhande /app/dataset" && \
+    echo "Build-time basex data dir:" && ls -la /app/basex-data/ 2>/dev/null || true
 
 WORKDIR /app/backend
 COPY backend/package*.json ./
