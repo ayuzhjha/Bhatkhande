@@ -14,6 +14,7 @@ const LANGUAGE_OPTIONS = [
 ];
 
 const PAGE_SIZE = 5;
+const API_BASE = import.meta.env.VITE_API_URL || "";
 
 export default function Search() {
   const [hasSearched, setHasSearched] = useState(false);
@@ -43,7 +44,7 @@ export default function Search() {
   const fetchPage = async (pageNumber, filters) => {
     setLoading(true);
     try {
-      const response = await fetch("/api/search/compositions", {
+      const response = await fetch(`${API_BASE}/api/search/compositions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...filters, page: pageNumber, pageSize: PAGE_SIZE }),
@@ -86,7 +87,7 @@ export default function Search() {
     if (!activeFilters) return;
     setExporting(true);
     try {
-      const response = await fetch("/api/search/compositions/export", {
+      const response = await fetch(`${API_BASE}/api/search/compositions/export`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(activeFilters),
@@ -123,7 +124,7 @@ export default function Search() {
   const handleView = async (row) => {
     try {
       const response = await fetch(
-        `/api/search/compositions/${encodeURIComponent(row.fileName)}`
+        `${API_BASE}/api/search/compositions/${encodeURIComponent(row.fileName)}`
       );
       if (!response.ok) throw new Error(`Failed: ${response.status}`);
 

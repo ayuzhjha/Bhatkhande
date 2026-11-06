@@ -1,6 +1,5 @@
 import "./Dashboard.css";
-import dotenv from "dotenv";
-dotenv.config();
+
 
 import {
   Music4,
@@ -19,7 +18,8 @@ export default function Dashboard() {
   const [dashboardData, setDashboardData] = useState(null);
 
   useEffect(() => {
-    fetch(process.env.API || "http://localhost:5000/api/dashboard/stats")
+    const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+    fetch(`${API_BASE}/api/dashboard/stats`)
       .then(response => response.json())
       .then(data => {
         setDashboardData(data);

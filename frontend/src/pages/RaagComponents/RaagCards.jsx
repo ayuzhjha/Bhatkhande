@@ -1,6 +1,4 @@
 import { useRef, useEffect, useState } from "react";
-import dotenv from "dotenv";
-dotenv.config();
 import { Box, Card, Typography, Chip, Divider } from "@mui/material";
 
 import {
@@ -289,8 +287,8 @@ export default function RaagCards({
   // ====================================================
 
   useEffect(() => {
-
-    fetch(process.env.API || "http://localhost:5000/api/raags")
+    const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+    fetch(`${API_BASE}/api/raags`)
 
       .then((response) => {
 
