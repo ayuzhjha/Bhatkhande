@@ -6,7 +6,8 @@ import {
 } from "lucide-react";
 import { FormControl, Select, MenuItem } from "@mui/material";
 import "./SearchBox.css";
-
+import dotenv from "dotenv";
+dotenv.config();
 
 
 // // --- Static option lists (swap for API data / props as needed) ---
@@ -150,7 +151,7 @@ export default function SearchBox({ onSearch, onReset, language = "ome-bhatkhand
   const [options, setOptions] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/search/options")
+    fetch(process.env.API || "http://localhost:5000/api/search/options")
       .then((res) => res.json())
       .then((data) => {
         setOptions(data);
