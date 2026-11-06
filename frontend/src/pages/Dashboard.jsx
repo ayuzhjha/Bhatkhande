@@ -192,7 +192,7 @@ export default function Dashboard() {
 
         <div className="bottom-card">
           <h2 className="card-title">
-            RECENTLY VIEWED / DOWNLOADED
+            RECENTLY VIEWED / DOWNLOADED (Doesnt work right now)
           </h2>
 
           <div className="recent-list">

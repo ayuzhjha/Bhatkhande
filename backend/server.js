@@ -7,8 +7,14 @@ const dashboardRoutes = require("./routes/dashboard.routes");
 
 const app = express();
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://bhatkhande.vercel.app",
+    process.env.ORIGIN
+].filter(Boolean);
+
 app.use(cors({
-    origin: process.env.ORIGIN || "http://localhost:5173"
+    origin: allowedOrigins
 }));
 
 app.use(express.json());

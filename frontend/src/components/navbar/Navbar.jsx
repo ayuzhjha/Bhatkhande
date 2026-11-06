@@ -29,7 +29,7 @@ export default function Navbar({ isOpen, setIsOpen }) {
 
         <div className="logo-container">
           <img
-            src="/logo.png"
+            src="/logo2.png"
             alt="Bhatkhande Dataset Downloader"
             className="navbar-logo"
           />
