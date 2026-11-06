@@ -1,16 +1,16 @@
 #!/bin/bash
 set -e
 
-echo "=== 1. Initializing BaseX User & Database ==="
+cd /app/backend
+
+echo "=== 1. Checking BaseX Database ==="
 basex -c "ALTER PASSWORD admin 1234" 2>/dev/null || true
 
 if ! basex -c "OPEN Bhatkhande" > /dev/null 2>&1; then
-    echo "Creating Bhatkhande database from /app/dataset..."
+    echo "Creating Bhatkhande database..."
     basex -c "CREATE DB Bhatkhande /app/dataset"
-    echo "Database created successfully!"
-else
-    echo "Bhatkhande database is ready."
 fi
+echo "Bhatkhande database verified."
 
 echo "=== 2. Starting BaseX Server in background ==="
 basexserver &
@@ -28,8 +28,8 @@ function check() {
     process.exit(0);
   });
   s.on("error", () => {
-    if (attempts >= 30) {
-      console.error("Timeout waiting for BaseX server after 30s.");
+    if (attempts >= 60) {
+      console.error("Timeout waiting for BaseX server after 60s.");
       process.exit(1);
     }
     setTimeout(check, 1000);

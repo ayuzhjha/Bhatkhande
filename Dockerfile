@@ -17,6 +17,10 @@ WORKDIR /app
 
 COPY dataset ./dataset
 
+# Create BaseX database at build time
+RUN basex -c "ALTER PASSWORD admin 1234" && \
+    basex -c "CREATE DB Bhatkhande /app/dataset"
+
 WORKDIR /app/backend
 COPY backend/package*.json ./
 RUN npm ci --only=production
