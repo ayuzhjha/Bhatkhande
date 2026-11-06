@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=ghcr.io/basexdb/basex:latest /opt/basex /opt/basex
 ENV PATH="/opt/basex/bin:${PATH}"
 
-ENV BASEX_JVM="-Xmx256m"
+ENV BASEX_JVM="-Xmx128m -Xms64m -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 ENV BASEX_ADMIN_PASSWORD=1234
 
 WORKDIR /app
