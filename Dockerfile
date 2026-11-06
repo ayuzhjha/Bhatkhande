@@ -12,6 +12,7 @@ COPY --from=ghcr.io/basexdb/basex:latest /opt/basex /opt/basex
 ENV PATH="/opt/basex/bin:${PATH}"
 
 ENV BASEX_JVM="-Xmx256m"
+ENV BASEX_ADMIN_PASSWORD=1234
 
 WORKDIR /app
 
