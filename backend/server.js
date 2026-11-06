@@ -10,7 +10,6 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "https://bhatkhande.vercel.app",
-    "0.0.0.0",
     process.env.ORIGIN
 ].filter(Boolean);
 
