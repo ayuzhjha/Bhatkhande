@@ -4,10 +4,10 @@ const basex = require("basex");
 function runQuery(queryString, bindings = {}) {
     return new Promise((resolve, reject) => {
         const session = new basex.Session(
-            "localhost",
-            1984,
-            "admin",
-            "1234"
+            process.env.BASEX_HOST || "localhost",
+            parseInt(process.env.BASEX_PORT || "1984"),
+            process.env.BASEX_USR || "admin",
+            process.env.BASEX_PASS || "1234"
         );
 
         const query = session.query(queryString);
