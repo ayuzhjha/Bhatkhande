@@ -15,8 +15,8 @@ async function getAllRaags() {
             )[1]
 
             let $compositionCount := count(
-                db:get("Bhatkhande")//RAAG/RAAG_NAME[
-                    . = $name
+                db:get("Bhatkhande")//COMPOSITION[
+                    RAAG_REF = $raag/@id
                 ]
             )
 
