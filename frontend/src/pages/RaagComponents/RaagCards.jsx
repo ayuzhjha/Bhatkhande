@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { Box, Card, Typography, Chip, Divider } from "@mui/material";
+import { Box, Card, Typography, Divider } from "@mui/material";
 
 import {
   ChevronLeft,
@@ -98,12 +98,6 @@ function RaagCard({
           <Typography className="cardTitle">
             {raag.name}
           </Typography>
-
-          <Chip
-            size="small"
-            label={`${raag.compositionCount} Compositions`}
-            className="chip"
-          />
 
         </div>
 

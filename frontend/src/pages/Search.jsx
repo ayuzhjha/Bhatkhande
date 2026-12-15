@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Languages, AudioLines } from "lucide-react";
 import SearchBox from "./SearchComponent/SearchBox/SearchBox";
 import Results from "./SearchComponent/Results/Results";
@@ -17,6 +18,9 @@ const PAGE_SIZE = 5;
 const API_BASE = import.meta.env.VITE_API_URL || "";
 
 export default function Search() {
+  const [searchParams] = useSearchParams();
+  const initialRaag = searchParams.get("raag") || "";
+
   const [hasSearched, setHasSearched] = useState(false);
   const [selectedRow, setSelectedRow] = useState(null);
   const [results, setResults] = useState([]);
@@ -29,6 +33,25 @@ export default function Search() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const langRef = useRef(null);
   const [exporting, setExporting] = useState(false);
+
+  // Auto-search when navigated with ?raag=...
+  useEffect(() => {
+    if (initialRaag) {
+      handleSearch({
+        raag: initialRaag,
+        taal: "",
+        vadi: "",
+        samvadi: "",
+        thaat: "",
+        jaati: "",
+        notation: "",
+        yearFrom: "",
+        yearTo: "",
+        searchText: "",
+        onlyWithPakad: false,
+      });
+    }
+  }, [initialRaag]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -177,7 +200,7 @@ export default function Search() {
         </div>
       </div>
 
-      <SearchBox onSearch={handleSearch} onReset={handleReset} language={language} />
+      <SearchBox onSearch={handleSearch} onReset={handleReset} language={language} initialRaag={initialRaag} />
 
       {hasSearched && (
         <Results

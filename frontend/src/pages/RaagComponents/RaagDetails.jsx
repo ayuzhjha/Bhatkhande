@@ -1,6 +1,5 @@
-//NEEDS TO BE FETCHED FROM DB
-
-import { Typography, Divider } from "@mui/material";
+import { useNavigate } from "react-router-dom";
+import { Typography } from "@mui/material";
 import {
   Download,
   ChevronDown,
@@ -18,137 +17,6 @@ const languageFonts = {
   "ome-bhatkhande-hindi": "OmeBhatkhandeHindi",
   "ome-bhatkhande-punjabi": "OmeBhatkhandePunjabi",
   "ome-swarlipi": "OmeSwaralipi",
-};
-
-const details = {
-  Bhairav: {
-    notation: "Bhatkhande",
-    totalCompositions: 42,
-    pages: "168 - 220",
-    year: 1923,
-
-    notes: [
-      { note: "S", value: 92 },
-      { note: "R", value: 86 },
-      { note: "r", value: 74 },
-      { note: "G", value: 90 },
-      { note: "m", value: 61 },
-      { note: "P", value: 89 },
-      { note: "d", value: 71 },
-      { note: "N", value: 66 },
-      { note: "D", value: 77 },
-      { note: "n", value: 58 },
-      { note: "S'", value: 93 },
-    ],
-
-    compositions: [
-      {
-        name: "Bhairav-37-204.xml",
-        taal: "Tritaal",
-        maatra: 16,
-        page: 204,
-      },
-      {
-        name: "Bhairav-12-179.xml",
-        taal: "Jhaptal",
-        maatra: 14,
-        page: 179,
-      },
-      {
-        name: "Bhairav-8-174.xml",
-        taal: "Ektaal",
-        maatra: 12,
-        page: 174,
-      },
-      {
-        name: "Bhairav-21-189.xml",
-        taal: "Rupak",
-        maatra: 12,
-        page: 189,
-      },
-      {
-        name: "Bhairav-2-169.xml",
-        taal: "Ektaal",
-        maatra: 12,
-        page: 169,
-      },
-    ],
-  },
-
-  Todi: {
-    notation: "Bhatkhande",
-    totalCompositions: 39,
-    pages: "142 - 198",
-    year: 1924,
-
-    notes: [
-      { note: "S", value: 88 },
-      { note: "R", value: 72 },
-      { note: "r", value: 81 },
-      { note: "G", value: 64 },
-      { note: "g", value: 94 },
-      { note: "P", value: 70 },
-      { note: "d", value: 86 },
-      { note: "N", value: 76 },
-      { note: "D", value: 68 },
-      { note: "S'", value: 91 },
-    ],
-
-    compositions: [
-      {
-        name: "Todi-18-156.xml",
-        taal: "Tritaal",
-        maatra: 16,
-        page: 156,
-      },
-      {
-        name: "Todi-7-149.xml",
-        taal: "Ektaal",
-        maatra: 12,
-        page: 149,
-      },
-      {
-        name: "Todi-21-171.xml",
-        taal: "Jhaptal",
-        maatra: 14,
-        page: 171,
-      },
-    ],
-  },
-
-  Poorvi: {
-    notation: "Bhatkhande",
-    totalCompositions: 35,
-    pages: "120 - 165",
-    year: 1925,
-
-    notes: [
-      { note: "S", value: 84 },
-      { note: "R", value: 76 },
-      { note: "r", value: 63 },
-      { note: "G", value: 91 },
-      { note: "M'", value: 87 },
-      { note: "P", value: 69 },
-      { note: "d", value: 79 },
-      { note: "N", value: 88 },
-      { note: "S'", value: 94 },
-    ],
-
-    compositions: [
-      {
-        name: "Poorvi-11-134.xml",
-        taal: "Tritaal",
-        maatra: 16,
-        page: 134,
-      },
-      {
-        name: "Poorvi-4-129.xml",
-        taal: "Ektaal",
-        maatra: 12,
-        page: 129,
-      },
-    ],
-  },
 };
 
 function InfoRow({ label, value, notation = false }) {
@@ -178,7 +46,7 @@ function NoteChart({ notes, notationFont }) {
       <div className="bars">
         {notes.map((item, index) => (
           <div className="barItem" key={`${item.note}-${index}`}>
-            <div className="barValue">{item.value}</div>
+            <div className="barValue">{item.count ?? item.value}</div>
 
             <div
               className="bar"
@@ -200,7 +68,7 @@ function NoteChart({ notes, notationFont }) {
   );
 }
 
-function CompositionTable({ compositions }) {
+function CompositionTable({ compositions, totalCompositions, onViewAll }) {
   return (
     <div className="compositionTable">
       <div className="tableHeader">
@@ -221,8 +89,8 @@ function CompositionTable({ compositions }) {
         </div>
       ))}
 
-      <button className="viewAll">
-        View all {compositions.length} compositions
+      <button type="button" className="viewAll" onClick={onViewAll}>
+        View all {totalCompositions} compositions
         <ArrowRight size={15} />
       </button>
     </div>
@@ -230,12 +98,20 @@ function CompositionTable({ compositions }) {
 }
 
 export default function RaagDetails({ raag, language }) {
+  const navigate = useNavigate();
+
   if (!raag) return null;
 
-  const data = details[raag.name] || details.Bhairav;
+  const compositions = raag.topCompositions || [];
+  const notes = raag.notes || [];
+  const totalCompositions = raag.compositionCount ?? compositions.length;
 
   const notationFont =
     languageFonts[language] || "OmeSwaralipi";
+
+  const goToSearch = () => {
+    navigate(`/search?raag=${encodeURIComponent(raag.name)}`);
+  };
 
   return (
     <div
@@ -297,13 +173,13 @@ export default function RaagDetails({ raag, language }) {
             value={raag.pakad}
             notation
           />
-          <InfoRow label="Notation System" value={data.notation} />
+          <InfoRow label="Notation System" value={raag.notation || "Bhatkhande"} />
           <InfoRow
             label="Total Compositions"
-            value={data.totalCompositions}
+            value={totalCompositions}
           />
-          <InfoRow label="Pages Range" value={data.pages} />
-          <InfoRow label="Year" value={data.year} />
+          <InfoRow label="Pages Range" value={raag.pages || "-"} />
+          <InfoRow label="Year" value={raag.year || "1923"} />
         </div>
 
         {/* NOTE DISTRIBUTION */}
@@ -315,7 +191,7 @@ export default function RaagDetails({ raag, language }) {
           </Typography>
 
           <NoteChart
-            notes={data.notes}
+            notes={notes}
             notationFont={notationFont}
           />
 
@@ -334,7 +210,9 @@ export default function RaagDetails({ raag, language }) {
           </Typography>
 
           <CompositionTable
-            compositions={data.compositions}
+            compositions={compositions}
+            totalCompositions={totalCompositions}
+            onViewAll={goToSearch}
           />
         </div>
       </div>
@@ -348,7 +226,7 @@ export default function RaagDetails({ raag, language }) {
 
         <div className="exploreGrid">
 
-          <button className="exploreCard blue">
+          <button type="button" className="exploreCard blue" onClick={goToSearch}>
             <span className="exploreIcon">
               <Grid3X3 size={17} />
             </span>
@@ -356,12 +234,12 @@ export default function RaagDetails({ raag, language }) {
             <span>
               <strong>View All Compositions</strong>
               <small>
-                Browse all {data.totalCompositions} compositions
+                Browse all {totalCompositions} compositions
               </small>
             </span>
           </button>
 
-          <button className="exploreCard green">
+          <button type="button" className="exploreCard green" onClick={goToSearch}>
             <span className="exploreIcon">
               <Search size={17} />
             </span>
@@ -372,27 +250,27 @@ export default function RaagDetails({ raag, language }) {
             </span>
           </button>
 
-          <button className="exploreCard purple">
+          <button type="button" className="exploreCard purple" onClick={goToSearch}>
             <span className="exploreIcon">
               <FileDown size={17} />
             </span>
 
             <span>
-              <strong>Download All XML</strong>
+              <strong>Download XML</strong>
               <small>
-                ZIP of {data.totalCompositions} compositions
+                Browse {totalCompositions} compositions
               </small>
             </span>
           </button>
 
-          <button className="exploreCard orange">
+          <button type="button" className="exploreCard orange" onClick={goToSearch}>
             <span className="exploreIcon">
               <FileSpreadsheet size={17} />
             </span>
 
             <span>
               <strong>Note Sequences (CSV)</strong>
-              <small>All compositions</small>
+              <small>Export from search</small>
             </span>
           </button>
 

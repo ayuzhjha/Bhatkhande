@@ -140,11 +140,18 @@ const LANGUAGE_FONTS = {
   "ome-swarlipi": "OmeSwaralipi",
 };
 
-export default function SearchBox({ onSearch, onReset, language = "ome-bhatkhande-eng" }) {
+export default function SearchBox({ onSearch, onReset, language = "ome-bhatkhande-eng", initialRaag = "" }) {
   const currentFont = LANGUAGE_FONTS[language] || "OmeBhatkhandeEnglish";
 
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [isCollapsed, setIsCollapsed] = useState(Boolean(initialRaag));
+  const [filters, setFilters] = useState({ ...INITIAL_FILTERS, raag: initialRaag });
+
+  useEffect(() => {
+    if (initialRaag) {
+      setFilters((f) => ({ ...f, raag: initialRaag }));
+      setIsCollapsed(true);
+    }
+  }, [initialRaag]);
 
   const [options, setOptions] = useState(null);
 
