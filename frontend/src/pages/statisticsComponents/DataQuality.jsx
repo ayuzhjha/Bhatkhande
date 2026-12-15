@@ -6,16 +6,60 @@ import {
 
 import "./DataQuality.css";
 
-const checks = [
-  ["XML Validity", "116 / 116 files valid", "100%", "success"],
-  ["Required Metadata", "116 / 116 complete", "100%", "success"],
-  ["Missing Pakad", "3 compositions", "2.59%", "warning"],
-  ["Missing Taal", "0 compositions", "0%", "success"],
-  ["Duplicate Files", "0 duplicates", "0%", "success"],
-  ["Encoding Issues", "0 issues", "0%", "success"],
-];
+function pct(part, total) {
+  if (!total) return "0%";
+  const val = (part / total) * 100;
+  return Number.isInteger(val) ? `${val}%` : `${val.toFixed(2)}%`;
+}
 
-const DataQuality = () => {
+const DataQuality = ({ dataQuality = {} }) => {
+  const total = dataQuality.totalCompositions || 0;
+  const validXml = dataQuality.validXml || 0;
+  const completeMetadata = dataQuality.completeMetadata || 0;
+  const missingPakad = dataQuality.missingPakad || 0;
+  const missingTaal = dataQuality.missingTaal || 0;
+  const duplicates = dataQuality.duplicates || 0;
+  const emptySheets = dataQuality.emptySheets || 0;
+
+  const checks = [
+    [
+      "XML Validity",
+      `${validXml} / ${total} files valid`,
+      pct(validXml, total),
+      validXml === total ? "success" : "warning",
+    ],
+    [
+      "Required Metadata",
+      `${completeMetadata} / ${total} complete`,
+      pct(completeMetadata, total),
+      completeMetadata === total ? "success" : "warning",
+    ],
+    [
+      "Missing Pakad",
+      `${missingPakad} compositions`,
+      pct(missingPakad, total),
+      missingPakad === 0 ? "success" : "warning",
+    ],
+    [
+      "Missing Taal",
+      `${missingTaal} compositions`,
+      pct(missingTaal, total),
+      missingTaal === 0 ? "success" : "warning",
+    ],
+    [
+      "Duplicate Files",
+      `${duplicates} duplicates`,
+      pct(duplicates, total),
+      duplicates === 0 ? "success" : "warning",
+    ],
+    [
+      "Empty Sheets",
+      `${emptySheets} sheets`,
+      pct(emptySheets, total),
+      emptySheets === 0 ? "success" : "warning",
+    ],
+  ];
+
   return (
     <section className="data-quality-card">
 

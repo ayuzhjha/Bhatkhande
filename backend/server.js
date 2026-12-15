@@ -38,6 +38,10 @@ const searchRoutes = require("./routes/search.routes");
 
 app.use("/api/search", searchRoutes);
 
+const statisticsRoutes = require("./routes/statistics.routes");
+
+app.use("/api/statistics", statisticsRoutes);
+
 const PORT = parseInt(process.env.PORT, 10) || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {

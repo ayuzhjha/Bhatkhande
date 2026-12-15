@@ -1,60 +1,7 @@
 import React from "react";
 import "./SummaryTables.css";
 
-const raags = [
-  [
-    "Bhairav",
-    "Bhairav",
-    "D",
-    "R",
-    "S r G m P N S'",
-    "S' N' d P m G r S",
-    "42",
-  ],
-  [
-    "Todi",
-    "Todi",
-    "d",
-    "g",
-    "S r G m^ d N S'",
-    "S' N' d P m^ g r S",
-    "39",
-  ],
-  [
-    "Poorvi",
-    "Poorvi",
-    "d",
-    "g",
-    "S G M^ P d N S'",
-    "S' N d P M^ G r S",
-    "35",
-  ],
-];
-
-const elements = [
-  [
-    "Notes (Swar)",
-    "All swar symbols (12 including variants across octaves)",
-    "9,842",
-  ],
-  [
-    "Maatras",
-    "Total matra positions",
-    "19,376",
-  ],
-  [
-    "Lines",
-    "Total lines across all compositions",
-    "1,284",
-  ],
-  [
-    "Symbols (Ornaments/Marks)",
-    "All alankar and notation marks",
-    "2,317",
-  ],
-];
-
-const SummaryTables = () => {
+const SummaryTables = ({ raagSummary = [], notationElements = [] }) => {
   return (
     <div className="summary-tables">
 
@@ -77,16 +24,15 @@ const SummaryTables = () => {
             </thead>
 
             <tbody>
-              {raags.map((row) => (
-                <tr key={row[0]}>
-                  {row.map((cell, index) => (
-                    <td
-                      key={index}
-                      className={index === 0 ? "table-link" : ""}
-                    >
-                      {cell}
-                    </td>
-                  ))}
+              {raagSummary.map((r) => (
+                <tr key={r.name}>
+                  <td className="table-link">{r.name}</td>
+                  <td>{r.thaat}</td>
+                  <td>{r.vadi}</td>
+                  <td>{r.samvadi}</td>
+                  <td>{r.arohana}</td>
+                  <td>{r.avarohana}</td>
+                  <td>{r.count}</td>
                 </tr>
               ))}
             </tbody>
@@ -108,11 +54,11 @@ const SummaryTables = () => {
           </thead>
 
           <tbody>
-            {elements.map((row) => (
-              <tr key={row[0]}>
-                <td>{row[0]}</td>
-                <td>{row[1]}</td>
-                <td className="count-cell">{row[2]}</td>
+            {notationElements.map((item) => (
+              <tr key={item.element}>
+                <td>{item.element}</td>
+                <td>{item.description}</td>
+                <td className="count-cell">{Number(item.count).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>

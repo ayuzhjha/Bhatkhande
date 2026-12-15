@@ -3,45 +3,7 @@ import { BarChart, PieChart } from "@mui/x-charts";
 
 import "./CompositionCharts.css";
 
-const raagData = [
-  {
-    id: 0,
-    value: 42,
-    label: "Bhairav",
-    color: "#2878e6",
-  },
-  {
-    id: 1,
-    value: 39,
-    label: "Todi",
-    color: "#7d4bd2",
-  },
-  {
-    id: 2,
-    value: 35,
-    label: "Poorvi",
-    color: "#f6a21a",
-  },
-];
-
-const taalData = [
-  ["Teentaal", 48],
-  ["Ektal", 24],
-  ["Jhaptal", 15],
-  ["Rupak", 13],
-  ["Dadra", 9],
-  ["Deepchandi", 4],
-  ["Others", 3],
-];
-
-const jaatiData = [
-  ["Sampurna", 76],
-  ["Audav-Sampurna", 18],
-  ["Shadav-Sampurna", 10],
-  ["Audav-Audav", 6],
-  ["Shadav-Audav", 4],
-  ["Others", 2],
-];
+const RAAG_COLORS = ["#2878e6", "#7d4bd2", "#f6a21a", "#14b8a6", "#22c55e", "#ef4444"];
 
 const ChartCard = ({ title, children, className = "" }) => (
   <article className={`composition-chart-card ${className}`}>
@@ -50,53 +12,56 @@ const ChartCard = ({ title, children, className = "" }) => (
   </article>
 );
 
-const CompositionCharts = () => {
+const CompositionCharts = ({
+  raagDistribution = [],
+  taalDistribution = [],
+  jaatiDistribution = [],
+  totalCompositions = 0,
+}) => {
+  const raagData = raagDistribution.map((r, index) => ({
+    id: index,
+    value: r.count,
+    label: r.name,
+    color: RAAG_COLORS[index % RAAG_COLORS.length],
+  }));
+
+  const maxTaal = Math.max(10, ...taalDistribution.map((t) => t.count));
+  const taalYAxisMax = Math.ceil(maxTaal / 10) * 10;
+
+  const maxJaati = Math.max(10, ...jaatiDistribution.map((j) => j.count));
+  const jaatiXAxisMax = Math.ceil(maxJaati / 20) * 20;
+
   return (
     <section className="composition-charts">
 
       {/* RAAG */}
       <ChartCard title="Compositions per Raag">
-  <div className="raag-chart-wrapper">
+        <div className="raag-chart-wrapper">
 
-    <div className="raag-chart">
-      <PieChart
-        width={230}
-        height={230}
-        series={[
-          {
-            data: raagData,
-            innerRadius: 45,
-            outerRadius: 105,
-            paddingAngle: 1,
-            cornerRadius: 2,
-          },
-        ]}
-        
-        slotProps={{
-          legend: {
-            hidden: true,
-          },
-        }}
-      />
+          <div className="raag-chart">
+            <PieChart
+              width={230}
+              height={230}
+              series={[
+                {
+                  data: raagData,
+                  innerRadius: 45,
+                  outerRadius: 105,
+                  paddingAngle: 1,
+                  cornerRadius: 2,
+                },
+              ]}
+              hideLegend
+            />
 
-      <div className="raag-total">
-        <strong>116</strong>
-        <span>Total</span>
-      </div>
-    </div>
+            <div className="raag-total">
+              <strong>{totalCompositions}</strong>
+              <span>Total</span>
+            </div>
+          </div>
 
-    {/* <div className="raag-legend">
-      {raagData.map((item) => (
-        <div className="raag-legend-row" key={item.label}>
-          <i style={{ backgroundColor: item.color }} />
-          <span>{item.label}</span>
-          <b>{item.value}</b>
         </div>
-      ))}
-    </div> */}
-
-  </div>
-</ChartCard>
+      </ChartCard>
 
       {/* TAAL */}
       <ChartCard
@@ -108,16 +73,16 @@ const CompositionCharts = () => {
           xAxis={[
             {
               scaleType: "band",
-              data: taalData.map((item) => item[0]),
+              data: taalDistribution.map((item) => item.name),
               tickLabelStyle: {
-                fontSize: 12,
+                fontSize: 11,
               },
             },
           ]}
           yAxis={[
             {
               min: 0,
-              max: 60,
+              max: taalYAxisMax,
               tickNumber: 4,
               tickLabelStyle: {
                 fontSize: 12,
@@ -126,7 +91,7 @@ const CompositionCharts = () => {
           ]}
           series={[
             {
-              data: taalData.map((item) => item[1]),
+              data: taalDistribution.map((item) => item.count),
               color: "#4b65c9",
             },
           ]}
@@ -140,11 +105,7 @@ const CompositionCharts = () => {
             horizontal: true,
           }}
           borderRadius={2}
-          slotProps={{
-            legend: {
-              hidden: true,
-            },
-          }}
+          hideLegend
         />
       </ChartCard>
 
@@ -156,7 +117,7 @@ const CompositionCharts = () => {
           xAxis={[
             {
               min: 0,
-              max: 100,
+              max: jaatiXAxisMax,
               tickNumber: 5,
               tickLabelStyle: {
                 fontSize: 12,
@@ -166,15 +127,16 @@ const CompositionCharts = () => {
           yAxis={[
             {
               scaleType: "band",
-              data: jaatiData.map((item) => item[0]),
+              data: jaatiDistribution.map((item) => item.name),
+              width: 140,
               tickLabelStyle: {
-                fontSize: 12,
+                fontSize: 11,
               },
             },
           ]}
           series={[
             {
-              data: jaatiData.map((item) => item[1]),
+              data: jaatiDistribution.map((item) => item.count),
               color: "#2878e6",
             },
           ]}
@@ -182,18 +144,13 @@ const CompositionCharts = () => {
             top: 12,
             right: 20,
             bottom: 30,
-            left: 15,
+            left: 10,
           }}
           borderRadius={4}
-          
           grid={{
             vertical: true,
           }}
-          slotProps={{
-            legend: {
-              hidden: true,
-            },
-          }}
+          hideLegend
         />
       </ChartCard>
 

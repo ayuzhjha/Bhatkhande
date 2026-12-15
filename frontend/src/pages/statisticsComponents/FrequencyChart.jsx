@@ -3,22 +3,10 @@ import { BarChart } from "@mui/x-charts";
 
 import "./FrequencyChart.css";
 
-const notes = [
-  ["S", 6521],
-  ["R", 7842],
-  ["r", 6103],
-  ["G", 8256],
-  ["g", 3964],
-  ["m", 5812],
-  ["M", 2137],
-  ["P", 7942],
-  ["d", 5839],
-  ["D", 1987],
-  ["N", 6431],
-  ["n", 2713],
-];
+const FrequencyChart = ({ noteFrequency = [] }) => {
+  const maxFreq = Math.max(100, ...noteFrequency.map((n) => n.count));
+  const yAxisMax = Math.ceil(maxFreq / 500) * 500;
 
-const FrequencyChart = () => {
   return (
     <article className="frequency-card">
       <h2>Note Frequency (Aggregate)</h2>
@@ -28,7 +16,7 @@ const FrequencyChart = () => {
         xAxis={[
           {
             scaleType: "band",
-            data: notes.map((item) => item[0]),
+            data: noteFrequency.map((item) => item.note),
             tickLabelStyle: {
               fontSize: 12,
             },
@@ -37,7 +25,7 @@ const FrequencyChart = () => {
         yAxis={[
           {
             min: 0,
-            max: 9000,
+            max: yAxisMax,
             tickNumber: 5,
             tickLabelStyle: {
               fontSize: 12,
@@ -46,7 +34,7 @@ const FrequencyChart = () => {
         ]}
         series={[
           {
-            data: notes.map((item) => item[1]),
+            data: noteFrequency.map((item) => item.count),
             color: "#52709c",
           },
         ]}
@@ -60,11 +48,7 @@ const FrequencyChart = () => {
           horizontal: true,
         }}
         borderRadius={2}
-        slotProps={{
-          legend: {
-            hidden: true,
-          },
-        }}
+        hideLegend
       />
 
       <p className="chart-note">

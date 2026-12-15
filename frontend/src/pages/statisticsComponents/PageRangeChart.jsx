@@ -3,21 +3,11 @@ import { BarChart } from "@mui/x-charts";
 
 import "./PageRangeChart.css";
 
-const ranges = [
-  ["168-173", 8],
-  ["174-179", 12],
-  ["180-185", 10],
-  ["186-191", 13],
-  ["192-197", 11],
-  ["198-203", 14],
-  ["204-209", 12],
-  ["210-215", 10],
-  ["216-221", 9],
-  ["222-227", 9],
-  ["228-233", 8],
-];
+const PageRangeChart = ({ pageRanges = { minPage: 0, maxPage: 0, buckets: [] } }) => {
+  const buckets = pageRanges.buckets || [];
+  const maxBucket = Math.max(10, ...buckets.map((b) => b.count));
+  const yAxisMax = Math.ceil(maxBucket / 10) * 10;
 
-const PageRangeChart = () => {
   return (
     <article className="page-range-card">
       <h2>Page Range Distribution</h2>
@@ -27,25 +17,25 @@ const PageRangeChart = () => {
         xAxis={[
           {
             scaleType: "band",
-            data: ranges.map((item) => item[0]),
+            data: buckets.map((item) => item.range),
             tickLabelStyle: {
-              fontSize:10,
+              fontSize: 10,
             },
           },
         ]}
         yAxis={[
           {
             min: 0,
-            max: 25,
+            max: yAxisMax,
             tickNumber: 5,
             tickLabelStyle: {
-              fontSize:12,
+              fontSize: 12,
             },
           },
         ]}
         series={[
           {
-            data: ranges.map((item) => item[1]),
+            data: buckets.map((item) => item.count),
             color: "#3987df",
           },
         ]}
@@ -59,20 +49,16 @@ const PageRangeChart = () => {
           horizontal: true,
         }}
         borderRadius={2}
-        slotProps={{
-          legend: {
-            hidden: true,
-          },
-        }}
+        hideLegend
       />
 
       <div className="page-range-meta">
         <span>
-          <b>Min Page:</b> 168
+          <b>Min Page:</b> {pageRanges.minPage}
         </span>
 
         <span>
-          <b>Max Page:</b> 220
+          <b>Max Page:</b> {pageRanges.maxPage}
         </span>
       </div>
     </article>
