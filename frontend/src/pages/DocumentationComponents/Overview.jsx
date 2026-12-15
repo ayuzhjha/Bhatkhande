@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Styles/Overview.css";
 
 import {
@@ -12,60 +12,60 @@ import {
   FileBadge2,
   GraduationCap,
   Copy,
-  ChevronRight,
+  Check,
 } from "lucide-react";
 
 const overviewStats = [
   { icon: Music4, value: "116", label: "Compositions", note: "Across 3 Raags", tone: "blue" },
-  { icon: FileText, value: "116", label: "XML Files", note: "Well-structured", tone: "green" },
-  { icon: BookOpen, value: "168 - 220", label: "Pages (Source)", note: "Kramik Pustak Malika", tone: "orange" },
+  { icon: FileText, value: "118", label: "XML Files", note: "116 compositions + raags & taals", tone: "green" },
+  { icon: BookOpen, value: "168 - 486", label: "Pages (Source)", note: "Kramik Pustak Malika Vol. 2", tone: "orange" },
   { icon: CalendarDays, value: "1923", label: "Year of Publication", note: "Original publication", tone: "purple" },
 ];
 
 const datasetSummary = [
-  ["Raags", "Bhairav, Todi, Poorvi"],
-  ["Taals", "7 Types"],
-  ["Jaatis", "5 Types"],
+  ["Raags", "Bhairav (42), Poorvi (35), Todi (39)"],
+  ["Taals", "10 Distinct Taals (11 entries)"],
+  ["Jaatis", "Sampoorna-Sampoorna"],
   ["Notation System", "Bhatkhande"],
-  ["Total XML Files", "116"],
+  ["Lookup Files", "raags.xml, taals.xml"],
   ["Total Compositions", "116"],
 ];
 
-const namingExamples = ["Bhairav-1-168.xml", "Todi-5-142.xml", "Poorvi-12-185.xml"];
+const namingExamples = ["Bhairav-001.xml", "Poorvi-001.xml", "Todi-001.xml"];
 
 const xmlItems = [
-  ["INFO", "General information about the composition."],
-  ["TAAL", "Taal (rhythmic cycle) information."],
-  ["RAAG", "Raag details, including arohan, avarohan, vadi, etc."],
-  ["SHEET", "Swarlipi notation organized in lines, rows and columns."],
+  ["INFO", "Title, composer, notation system, year, genre, and source URL."],
+  ["RAAG_REF", "Reference ID (R001–R003) linking to raags.xml."],
+  ["TAAL_REF", "Reference ID (T001–T011) linking to taals.xml."],
+  ["SHEET", "Notation grid under TOTAL_LINES and LINES/LINE/ROW/COL/CONTENT."],
 ];
 
 const metadataRows = [
-  ["RAAG_NAME", "Name of the Raag"],
+  ["RAAG_NAME", "Name of the Raag (Bhairav, Poorvi, Todi)"],
   ["THAAT", "Thaat classification"],
-  ["AROHANA", "Ascending scale (Aroh)"],
-  ["AVAROHANA", "Descending scale (Avroh)"],
+  ["AROHANA", "Ascending scale (e.g. s-R-g-m-p-D-n-su)"],
+  ["AVAROHANA", "Descending scale (e.g. su-n-D-p-m-g-R-s)"],
   ["VADI", "Vadi (primary note)"],
   ["SAMVADI", "Samvadi (secondary note)"],
-  ["JAATI", "Jaati (Sampurna / Audav / Shadav)"],
-  ["PAKAD", "Characteristic phrases"],
+  ["JAATI", "Jaati (Sampoorna-Sampoorna)"],
+  ["PAKAD", "Characteristic phrase (e.g. s-g-m-p-D-p)"],
+  ["CATEGORY", "Raag category label"],
 ];
 
 const notationRows = [
-  ["s r g m p d n", "Swar (Notes)", "s r g m p d n"],
-  ["S' R' G' M' P' D' N'", "Taar Saptak (Upper)", "S' R' G' M' P' D' N'"],
-  ["s, r, g, m, p, d, n,", "Mandra Saptak (Lower)", "s, r, g, m, p, d, n,"],
-  ["-", "Sustain", "-"],
-  ["|", "Bar line (Matra end)", "p | d n"],
-  ["0 0 g m", "Rest / Khali", "0 0 g m"],
-  ["(g) m p", "Ornament / Meend", "(g) m p"],
-  ["sup", "Octave indicator", "g^"],
+  ["s R r G g m M p D d N n", "Swar (Notes)", "R g R g"],
+  ["su, Ru, gu, mu, pu", "Taar Saptak (Upper)", "Ru - su gu"],
+  ["sl, Dl, nl, nil", "Mandra Saptak (Lower)", "Dl-nl-s"],
+  ["-", "Sustain / Beat fill", "n D - g"],
+  ["<sup>...</sup>", "Kan / Grace note", "<sup>s</sup>R"],
+  ["(m)", "Parenthesized / Optional note", "m g (m)"],
+  ["@, #, !, $", "Ornament markers", "@mg, #m"],
 ];
 
 const dataFields = [
-  ["Note Sequence", "Ordered sequence of notes with octave information"],
-  ["Frequency Distribution", "Count of each note occurrence"],
-  ["Taal Alignment", "Notes mapped to matra positions"],
+  ["Normalized References", "Compositions link to raags.xml via RAAG_REF and taals.xml via TAAL_REF"],
+  ["Grid Hierarchy", "Notation stored in LINES -> LINE -> ROW -> COL -> CONTENT with INDEX attributes"],
+  ["Source Traceability", "Original filename preserved in SOURCE_FILE and NDL link in ADDITIONAL"],
 ];
 
 const citationText = `Misra, C., & Chakraborty, A. (2024). Bhatkhande Hindustani Music Dataset: Symbolic Notation of Compositions from Kramik Pustak Malika. XIM University. [Dataset].
@@ -88,6 +88,16 @@ function Card({ title, subtitle, children, className = "" }) {
 }
 
 export default function Overview() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(citationText);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
   return (
     <div className="overview-page">
       <section className="overview-hero">
@@ -131,9 +141,9 @@ export default function Overview() {
         </Card>
 
         <Card title="File Naming Convention" subtitle="Consistent and searchable filenames">
-          <div className="overview-code-pill">{`{Raag}-{Index}-{Page}.xml`}</div>
+          <div className="overview-code-pill">{`{Raag}-{Index}.xml`}</div>
           <div className="overview-list-wrap">
-            <h3>Examples</h3>
+            <h3>Examples (compositions/&#123;raag&#125;/)</h3>
             <ul className="overview-bullet-list">
               {namingExamples.map((example) => (
                 <li key={example}>{example}</li>
@@ -143,7 +153,7 @@ export default function Overview() {
           <div className="overview-callout">
             <BadgeInfo size={16} />
             <span>
-              <strong>Index:</strong> Composition number within the raag. <strong>Page:</strong> Page number in the source book.
+              <strong>Index:</strong> Zero-padded composition number within the raag. Original filenames (e.g. <code>Bhairav-1-168.xml</code>) are stored in <code>SOURCE_FILE</code>.
             </span>
           </div>
         </Card>
@@ -167,23 +177,16 @@ export default function Overview() {
       </section>
 
       <section className="overview-row overview-row-3">
-        <Card title="2. XML Structure" subtitle="The same hierarchy appears in every file">
+        <Card title="2. XML Structure" subtitle="Normalized composition hierarchy across every file">
           <pre className="overview-code-block">
-            {`<SWARALIPI>
-
-  <INFO>
-  </INFO>
-
-  <TAAL>
-  </TAAL>
-
-  <RAAG>
-  </RAAG>
-
-  <SHEET>
-  </SHEET>
-
-</SWARALIPI>`}
+            {`<COMPOSITION id="Bhairav-001">
+  <INFO>...</INFO>
+  <CATEGORY>Bhairav</CATEGORY>
+  <RAAG_REF>R001</RAAG_REF>
+  <TAAL_REF>T001</TAAL_REF>
+  <SHEET>...</SHEET>
+  <SOURCE_FILE>Bhairav-1-168.xml</SOURCE_FILE>
+</COMPOSITION>`}
           </pre>
 
           <div className="overview-item-list">
@@ -196,7 +199,7 @@ export default function Overview() {
           </div>
         </Card>
 
-        <Card title="3. Raag Metadata (RAAG Section)" subtitle="Raag section contains the following elements:">
+        <Card title="3. Raag Metadata (raags.xml)" subtitle="Each RAAG entry in raags.xml contains:">
           <table className="overview-data-table overview-data-table-with-example">
             <tbody>
               {metadataRows.map(([field, description]) => (
@@ -242,9 +245,9 @@ export default function Overview() {
         <Card title="6. How to Cite" subtitle="If you use this dataset in your research, please cite as:">
           <div className="overview-cite-box">
             <p>{citationText}</p>
-            <button type="button" className="overview-copy-btn" aria-label="Copy citation">
-              <Copy size={14} />
-              Copy
+            <button type="button" className="overview-copy-btn" onClick={handleCopy} aria-label="Copy citation">
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              {copied ? "Copied" : "Copy"}
             </button>
           </div>
         </Card>
@@ -252,8 +255,8 @@ export default function Overview() {
 
       <Card title="7. License" subtitle="This dataset is released for academic and research purposes.">
         <div className="overview-license-box">
-          <span className="overview-license-badge">CC BY-NC 4.0</span>
-          <p>Attribution-NonCommercial 4.0 International</p>
+          <span className="overview-license-badge">CC BY 4.0</span>
+          <p>Creative Commons Attribution 4.0 International</p>
           <div className="overview-license-note">{footerText}</div>
         </div>
       </Card>

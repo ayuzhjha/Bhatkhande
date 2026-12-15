@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import "./Documentation.css";
 
 import { HelpCircle, Scale, Settings } from "lucide-react";
@@ -37,24 +37,6 @@ function BookIcon() {
     >
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg
-      className="doc-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
   );
 }
@@ -108,18 +90,6 @@ export default function Documentation() {
             </p>
           </div>
         </div>
-
-        <button className="doc-download-btn">
-          <DownloadIcon />
-
-          {isFaq
-            ? "Download FAQ (PDF)"
-            : isLicense
-            ? "Download License (TXT)"
-            : isPipeline
-            ? "Download Pipeline Overview (PDF)"
-            : "Download Documentation (PDF)"}
-        </button>
       </div>
 
       {/* Navigation Tabs */}

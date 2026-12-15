@@ -8,79 +8,56 @@ import {
   Table2,
   Link2,
   Search,
-  Download,
   Copy,
   Info,
 } from "lucide-react";
 
-// --- Field dataset - swap with real generated data / CSV import later ---
 const FIELDS = [
-  // INFO (12)
-  { name: "COMPOSITION_ID", section: "INFO", type: "xs:string", cardinality: "1", description: "Unique identifier of the composition", example: "BH-0042" },
-  { name: "COMPOSITION_TITLE", section: "INFO", type: "xs:string", cardinality: "1", description: "Title of the composition", example: "Piya Bin" },
-  { name: "AUTHOR", section: "INFO", type: "xs:string", cardinality: "1", description: "Author of the musical composition", example: "Pt. Vishnu Narayan Bhatkhande" },
-  { name: "SOURCE_BOOK", section: "INFO", type: "xs:string", cardinality: "1", description: "Source book name (Kramik Pustak Malika)", example: "Kramik Pustak Malika" },
-  { name: "VOLUME_NO", section: "INFO", type: "xs:string", cardinality: "1", description: "Volume number in the book series", example: "Vol. 2" },
-  { name: "PAGE_NO", section: "INFO", type: "xs:positiveInteger", cardinality: "1", description: "Page number in the source book", example: "124" },
-  { name: "NOTATION_SYSTEM", section: "INFO", type: "xs:string", cardinality: "1", description: "Notation system used (Bhatkhande)", example: "Bhatkhande" },
-  { name: "YEAR", section: "INFO", type: "xs:gYear", cardinality: "0..1", description: "Year of original publication", example: "1910" },
-  { name: "LANGUAGE", section: "INFO", type: "xs:string", cardinality: "1", description: "Language of the source (Hindi)", example: "Hindi" },
-  { name: "COMPOSITION_TYPE", section: "INFO", type: "xs:string", cardinality: "1", description: "Form of the composition (e.g. Khyal, Bandish)", example: "Khyal" },
-  { name: "DIGITIZED_BY", section: "INFO", type: "xs:string", cardinality: "0..1", description: "Person/team who digitized the entry", example: "Dataset Team" },
-  { name: "REMARKS", section: "INFO", type: "xs:string", cardinality: "0..1", description: "Free-text notes about the composition", example: "Verified against 2nd edition" },
+  // INFO & COMPOSITION METADATA (10)
+  { name: "TITLE", section: "INFO", type: "xs:string", cardinality: "1", description: "Composition index and source volume title", example: "Composition 107 Volume 2 Kramik Pustak Malika" },
+  { name: "COMPOSER", section: "INFO", type: "xs:string", cardinality: "1", description: "Composer / author of the notation", example: "Vishnu Narayan Bhatkhande" },
+  { name: "NOTATION-SYSTEM", section: "INFO", type: "xs:string", cardinality: "1", description: "Notation system used in the file", example: "Bhatkhande" },
+  { name: "YEAR", section: "INFO", type: "xs:gYear", cardinality: "1", description: "Year of source publication", example: "1923" },
+  { name: "GENRE", section: "INFO", type: "xs:string", cardinality: "1", description: "Musical genre of the composition", example: "Hindusthani Sangeet" },
+  { name: "ADDITIONAL", section: "INFO", type: "xs:anyURI", cardinality: "1", description: "NDL IIT Kharagpur reference URL for the source", example: "http://ndl.iitkgp.ac.in/document/..." },
+  { name: "CATEGORY", section: "INFO", type: "xs:string", cardinality: "1", description: "Raag category label on COMPOSITION", example: "Bhairav" },
+  { name: "RAAG_REF", section: "INFO", type: "xs:string", cardinality: "1", description: "Foreign-key ID linking to raags.xml (R001–R003)", example: "R001" },
+  { name: "TAAL_REF", section: "INFO", type: "xs:string", cardinality: "1", description: "Foreign-key ID linking to taals.xml (T001–T011)", example: "T001" },
+  { name: "SOURCE_FILE", section: "INFO", type: "xs:string", cardinality: "1", description: "Original unnormalized XML filename with page number", example: "Bhairav-1-168.xml" },
 
-  // TAAL (10)
-  { name: "TAAL_NAME", section: "TAAL", type: "xs:string", cardinality: "1", description: "Name of the taal (e.g. Tritaal)", example: "Tritaal" },
-  { name: "MAATRA", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Total number of maatra in the taal", example: "16" },
-  { name: "TAALI", section: "TAAL", type: "xs:string", cardinality: "1..*", description: "Positions of taali (stressed beats)", example: "1, 5, 13" },
-  { name: "KHAALI", section: "TAAL", type: "xs:string", cardinality: "1..*", description: "Positions of khaali (unstressed beats)", example: "9" },
-  { name: "LAY", section: "TAAL", type: "xs:string", cardinality: "0..1", description: "Tempo indication (Vilambit, Madhya, Drut)", example: "Madhya" },
-  { name: "VIBHAAG", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Number of vibhaag (sections) in the cycle", example: "4" },
-  { name: "THEKA", section: "TAAL", type: "xs:string", cardinality: "0..1", description: "Bol pattern of the taal's basic rhythmic syllables", example: "Dha Dhin Dhin Dha" },
-  { name: "JATI", section: "TAAL", type: "xs:string", cardinality: "0..1", description: "Classification of the taal by matra count per vibhaag", example: "Chatasra" },
-  { name: "GATI", section: "TAAL", type: "xs:string", cardinality: "0..1", description: "Subdivision pattern of each beat", example: "Chaturasra" },
-  { name: "SAM", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Position of the sam (first beat) in the cycle", example: "1" },
+  // TAAL (taals.xml) (10)
+  { name: "TAAL_NAME", section: "TAAL", type: "xs:string", cardinality: "1", description: "Name of the taal (10 distinct taals across T001–T011)", example: "Tritaal" },
+  { name: "BIBHAGA", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Number of vibhaag (divisions) in the taal cycle", example: "4" },
+  { name: "MAATRA", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Total beats (maatra) in one cycle", example: "16" },
+  { name: "AVARTANA", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Number of cycles per repetition", example: "1" },
+  { name: "BEAT_PATTERN", section: "TAAL", type: "xs:string", cardinality: "1", description: "Hyphen-separated beat count per vibhaag", example: "4-4-4-4" },
+  { name: "ALTERNATE_BEAT_PATTERN", section: "TAAL", type: "xs:string", cardinality: "0..1", description: "Alternate beat grouping if applicable (NA when unused)", example: "NA" },
+  { name: "TAALI_COUNT", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Number of taali (clap) beats in the cycle", example: "3" },
+  { name: "KHALI_COUNT", section: "TAAL", type: "xs:positiveInteger", cardinality: "1", description: "Number of khali (wave) beats in the cycle", example: "1" },
+  { name: "TAALI_INDEX", section: "TAAL", type: "xs:string", cardinality: "1", description: "Hyphen-separated 1-based taali beat positions", example: "1-5-13" },
+  { name: "KHALI_INDEX", section: "TAAL", type: "xs:string", cardinality: "1", description: "Hyphen-separated 1-based khali beat position(s)", example: "9" },
 
-  // RAAG (12)
-  { name: "RAAG_NAME", section: "RAAG", type: "xs:string", cardinality: "1", description: "Name of the Raag", example: "Bhairav" },
-  { name: "THAAT", section: "RAAG", type: "xs:string", cardinality: "1", description: "Parent thaat of the raag", example: "Bhairav" },
-  { name: "AROHANA", section: "RAAG", type: "xs:string", cardinality: "1", description: "Ascending note sequence", example: "S r G m P d N S'" },
-  { name: "AVAROHANA", section: "RAAG", type: "xs:string", cardinality: "1", description: "Descending note sequence", example: "S' N d P m G r S" },
-  { name: "VADI", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Most important note of the raag", example: "d" },
-  { name: "SAMVADI", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Second most important note", example: "r" },
-  { name: "JAATI", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Classification by note count (Aud./Shad./Sam.)", example: "Sampurna - Sampurna" },
-  { name: "PAKAD", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Characteristic melodic phrase of the raag", example: "S, r S, d, S r G" },
-  { name: "SAMAY", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Time of day traditionally associated with the raag", example: "Early morning" },
-  { name: "VARJIT_SWAR", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Notes omitted from the raag", example: "None" },
-  { name: "RAAG_ANGA", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Poorvang / Uttarang classification", example: "Poorvang" },
-  { name: "RAAG_TYPE", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Odava / Shadava / Sampurna classification", example: "Sampurna" },
+  // RAAG (raags.xml) (9)
+  { name: "RAAG_NAME", section: "RAAG", type: "xs:string", cardinality: "1", description: "Name of the Raag (Bhairav, Poorvi, Todi)", example: "Bhairav" },
+  { name: "THAAT", section: "RAAG", type: "xs:string", cardinality: "1", description: "Parent thaat classification of the raag", example: "Bhairav" },
+  { name: "AROHANA", section: "RAAG", type: "xs:string", cardinality: "1", description: "Ascending scale in Ome Bhatkhande notation", example: "s-R-g-m-p-D-n-su" },
+  { name: "AVAROHANA", section: "RAAG", type: "xs:string", cardinality: "1", description: "Descending scale in Ome Bhatkhande notation", example: "su-n-D-p-m-g-R-s" },
+  { name: "VADI", section: "RAAG", type: "xs:string", cardinality: "1", description: "Primary (most prominent) swara of the raag", example: "D" },
+  { name: "SAMVADI", section: "RAAG", type: "xs:string", cardinality: "1", description: "Secondary prominent swara of the raag", example: "R" },
+  { name: "JAATI", section: "RAAG", type: "xs:string", cardinality: "1", description: "Ascent–descent note count classification", example: "Sampoorna-Sampoorna" },
+  { name: "PAKAD", section: "RAAG", type: "xs:string", cardinality: "0..1", description: "Characteristic melodic catchphrase of the raag", example: "s-g-m-p-D-p" },
+  { name: "CATEGORY", section: "RAAG", type: "xs:string", cardinality: "1", description: "Raag group label inside raags.xml", example: "Bhairav" },
 
-  // SHEET (24)
-  { name: "TOTAL_LINES", section: "SHEET", type: "xs:positiveInteger", cardinality: "1", description: "Total number of lines in the sheet", example: "42" },
-  { name: "LINE_NO", section: "SHEET", type: "xs:positiveInteger", cardinality: "1..*", description: "Sequential line number in the sheet", example: "1" },
-  { name: "LINE_TYPE", section: "SHEET", type: "xs:string", cardinality: "1..*", description: "Section type (Sthayi, Antara, Sanchari, Abhog)", example: "Sthayi" },
-  { name: "SWAR_TEXT", section: "SHEET", type: "xs:string", cardinality: "1..*", description: "Notation text (swar sequence) for the line", example: "S r G m P" },
-  { name: "BOL_TEXT", section: "SHEET", type: "xs:string", cardinality: "1..*", description: "Lyric syllables aligned with the swar text", example: "Pi-ya bin" },
-  { name: "MATRA_COUNT", section: "SHEET", type: "xs:positiveInteger", cardinality: "1..*", description: "Number of maatra spanned by the line", example: "16" },
-  { name: "TAAL_CYCLE_NO", section: "SHEET", type: "xs:positiveInteger", cardinality: "1..*", description: "Taal cycle number the line belongs to", example: "1" },
-  { name: "OCTAVE_MARK", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Octave indicator (mandra / madhya / taar)", example: "taar" },
-  { name: "MEEND", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Glide marking between notes", example: "G~m" },
-  { name: "GAMAK", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Ornamentation marking", example: "G(gamak)" },
-  { name: "KAN_SWAR", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Grace note marking", example: "(r)G" },
-  { name: "KRINTAN", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Pluck / hammer-on ornament marking", example: "S/G" },
-  { name: "MURKI", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Fast turn ornament marking", example: "GrS" },
-  { name: "PAUSE_MARKER", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Rest / pause marking within a line", example: "," },
-  { name: "SAM_MARKER", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Marks the sam beat position in the line", example: "X" },
-  { name: "STANZA_NO", section: "SHEET", type: "xs:positiveInteger", cardinality: "0..1", description: "Stanza number within the section", example: "1" },
-  { name: "SPACING_TAG", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Layout spacing metadata for rendering", example: "wide" },
-  { name: "ALIGNMENT_TAG", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Alignment of bol to swar for rendering", example: "center" },
-  { name: "SYLLABLE_COUNT", section: "SHEET", type: "xs:positiveInteger", cardinality: "0..1", description: "Number of syllables in the line", example: "5" },
-  { name: "TRANSLITERATION", section: "SHEET", type: "xs:string", cardinality: "0..1", description: "Roman transliteration of the bol text", example: "piya bin" },
-  { name: "PAGE_REF", section: "SHEET", type: "xs:positiveInteger", cardinality: "0..1", description: "Source page reference for the line", example: "124" },
-  { name: "LINE_NOTES", section: "SHEET", type: "xs:string", cardinality: "0..1", description: "Free-text annotation for the line", example: "Repeat with variation" },
-  { name: "VERSE_NO", section: "SHEET", type: "xs:positiveInteger", cardinality: "0..1", description: "Verse number within the composition", example: "2" },
-  { name: "REPEAT_MARK", section: "SHEET", type: "xs:string", cardinality: "0..*", description: "Marks repeated phrases within the line", example: "x2" },
+  // SHEET (COMPOSITION/SHEET) (6)
+  { name: "TOTAL_LINES", section: "SHEET", type: "xs:positiveInteger", cardinality: "1", description: "Total number of LINE elements in the sheet", example: "7" },
+  { name: "LINES", section: "SHEET", type: "xs:complexType", cardinality: "1", description: "Container element wrapping all LINE entries", example: "<LINES>...</LINES>" },
+  { name: "LINE", section: "SHEET", type: "xs:complexType", cardinality: "1..*", description: "Single notation line indexed by @INDEX", example: '<LINE INDEX="0">' },
+  { name: "ROW", section: "SHEET", type: "xs:complexType", cardinality: "1..*", description: "Row inside a line indexed by @INDEX", example: '<ROW INDEX="0">' },
+  { name: "COL", section: "SHEET", type: "xs:complexType", cardinality: "1..*", description: "Vibhaag column cell inside a row indexed by @INDEX", example: '<COL INDEX="0">' },
+  { name: "CONTENT", section: "SHEET", type: "xs:string", cardinality: "1..*", description: "Symbolic swarlipi notation inside a COL cell", example: "R g R g" },
 ].map((f, i) => ({ id: `${f.section}-${i}`, ...f }));
+
+const COMPOSITION_TOP_LEVEL = new Set(["CATEGORY", "RAAG_REF", "TAAL_REF", "SOURCE_FILE"]);
 
 const SECTION_META = {
   INFO: { label: "INFO", badgeClass: "df-badge-info", dotClass: "df-dot-info" },
@@ -92,23 +69,43 @@ const SECTION_META = {
 const PAGE_SIZE = 15;
 
 function buildXPath(field) {
-  if (field.section === "SHEET") {
-    return field.name === "TOTAL_LINES"
-      ? "/swarlipi/SHEET/TOTAL_LINES"
-      : `/swarlipi/SHEET/LINE/${field.name}`;
+  if (field.section === "INFO") {
+    return COMPOSITION_TOP_LEVEL.has(field.name)
+      ? `/COMPOSITION/${field.name}`
+      : `/COMPOSITION/INFO/${field.name}`;
   }
-  return `/swarlipi/${field.section}/${field.name}`;
+  if (field.section === "RAAG") {
+    return `/RAAGS/RAAG/${field.name}`;
+  }
+  if (field.section === "TAAL") {
+    return `/TAALS/TAAL/${field.name}`;
+  }
+  if (field.section === "SHEET") {
+    if (field.name === "TOTAL_LINES" || field.name === "LINES") {
+      return `/COMPOSITION/SHEET/${field.name}`;
+    }
+    if (field.name === "LINE") return "/COMPOSITION/SHEET/LINES/LINE";
+    if (field.name === "ROW") return "/COMPOSITION/SHEET/LINES/LINE/ROW";
+    if (field.name === "COL") return "/COMPOSITION/SHEET/LINES/LINE/ROW/COL";
+    return "/COMPOSITION/SHEET/LINES/LINE/ROW/COL/CONTENT";
+  }
+  return `/${field.name}`;
 }
 
 function buildValidation(field) {
   if (field.type === "xs:positiveInteger") return "Must be a positive integer";
-  if (field.type === "xs:gYear") return "Must be a valid 4-digit year";
-  if (field.cardinality.includes("*")) return "Must contain at least one value";
+  if (field.type === "xs:gYear") return "Must be a valid 4-digit year (e.g. 1923)";
+  if (field.type === "xs:anyURI") return "Must be a valid URI";
+  if (field.type === "xs:complexType") return "Container XML element";
+  if (field.cardinality.includes("*")) return "Must contain at least one element";
   return "Must be a non-empty string";
 }
 
 function buildAppliesTo(field) {
-  return field.section === "SHEET" ? "All composition lines" : "All compositions";
+  if (field.section === "RAAG") return "raags.xml entries (R001–R003)";
+  if (field.section === "TAAL") return "taals.xml entries (T001–T011)";
+  if (field.section === "SHEET") return "All composition notation sheets";
+  return "All 116 composition XML files";
 }
 
 function buildRelated(field) {
@@ -120,27 +117,40 @@ function buildRelated(field) {
 
 function buildSnippet(field) {
   if (field.name === "RAAG_NAME") {
-    return `<RAAG>
+    return `<RAAG id="R001">
   <RAAG_NAME>Bhairav</RAAG_NAME>
   <THAAT>Bhairav</THAAT>
-  <AROHANA> S r G m P d N S' </AROHANA>
-  <AVAROHANA> S' N d P m G r S </AVAROHANA>
-  <VADI>d</VADI>
-  <SAMVADI>r</SAMVADI>
-  <JAATI>Sampurna - Sampurna</JAATI>
+  <AROHANA>s-R-g-m-p-D-n-su</AROHANA>
+  <AVAROHANA>su-n-D-p-m-g-R-s</AVAROHANA>
+  <VADI>D</VADI>
+  <SAMVADI>R</SAMVADI>
+  <JAATI>Sampoorna-Sampoorna</JAATI>
+  <PAKAD>s-g-m-p-D-p</PAKAD>
 </RAAG>`;
   }
 
+  if (field.section === "SHEET") {
+    return `<SHEET>
+  <TOTAL_LINES>7</TOTAL_LINES>
+  <LINES>
+    <LINE INDEX="0">
+      <ROW INDEX="0">
+        <COL INDEX="0">
+          <CONTENT>R g R g</CONTENT>
+        </COL>
+      </ROW>
+    </LINE>
+  </LINES>
+</SHEET>`;
+  }
+
   const wrapper =
-    field.section === "SHEET" && field.name !== "TOTAL_LINES"
-      ? "LINE"
+    field.section === "INFO" && COMPOSITION_TOP_LEVEL.has(field.name)
+      ? "COMPOSITION"
       : field.section;
 
   const siblings = FIELDS.filter(
-    (f) =>
-      f.section === field.section &&
-      f.name !== field.name &&
-      (field.name === "TOTAL_LINES" ? f.name === "TOTAL_LINES" : true)
+    (f) => f.section === field.section && f.name !== field.name
   ).slice(0, 2);
 
   const lines = [field, ...siblings]
@@ -157,12 +167,12 @@ function getFieldDetail(field) {
     return {
       ...field,
       required: true,
-      appliesTo: "All compositions",
-      xpath: "/swarlipi/RAAG/RAAG_NAME",
-      validation: "Must be a valid raag name as per dataset taxonomy",
+      appliesTo: "raags.xml entries (R001–R003)",
+      xpath: "/RAAGS/RAAG/RAAG_NAME",
+      validation: "Must match one of the raag entries in raags.xml",
       related: ["THAAT", "AROHANA", "AVAROHANA", "VADI", "SAMVADI"],
       about:
-        "This field identifies the raag to which the composition belongs. It is the primary key used for categorization and search/filter operations.",
+        "Identifies the Raag in raags.xml. Compositions reference this entry via COMPOSITION/RAAG_REF.",
       snippet: buildSnippet(field),
     };
   }
@@ -174,24 +184,9 @@ function getFieldDetail(field) {
     xpath: buildXPath(field),
     validation: buildValidation(field),
     related: buildRelated(field),
-    about: `This field is part of the ${field.section} section and is used wherever ${field.section.toLowerCase()}-level metadata is recorded for a composition.`,
+    about: `This element belongs to the ${field.section} schema group (${buildAppliesTo(field)}).`,
     snippet: buildSnippet(field),
   };
-}
-
-function downloadCsv() {
-  const header = "Field Name,Section,Type,Cardinality,Description\n";
-  const rows = FIELDS.map(
-    (f) =>
-      `"${f.name}","${f.section}","${f.type}","${f.cardinality}","${f.description.replace(/"/g, '""')}"`
-  ).join("\n");
-  const blob = new Blob([header + rows], { type: "text/csv" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "bhatkhande_data_dictionary.csv";
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 export default function DataField() {
@@ -199,7 +194,9 @@ export default function DataField() {
   const [sectionFilter, setSectionFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState("RAAG-0");
+  const [selectedId, setSelectedId] = useState(
+    () => FIELDS.find((f) => f.name === "RAAG_NAME")?.id || FIELDS[0].id
+  );
   const [copied, setCopied] = useState(false);
 
   const types = useMemo(
@@ -249,13 +246,6 @@ export default function DataField() {
 
   return (
     <div className="df-page">
-      <div className="df-toolbar-header">
-        <button className="df-download-csv-btn" onClick={downloadCsv}>
-          <Download size={16} />
-          Download Data Dictionary (CSV)
-        </button>
-      </div>
-
       {/* Stat cards */}
       <div className="df-stats-grid">
         <div className="df-stat-card">
@@ -265,7 +255,7 @@ export default function DataField() {
           <div>
             <p className="df-stat-label">Total Fields</p>
             <p className="df-stat-value">{FIELDS.length}</p>
-            <p className="df-stat-sub">Across all sections</p>
+            <p className="df-stat-sub">Across all XML files</p>
           </div>
         </div>
         <div className="df-stat-card">
@@ -273,7 +263,7 @@ export default function DataField() {
             <FileText size={18} />
           </span>
           <div>
-            <p className="df-stat-label">INFO Fields</p>
+            <p className="df-stat-label">INFO &amp; Refs</p>
             <p className="df-stat-value">{sectionCounts.INFO}</p>
           </div>
         </div>
@@ -310,7 +300,7 @@ export default function DataField() {
           </span>
           <div>
             <p className="df-stat-label">Attributes</p>
-            <p className="df-stat-value">18</p>
+            <p className="df-stat-value">6</p>
           </div>
         </div>
       </div>
@@ -437,7 +427,7 @@ export default function DataField() {
             ))}
             <span className="df-legend-item">
               <span className="df-legend-dot df-dot-attr" />
-              Attributes (18)
+              Attributes (6)
             </span>
           </div>
         </div>
@@ -527,8 +517,7 @@ export default function DataField() {
           )}
 
           <div className="df-note-box">
-            Note: All XML files in this dataset conform to the provided XSD
-            schema.
+            Note: Composition XMLs reference shared metadata in raags.xml (RAAG_REF) and taals.xml (TAAL_REF).
           </div>
         </div>
       </div>

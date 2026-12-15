@@ -1,4 +1,4 @@
-﻿import "./Sidebar.css";
+import "./Sidebar.css";
 import { NavLink } from "react-router-dom";
 import Navbar from "../navbar/Navbar";
 import {
@@ -6,8 +6,7 @@ import {
   Search,
   Music4,
   ChartColumn,
-  BookOpenText,
-  Info
+  BookOpenText
 } from "lucide-react";
 
 export default function Sidebar({ isOpen, setIsOpen }) {
@@ -17,7 +16,6 @@ export default function Sidebar({ isOpen, setIsOpen }) {
     { title: "Browse Raags", icon: Music4, path: "/raags" },
     { title: "Dataset Statistics", icon: ChartColumn, path: "/statistics" },
     { title: "Documentation", icon: BookOpenText, path: "/documentation" },
-    { title: "About Dataset", icon: Info, path: "/about" },
   ];
   const raagData = [
     {

@@ -19,13 +19,13 @@ const CITATION_FORMATS = {
   year      = {2024},
   version   = {1.0},
   publisher = {Music Information \\& Computing Lab (MIC Lab), XIM University},
-  note      = {Derived from Kramik Pustak Malika (Vol. 2) by Pt. Vishnu Narayan Bhatkhande},
-  url       = {https://github.com/cmisra/Bhatkhande-Dataset},
+  note      = {116 normalized XML compositions derived from Kramik Pustak Malika (Vol. 2, 1923) by Pt. Vishnu Narayan Bhatkhande},
+  url       = {https://github.com/cmisra/Sangeet},
   license   = {CC-BY-4.0}
 }`,
-  APA: `C. Misra and A. Chakraborty (2024). Bhatkhande Dataset: A collection of Hindustani music compositions (Version 1.0) [Dataset]. Music Information & Computing Lab (MIC Lab), XIM University. https://github.com/cmisra/Bhatkhande-Dataset`,
-  IEEE: `C. Misra and A. Chakraborty, "Bhatkhande Dataset: A Collection of Hindustani Music Compositions," Music Information & Computing Lab (MIC Lab), XIM University, 2024. [Online]. Available: https://github.com/cmisra/Bhatkhande-Dataset`,
-  MLA: `Chandan Misra and Attreye Chakraborty. Bhatkhande Dataset: A Collection of Hindustani Music Compositions. Version 1.0, Music Information & Computing Lab (MIC Lab), XIM University, 2024, https://github.com/cmisra/Bhatkhande-Dataset.`,
+  APA: `C. Misra and A. Chakraborty (2024). Bhatkhande Dataset: A collection of Hindustani music compositions (Version 1.0) [Dataset]. Music Information & Computing Lab (MIC Lab), XIM University. https://github.com/cmisra/Sangeet`,
+  IEEE: `C. Misra and A. Chakraborty, "Bhatkhande Dataset: A Collection of Hindustani Music Compositions," Music Information & Computing Lab (MIC Lab), XIM University, 2024. [Online]. Available: https://github.com/cmisra/Sangeet`,
+  MLA: `Chandan Misra and Attreye Chakraborty. Bhatkhande Dataset: A Collection of Hindustani Music Compositions. Version 1.0, Music Information & Computing Lab (MIC Lab), XIM University, 2024, https://github.com/cmisra/Sangeet.`,
 };
 
 const LICENSE_SUMMARY = [
@@ -38,12 +38,12 @@ const LICENSE_SUMMARY = [
 
 const CITATION_DETAILS = [
   ["Dataset Name", "Bhatkhande Dataset: A Collection of Hindustani Music Compositions"],
-  ["Original Source", "Kramik Pustak Malika (Vol. 2) by Pt. Vishnu Narayan Bhatkhande"],
-  ["Notation System", "Bhatkhande Notation System"],
+  ["Original Source", "Kramik Pustak Malika (Vol. 2, 1923) by Pt. Vishnu Narayan Bhatkhande"],
+  ["Dataset Contents", "116 compositions across 3 Raags (Bhairav, Poorvi, Todi) and 10 Taals"],
+  ["Notation System", "Bhatkhande Notation System (Ome Bhatkhande encoding)"],
   ["Curators", "Dr. Chandan Misra, Attreye Chakraborty"],
   ["Affiliation", "Music Information & Computing Lab (MIC Lab), XIM University, Bhubaneswar, India"],
   ["Contact", { type: "email", value: "miclab@xim.edu.in" }],
-  ["DOI (To be assigned)", "Coming Soon"],
 ];
 
 export default function LicenseCitation() {

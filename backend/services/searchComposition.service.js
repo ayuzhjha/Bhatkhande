@@ -49,6 +49,8 @@ async function searchCompositions(filters) {
         samvadi: filters.samvadi || "",
         thaat: filters.thaat || "",
         jaati: filters.jaati || "",
+        searchText: (filters.searchText || "").trim(),
+        onlyWithPakad: filters.onlyWithPakad ? "true" : "",
         page,
         pageSize,
     };
@@ -60,6 +62,8 @@ async function searchCompositions(filters) {
         declare variable $samvadi external := "";
         declare variable $thaat external := "";
         declare variable $jaati external := "";
+        declare variable $searchText external := "";
+        declare variable $onlyWithPakad external := "";
         declare variable $page external := 1;
         declare variable $pageSize external := 5;
 
@@ -68,6 +72,7 @@ async function searchCompositions(filters) {
             for $c in db:get("Bhatkhande")//COMPOSITION
             let $r := db:get("Bhatkhande")//RAAG[@id = $c/RAAG_REF]
             let $t := db:get("Bhatkhande")//TAAL[@id = $c/TAAL_REF]
+            let $q := lower-case(normalize-space($searchText))
             where
                 ($raag = "" or $r/RAAG_NAME = $raag)
                 and ($taal = "" or $t/TAAL_NAME = $taal)
@@ -75,6 +80,8 @@ async function searchCompositions(filters) {
                 and ($samvadi = "" or $r/SAMVADI = $samvadi)
                 and ($thaat = "" or $r/THAAT = $thaat)
                 and ($jaati = "" or $r/JAATI = $jaati)
+                and ($onlyWithPakad != "true" or normalize-space(string($r/PAKAD)) != "")
+                and ($q = "" or contains(lower-case(string($r/RAAG_NAME)), $q) or contains(lower-case(string($r/PAKAD)), $q) or contains(lower-case(normalize-space(string-join($c//CONTENT, " "))), $q))
             order by base-uri($c)
             return $c
 
@@ -169,6 +176,8 @@ async function exportCompositionsCsv(filters) {
         samvadi: filters.samvadi || "",
         thaat: filters.thaat || "",
         jaati: filters.jaati || "",
+        searchText: (filters.searchText || "").trim(),
+        onlyWithPakad: filters.onlyWithPakad ? "true" : "",
     };
 
     const query = `
@@ -178,11 +187,14 @@ async function exportCompositionsCsv(filters) {
         declare variable $samvadi external := "";
         declare variable $thaat external := "";
         declare variable $jaati external := "";
+        declare variable $searchText external := "";
+        declare variable $onlyWithPakad external := "";
 
         let $rows :=
             for $c in db:get("Bhatkhande")//COMPOSITION
             let $r := db:get("Bhatkhande")//RAAG[@id = $c/RAAG_REF]
             let $t := db:get("Bhatkhande")//TAAL[@id = $c/TAAL_REF]
+            let $q := lower-case(normalize-space($searchText))
             where
                 ($raag = "" or $r/RAAG_NAME = $raag)
                 and ($taal = "" or $t/TAAL_NAME = $taal)
@@ -190,6 +202,8 @@ async function exportCompositionsCsv(filters) {
                 and ($samvadi = "" or $r/SAMVADI = $samvadi)
                 and ($thaat = "" or $r/THAAT = $thaat)
                 and ($jaati = "" or $r/JAATI = $jaati)
+                and ($onlyWithPakad != "true" or normalize-space(string($r/PAKAD)) != "")
+                and ($q = "" or contains(lower-case(string($r/RAAG_NAME)), $q) or contains(lower-case(string($r/PAKAD)), $q) or contains(lower-case(normalize-space(string-join($c//CONTENT, " "))), $q))
             order by base-uri($c)
             return map {
                 "fileName": tokenize(base-uri($c), '/')[last()],

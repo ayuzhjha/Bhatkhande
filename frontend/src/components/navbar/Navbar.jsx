@@ -1,5 +1,5 @@
 import "./Navbar.css";
-import { CircleQuestionMark, Info, Menu, Logs } from "lucide-react";
+import { Menu, Logs } from "lucide-react";
 import { useEffect } from "react";
 
 export default function Navbar({ isOpen, setIsOpen }) {
@@ -34,18 +34,6 @@ export default function Navbar({ isOpen, setIsOpen }) {
             className="navbar-logo"
           />
         </div>
-      </div>
-
-      <div className="navbar-right">
-        <button>
-          <CircleQuestionMark size={18} />
-          Help
-        </button>
-
-        <button>
-          <Info size={18} />
-          About
-        </button>
       </div>
     </header>
   );

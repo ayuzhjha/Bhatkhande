@@ -13,7 +13,6 @@ import {
   Info,
 } from "lucide-react";
 
-// --- FAQ data - swap questions/answers with real content later ---
 const FAQ_CATEGORIES = [
   {
     id: "general",
@@ -21,12 +20,30 @@ const FAQ_CATEGORIES = [
     icon: HelpCircle,
     colorClass: "faq-cat-blue",
     questions: [
-      "What is the Bhatkhande Dataset?",
-      "Who created this dataset?",
-      "What notation system is used?",
-      "What is the source of the compositions?",
-      "Is the dataset free to use?",
-      "How many compositions are included?",
+      {
+        q: "What is the Bhatkhande Dataset?",
+        a: "It is a structured XML corpus of 116 Hindustani classical music compositions encoded in Bhatkhande swarlipi notation, organized into normalized composition files alongside raags.xml and taals.xml.",
+      },
+      {
+        q: "Who created this dataset?",
+        a: "The dataset was curated by Dr. Chandan Misra and Attreye Chakraborty at the Music Information & Computing Lab (MIC Lab), XIM University, based on works compiled by Pt. Vishnu Narayan Bhatkhande.",
+      },
+      {
+        q: "What notation system is used?",
+        a: "All compositions use the Bhatkhande notation system encoded in Ome Bhatkhande ASCII tokens (e.g. s, R, g, m, p, D, n) and can be rendered using Ome Bhatkhande Bangla, English, Hindi, Punjabi, or Swarlipi fonts.",
+      },
+      {
+        q: "What is the source of the compositions?",
+        a: "All 116 compositions are transcribed from Volume 2 (1923) of Kramik Pustak Malika (pages 168–486), with National Digital Library of India (NDL) reference links in each file's <ADDITIONAL> tag.",
+      },
+      {
+        q: "Is the dataset free to use?",
+        a: "Yes. The dataset is openly released under the Creative Commons Attribution 4.0 International (CC BY 4.0) license for academic, research, and educational use.",
+      },
+      {
+        q: "How many compositions are included?",
+        a: "There are 116 composition XML files in total: 42 in Raag Bhairav, 35 in Raag Poorvi, and 39 in Raag Todi.",
+      },
     ],
   },
   {
@@ -35,12 +52,30 @@ const FAQ_CATEGORIES = [
     icon: Layers,
     colorClass: "faq-cat-green",
     questions: [
-      "Which raags are included in the dataset?",
-      "What musical elements are annotated?",
-      "Are the lyrics (bol) included?",
-      "Are taals (rhythmic cycles) specified?",
-      "Are all compositions in the same format?",
-      "How are the compositions organized?",
+      {
+        q: "Which raags are included in the dataset?",
+        a: "The dataset covers three raags defined in raags.xml: Bhairav (R001, 42 compositions), Poorvi (R002, 35 compositions), and Todi (R003, 39 compositions).",
+      },
+      {
+        q: "What musical elements are annotated?",
+        a: "Each composition records swara sequences, octave suffixes (u for Taar, l for Mandra), beat sustains (-), grace notes (<sup>...</sup>), and ornament markers (@, #, !, $), plus Raag and Taal metadata via references.",
+      },
+      {
+        q: "Are the lyrics (bol) included?",
+        a: "No. This dataset focuses purely on symbolic melodic notation (swarlipi) inside <SHEET> and bibliographic/structural metadata; song lyrics (bol) are not stored.",
+      },
+      {
+        q: "Are taals (rhythmic cycles) specified?",
+        a: "Yes. Each composition specifies a <TAAL_REF> (T001–T011) pointing to taals.xml, covering 10 distinct taals: Tritaal, Ektaal, Choutaal, Sultaal, Jhaaptaal, Brahmataal, Dhamaar, Tilwara, Jhoomra, and Ada Choutaal.",
+      },
+      {
+        q: "Are all compositions in the same format?",
+        a: "Yes. Every file follows the same normalized <COMPOSITION id=\"...\"> XML schema with <INFO>, <CATEGORY>, <RAAG_REF>, <TAAL_REF>, <SHEET>, and <SOURCE_FILE>.",
+      },
+      {
+        q: "How are the compositions organized?",
+        a: "Inside dataset/compositions.zip, files are grouped into folders by raag (compositions/bhairav/, compositions/poorvi/, compositions/todi/) and named {Raag}-{Index}.xml (e.g. Bhairav-001.xml).",
+      },
     ],
   },
   {
@@ -49,12 +84,30 @@ const FAQ_CATEGORIES = [
     icon: Code2,
     colorClass: "faq-cat-purple",
     questions: [
-      "In what format is the dataset available?",
-      "How is the XML file structured?",
-      "What does each XML file represent?",
-      "Which character encoding is used?",
-      "How can I validate the XML files?",
-      "What software/tools are recommended?",
+      {
+        q: "In what format is the dataset available?",
+        a: "The dataset is stored in UTF-8 XML files: 116 individual composition files in compositions.zip plus two shared metadata files, raags.xml and taals.xml. Individual compositions can also be downloaded as XML or exported as CSV from the Search page.",
+      },
+      {
+        q: "How is the XML file structured?",
+        a: "Each composition has root <COMPOSITION id=\"...\"> containing <INFO>, <CATEGORY>, <RAAG_REF>, <TAAL_REF>, <SHEET> (with <TOTAL_LINES> and <LINES>/<LINE>/<ROW>/<COL>/<CONTENT>), and <SOURCE_FILE>.",
+      },
+      {
+        q: "What does each XML file represent?",
+        a: "Each XML file inside compositions.zip represents a single transcribed bandish/composition, while raags.xml and taals.xml store the normalized Raag and Taal definitions shared across compositions.",
+      },
+      {
+        q: "Which character encoding is used?",
+        a: "All XML files are encoded in UTF-8, using ASCII swara symbols from the Ome Bhatkhande encoding scheme inside <CONTENT>, <AROHANA>, <AVAROHANA>, and <PAKAD>.",
+      },
+      {
+        q: "How can I validate the XML files?",
+        a: "You can check any XML file against the dataset structure using the Schema Validation card in the XML Schema tab, or validate with standard XSD tools.",
+      },
+      {
+        q: "What software/tools are recommended?",
+        a: "BaseX (used by this application's backend for XQuery search), Python (xml.etree.ElementTree / lxml), or any XML/XSLT processor works directly with the dataset.",
+      },
     ],
   },
   {
@@ -63,10 +116,22 @@ const FAQ_CATEGORIES = [
     icon: Quote,
     colorClass: "faq-cat-orange",
     questions: [
-      "How should I cite the Bhatkhande Dataset?",
-      "Can I use this dataset in commercial projects?",
-      "Do I need to inform you if I use this dataset?",
-      "Where can I find the citation in BibTeX format?",
+      {
+        q: "How should I cite the Bhatkhande Dataset?",
+        a: "Please cite C. Misra & A. Chakraborty (2024), 'Bhatkhande Dataset: A Collection of Hindustani Music Compositions', MIC Lab, XIM University (see the License & Citation tab for ready-to-copy formats).",
+      },
+      {
+        q: "Can I use this dataset in commercial projects?",
+        a: "Yes, under CC BY 4.0 commercial use and adaptations are permitted as long as appropriate attribution is provided to the creators.",
+      },
+      {
+        q: "Do I need to inform you if I use this dataset?",
+        a: "Formal permission is not required under CC BY 4.0, though citing the dataset in publications or projects and notifying the maintainers at miclab@xim.edu.in is appreciated.",
+      },
+      {
+        q: "Where can I find the citation in BibTeX format?",
+        a: "Open the 'License & Citation' tab in Documentation and select the BibTeX tab in the 'How to Cite' card to copy the full BibTeX entry.",
+      },
     ],
   },
   {
@@ -75,9 +140,18 @@ const FAQ_CATEGORIES = [
     icon: ShieldCheck,
     colorClass: "faq-cat-teal",
     questions: [
-      "Under which license is the dataset released?",
-      "What are the terms of the license?",
-      "What is required for attribution?",
+      {
+        q: "Under which license is the dataset released?",
+        a: "The dataset is released under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.",
+      },
+      {
+        q: "What are the terms of the license?",
+        a: "You are free to share (copy and redistribute) and adapt (remix, transform, and build upon) the dataset for any purpose, provided you give proper attribution.",
+      },
+      {
+        q: "What is required for attribution?",
+        a: "Include the creators' names, dataset title, link to the source repository (https://github.com/cmisra/Sangeet), a link to the CC BY 4.0 license, and indicate if any modifications were made.",
+      },
     ],
   },
 ];
@@ -100,8 +174,10 @@ export default function Faq() {
   )
     .map((cat) => ({
       ...cat,
-      questions: cat.questions.filter((q) =>
-        q.toLowerCase().includes(searchText.toLowerCase()),
+      questions: cat.questions.filter(
+        (item) =>
+          item.q.toLowerCase().includes(searchText.toLowerCase()) ||
+          item.a.toLowerCase().includes(searchText.toLowerCase()),
       ),
     }))
     .filter((cat) => cat.questions.length > 0);
@@ -148,10 +224,10 @@ export default function Faq() {
             If you cannot find the answer you are looking for, please contact
             the dataset maintainers.
           </p>
-          <button className="faq-contact-btn">
+          <a href="mailto:miclab@xim.edu.in" className="faq-contact-btn">
             <Mail size={16} />
             Contact Us
-          </button>
+          </a>
         </div>
       </div>
 
@@ -197,7 +273,7 @@ export default function Faq() {
               </h3>
               <div className="faq-question-grid">
                 <div className="faq-question-col">
-                  {colA.map((q, i) => {
+                  {colA.map((item, i) => {
                     const key = `${cat.id}-${i}`;
                     const isOpen = openQuestion === key;
                     return (
@@ -207,22 +283,20 @@ export default function Faq() {
                           onClick={() => toggleQuestion(key)}
                         >
                           <span>
-                            {i + 1}. {q}
+                            {i + 1}. {item.q}
                           </span>
                           <ChevronDown
                             size={16}
                             className={`faq-chevron ${isOpen ? "faq-chevron-open" : ""}`}
                           />
                         </button>
-                        {isOpen && (
-                          <p className="faq-answer">Answer coming soon.</p>
-                        )}
+                        {isOpen && <p className="faq-answer">{item.a}</p>}
                       </div>
                     );
                   })}
                 </div>
                 <div className="faq-question-col">
-                  {colB.map((q, i) => {
+                  {colB.map((item, i) => {
                     const num = colA.length + i + 1;
                     const key = `${cat.id}-${colA.length + i}`;
                     const isOpen = openQuestion === key;
@@ -233,16 +307,14 @@ export default function Faq() {
                           onClick={() => toggleQuestion(key)}
                         >
                           <span>
-                            {num}. {q}
+                            {num}. {item.q}
                           </span>
                           <ChevronDown
                             size={16}
                             className={`faq-chevron ${isOpen ? "faq-chevron-open" : ""}`}
                           />
                         </button>
-                        {isOpen && (
-                          <p className="faq-answer">Answer coming soon.</p>
-                        )}
+                        {isOpen && <p className="faq-answer">{item.a}</p>}
                       </div>
                     );
                   })}

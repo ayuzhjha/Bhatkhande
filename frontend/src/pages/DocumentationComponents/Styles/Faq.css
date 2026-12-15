@@ -120,6 +120,8 @@
   border: 1px solid #93c5fd;
   background: #ffffff;
   color: #2563eb;
+  text-decoration: none;
+  box-sizing: border-box;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }

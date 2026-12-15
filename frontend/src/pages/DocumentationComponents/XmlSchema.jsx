@@ -2,25 +2,24 @@ import React, { useState } from 'react';
 import './Styles/XmlSchema.css';
 
 export default function XmlSchema() {
-  // Schema Explorer Tree expansion state
   const [expandedNodes, setExpandedNodes] = useState({
     root: true,
-    info: false,
-    taal: true,
-    raag: true,
+    info: true,
     sheet: true,
+    lines: true,
     line: true,
     row: true,
-    column: true,
+    col: true,
+    raags: false,
+    taals: false,
   });
 
-  // Copy state
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedImport, setCopiedImport] = useState(false);
 
-  // File Upload & Validation state
   const [selectedFile, setSelectedFile] = useState(null);
   const [validationResult, setValidationResult] = useState(null);
+  const [validationOk, setValidationOk] = useState(false);
 
   const toggleNode = (node) => {
     setExpandedNodes((prev) => ({ ...prev, [node]: !prev[node] }));
@@ -30,12 +29,13 @@ export default function XmlSchema() {
     setExpandedNodes({
       root: true,
       info: true,
-      taal: true,
-      raag: true,
       sheet: true,
+      lines: true,
       line: true,
       row: true,
-      column: true,
+      col: true,
+      raags: true,
+      taals: true,
     });
   };
 
@@ -43,12 +43,13 @@ export default function XmlSchema() {
     setExpandedNodes({
       root: false,
       info: false,
-      taal: false,
-      raag: false,
       sheet: false,
+      lines: false,
       line: false,
       row: false,
-      column: false,
+      col: false,
+      raags: false,
+      taals: false,
     });
   };
 
@@ -63,42 +64,86 @@ export default function XmlSchema() {
     }
   };
 
+  const handleValidate = async () => {
+    if (!selectedFile) {
+      setValidationOk(false);
+      setValidationResult('Please select an XML file first');
+      return;
+    }
+
+    try {
+      const text = await selectedFile.text();
+      const doc = new DOMParser().parseFromString(text, 'application/xml');
+      const parseErr = doc.querySelector('parsererror');
+      if (parseErr) {
+        setValidationOk(false);
+        setValidationResult('Invalid XML syntax');
+        return;
+      }
+
+      const root = doc.documentElement.tagName;
+      if (root === 'COMPOSITION') {
+        const required = ['INFO', 'CATEGORY', 'RAAG_REF', 'TAAL_REF', 'SHEET', 'SOURCE_FILE'];
+        const missing = required.filter((tag) => !doc.querySelector(`COMPOSITION > ${tag}`));
+        if (missing.length > 0) {
+          setValidationOk(false);
+          setValidationResult(`Missing required element(s): ${missing.join(', ')}`);
+          return;
+        }
+        setValidationOk(true);
+        setValidationResult('Valid COMPOSITION XML file');
+      } else if (root === 'RAAGS' || root === 'TAALS') {
+        setValidationOk(true);
+        setValidationResult(`Valid ${root} lookup XML file`);
+      } else {
+        setValidationOk(false);
+        setValidationResult(`Unexpected root <${root}>; expected COMPOSITION, RAAGS, or TAALS`);
+      }
+    } catch {
+      setValidationOk(false);
+      setValidationResult('Could not read the selected file');
+    }
+  };
+
   const xsdCode = `<?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
            elementFormDefault="qualified">
 
-  <xs:element name="swarlipi">
+  <xs:element name="COMPOSITION">
     <xs:complexType>
       <xs:sequence>
         <xs:element name="INFO" type="InfoType"/>
-        <xs:element name="TAAL" type="TaalType"/>
-        <xs:element name="RAAG" type="RaagType"/>
+        <xs:element name="CATEGORY" type="xs:string"/>
+        <xs:element name="RAAG_REF" type="xs:string"/>
+        <xs:element name="TAAL_REF" type="xs:string"/>
         <xs:element name="SHEET" type="SheetType"/>
+        <xs:element name="SOURCE_FILE" type="xs:string"/>
       </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
     </xs:complexType>
   </xs:element>
 
-  <!-- Complex Types -->
   <xs:complexType name="InfoType">
     <xs:sequence>
-      <xs:element name="COMPOSITION" type="xs:string"/>
-      <xs:element name="AUTHOR" type="xs:string"/>
-      <xs:element name="NOTATION_SYSTEM" type="xs:string"/>
-      <xs:element name="YEAR" type="xs:date"/>
+      <xs:element name="TITLE" type="xs:string"/>
+      <xs:element name="COMPOSER" type="xs:string"/>
+      <xs:element name="NOTATION-SYSTEM" type="xs:string"/>
+      <xs:element name="YEAR" type="xs:gYear"/>
+      <xs:element name="GENRE" type="xs:string"/>
+      <xs:element name="ADDITIONAL" type="xs:anyURI"/>
     </xs:sequence>
   </xs:complexType>
-  <!-- More types ... -->
 </xs:schema>`;
 
   return (
     <div className="xml-schema-content-wrapper">
-      {/* 1. KEY METRICS CARDS ROW (6 Cards) */}
+      {/* 1. KEY METRICS CARDS ROW */}
       <div className="metrics-grid">
         <MetricCard
           icon={<CodeTagIcon />}
           iconBg="bg-blue"
           title="Root Element"
-          value={<span className="code-badge">swarlipi</span>}
+          value={<span className="code-badge">COMPOSITION</span>}
         />
         <MetricCard
           icon={<GlobeIcon />}
@@ -110,19 +155,19 @@ export default function XmlSchema() {
           icon={<StackIcon />}
           iconBg="bg-purple"
           title="Total Elements"
-          value="28"
+          value="38"
         />
         <MetricCard
           icon={<NodesIcon />}
           iconBg="bg-amber"
           title="Complex Types"
-          value="7"
+          value="9"
         />
         <MetricCard
           icon={<CircleTIcon />}
           iconBg="bg-cyan"
-          title="Simple Types"
-          value="3"
+          title="Attributes"
+          value="6"
         />
         <MetricCard
           icon={<TagIcon />}
@@ -132,52 +177,72 @@ export default function XmlSchema() {
         />
       </div>
 
-      {/* 2. THREE-COLUMN SECTION: Schema Explorer | Schema Diagram | Schema Source & Validation */}
+      {/* 2. THREE-COLUMN SECTION */}
       <div className="three-column-grid">
         {/* COL 1: SCHEMA EXPLORER */}
         <div className="card-box explorer-card">
           <div>
             <h3 className="card-title">SCHEMA EXPLORER</h3>
-            <p className="card-subtitle">Explore elements and types</p>
+            <p className="card-subtitle">Explore elements and attributes</p>
 
             <div className="tree-container">
-              <TreeNode label="swarlipi (Root)" isFolder expanded={expandedNodes.root} onToggle={() => toggleNode('root')}>
-                <TreeNode label="INFO" isFolder expanded={expandedNodes.info} onToggle={() => toggleNode('info')} />
-                
-                <TreeNode label="TAAL" isFolder expanded={expandedNodes.taal} onToggle={() => toggleNode('taal')}>
-                  <TreeLeaf label="TAAL_NAME" />
-                  <TreeLeaf label="MAATRA" />
-                  <TreeLeaf label="TAALI" />
-                  <TreeLeaf label="KHALI" />
-                  <TreeLeaf label="VIBHAAG" />
-                  <TreeLeaf label="LAY" />
+              <TreeNode label="COMPOSITION" isFolder expanded={expandedNodes.root} onToggle={() => toggleNode('root')}>
+                <TreeAttribute label="@id (composition ID)" />
+                <TreeNode label="INFO" isFolder expanded={expandedNodes.info} onToggle={() => toggleNode('info')}>
+                  <TreeLeaf label="TITLE" />
+                  <TreeLeaf label="COMPOSER" />
+                  <TreeLeaf label="NOTATION-SYSTEM" />
+                  <TreeLeaf label="YEAR" />
+                  <TreeLeaf label="GENRE" />
+                  <TreeLeaf label="ADDITIONAL" />
                 </TreeNode>
 
-                <TreeNode label="RAAG" isFolder expanded={expandedNodes.raag} onToggle={() => toggleNode('raag')}>
-                  <TreeLeaf label="RAAG_NAME" />
-                  <TreeLeaf label="THAAT" />
-                  <TreeLeaf label="AROHANA" />
-                  <TreeLeaf label="AVAROHANA" />
-                  <TreeLeaf label="VADI" />
-                  <TreeLeaf label="SAMVADI" />
-                  <TreeLeaf label="JAATI" />
-                  <TreeLeaf label="PAKAD" />
-                  <TreeLeaf label="DESCRIPTION (optional)" />
-                </TreeNode>
+                <TreeLeaf label="CATEGORY" />
+                <TreeLeaf label="RAAG_REF" />
+                <TreeLeaf label="TAAL_REF" />
 
                 <TreeNode label="SHEET" isFolder expanded={expandedNodes.sheet} onToggle={() => toggleNode('sheet')}>
                   <TreeLeaf label="TOTAL_LINES" />
-                  <TreeNode label="LINE" isFolder expanded={expandedNodes.line} onToggle={() => toggleNode('line')}>
-                    <TreeAttribute label="@index (line number)" />
-                    <TreeNode label="ROW" isFolder expanded={expandedNodes.row} onToggle={() => toggleNode('row')}>
-                      <TreeAttribute label="@index (row number)" />
-                      <TreeNode label="COLUMN" isFolder expanded={expandedNodes.column} onToggle={() => toggleNode('column')}>
-                        <TreeAttribute label="@index (column number)" />
-                        <TreeContent label="CONTENT (notation symbols)" />
+                  <TreeNode label="LINES" isFolder expanded={expandedNodes.lines} onToggle={() => toggleNode('lines')}>
+                    <TreeNode label="LINE" isFolder expanded={expandedNodes.line} onToggle={() => toggleNode('line')}>
+                      <TreeAttribute label="@INDEX (line index)" />
+                      <TreeNode label="ROW" isFolder expanded={expandedNodes.row} onToggle={() => toggleNode('row')}>
+                        <TreeAttribute label="@INDEX (row index)" />
+                        <TreeNode label="COL" isFolder expanded={expandedNodes.col} onToggle={() => toggleNode('col')}>
+                          <TreeAttribute label="@INDEX (column index)" />
+                          <TreeContent label="CONTENT (notation symbols)" />
+                        </TreeNode>
                       </TreeNode>
                     </TreeNode>
                   </TreeNode>
                 </TreeNode>
+
+                <TreeLeaf label="SOURCE_FILE" />
+              </TreeNode>
+
+              <TreeNode label="RAAGS (raags.xml)" isFolder expanded={expandedNodes.raags} onToggle={() => toggleNode('raags')}>
+                <TreeAttribute label="RAAG/@id (R001–R003)" />
+                <TreeLeaf label="RAAG_NAME" />
+                <TreeLeaf label="THAAT" />
+                <TreeLeaf label="AROHANA" />
+                <TreeLeaf label="AVAROHANA" />
+                <TreeLeaf label="VADI" />
+                <TreeLeaf label="SAMVADI" />
+                <TreeLeaf label="JAATI" />
+                <TreeLeaf label="PAKAD" />
+                <TreeLeaf label="CATEGORY" />
+              </TreeNode>
+
+              <TreeNode label="TAALS (taals.xml)" isFolder expanded={expandedNodes.taals} onToggle={() => toggleNode('taals')}>
+                <TreeAttribute label="TAAL/@id (T001–T011)" />
+                <TreeLeaf label="TAAL_NAME" />
+                <TreeLeaf label="BIBHAGA" />
+                <TreeLeaf label="MAATRA" />
+                <TreeLeaf label="AVARTANA" />
+                <TreeLeaf label="BEAT_PATTERN" />
+                <TreeLeaf label="ALTERNATE_BEAT_PATTERN" />
+                <TreeLeaf label="TAALI_COUNT / KHALI_COUNT" />
+                <TreeLeaf label="TAALI_INDEX / KHALI_INDEX" />
               </TreeNode>
             </div>
           </div>
@@ -195,27 +260,26 @@ export default function XmlSchema() {
             <p className="card-subtitle">Visual representation of the XML structure</p>
 
             <div className="diagram-wrapper">
-              <div className="diagram-root">swarlipi</div>
+              <div className="diagram-root">COMPOSITION (@id)</div>
               <div className="diagram-branches">
-                <DiagramBox title="INFO" sub="General Information" />
-                <DiagramBox title="TAAL" sub="Taal Details" />
-                <DiagramBox title="RAAG" sub="Raag Details" />
-                <DiagramBox title="SHEET" sub="Notation Lines" active />
+                <DiagramBox title="INFO" sub="Metadata & URL" />
+                <DiagramBox title="RAAG_REF / TAAL_REF" sub="Foreign Keys" />
+                <DiagramBox title="CATEGORY / SOURCE" sub="Class & File" />
+                <DiagramBox title="SHEET" sub="Notation Grid" active />
               </div>
 
               <div className="diagram-vertical-flow">
-                <div className="flow-box line-box">LINE (1..TOTAL_LINES)</div>
+                <div className="flow-box line-box">LINES → LINE (@INDEX)</div>
                 <span className="arrow">↓</span>
-                <div className="flow-box row-box">ROW (1..*)</div>
+                <div className="flow-box row-box">ROW (@INDEX)</div>
                 <span className="arrow">↓</span>
-                <div className="flow-box col-box">COLUMN (1..*)</div>
+                <div className="flow-box col-box">COL (@INDEX)</div>
                 <span className="arrow">↓</span>
                 <div className="flow-box content-box">CONTENT (Symbols)</div>
               </div>
             </div>
           </div>
 
-          {/* Element Groups Table */}
           <div className="element-groups-section">
             <h4 className="groups-title">Element Groups</h4>
             <div className="table-responsive">
@@ -229,24 +293,29 @@ export default function XmlSchema() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="font-medium">Metadata</td>
-                    <td className="font-mono blue">INFO</td>
-                    <td className="text-muted">General information about the composition</td>
+                    <td className="font-medium">Composition Info</td>
+                    <td className="font-mono blue">TITLE, COMPOSER, NOTATION-SYSTEM, YEAR, GENRE, ADDITIONAL</td>
+                    <td className="text-muted">Bibliographic metadata and NDL link</td>
                   </tr>
                   <tr>
-                    <td className="font-medium">Taal Information</td>
-                    <td className="font-mono blue">TAAL_NAME, MAATRA, TAALI, KHALI, VIBHAAG, LAY</td>
-                    <td className="text-muted">Taal (rhythmic cycle) details</td>
+                    <td className="font-medium">References</td>
+                    <td className="font-mono blue">CATEGORY, RAAG_REF, TAAL_REF, SOURCE_FILE</td>
+                    <td className="text-muted">Links to raags.xml, taals.xml, and original file</td>
                   </tr>
                   <tr>
-                    <td className="font-medium">Raag Information</td>
-                    <td className="font-mono blue">RAAG_NAME, THAAT, AROHANA, AVAROHANA, VADI, SAMVADI, JAATI, PAKAD, DESCRIPTION</td>
-                    <td className="text-muted">Raag (melodic framework) details</td>
+                    <td className="font-medium">Raag Lookup (raags.xml)</td>
+                    <td className="font-mono blue">RAAG_NAME, THAAT, AROHANA, AVAROHANA, VADI, SAMVADI, JAATI, PAKAD, CATEGORY</td>
+                    <td className="text-muted">Shared raag definitions (R001–R003)</td>
+                  </tr>
+                  <tr>
+                    <td className="font-medium">Taal Lookup (taals.xml)</td>
+                    <td className="font-mono blue">TAAL_NAME, BIBHAGA, MAATRA, AVARTANA, BEAT_PATTERN, ALTERNATE_BEAT_PATTERN, TAALI_COUNT, KHALI_COUNT, TAALI_INDEX, KHALI_INDEX</td>
+                    <td className="text-muted">Shared taal definitions (T001–T011)</td>
                   </tr>
                   <tr>
                     <td className="font-medium">Notation Content</td>
-                    <td className="font-mono blue">SHEET (TOTAL_LINES, LINE, ROW, COLUMN, CONTENT)</td>
-                    <td className="text-muted">Swarlipi notation organized hierarchically</td>
+                    <td className="font-mono blue">SHEET (TOTAL_LINES, LINES, LINE, ROW, COL, CONTENT)</td>
+                    <td className="text-muted">Swarlipi notation organized in a grid</td>
                   </tr>
                 </tbody>
               </table>
@@ -256,12 +325,11 @@ export default function XmlSchema() {
 
         {/* COL 3: SCHEMA SOURCE XSD & VALIDATION */}
         <div className="column-stack">
-          {/* XSD Source Code Box */}
           <div className="card-box code-card">
             <div className="card-header-flex">
               <div>
                 <h3 className="card-title">SCHEMA SOURCE (XSD)</h3>
-                <p className="card-subtitle">The complete XML Schema Definition</p>
+                <p className="card-subtitle">Composition XML Schema Definition</p>
               </div>
               <button className="icon-copy-btn" onClick={() => handleCopyCode(xsdCode, 'code')}>
                 {copiedCode ? <span className="copied-text">Copied!</span> : <CopyIcon />}
@@ -275,28 +343,31 @@ export default function XmlSchema() {
                   <span className="line-num">2  </span><span className="tag">&lt;xs:schema</span> <span className="attr">xmlns:xs</span>=<span className="val">&quot;http://www.w3.org/2001/XMLSchema&quot;</span>{'\n'}
                   <span className="line-num">3  </span>            <span className="attr">elementFormDefault</span>=<span className="val">&quot;qualified&quot;</span><span className="tag">&gt;</span>{'\n'}
                   <span className="line-num">4  </span>{'\n'}
-                  <span className="line-num">5  </span><span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;swarlipi&quot;</span><span className="tag">&gt;</span>{'\n'}
+                  <span className="line-num">5  </span><span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;COMPOSITION&quot;</span><span className="tag">&gt;</span>{'\n'}
                   <span className="line-num">6  </span>  <span className="tag">&lt;xs:complexType&gt;</span>{'\n'}
                   <span className="line-num">7  </span>    <span className="tag">&lt;xs:sequence&gt;</span>{'\n'}
                   <span className="line-num">8  </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;INFO&quot;</span> <span className="attr">type</span>=<span className="val">&quot;InfoType&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">9  </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;TAAL&quot;</span> <span className="attr">type</span>=<span className="val">&quot;TaalType&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">10 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;RAAG&quot;</span> <span className="attr">type</span>=<span className="val">&quot;RaagType&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">11 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;SHEET&quot;</span> <span className="attr">type</span>=<span className="val">&quot;SheetType&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">12 </span>    <span className="tag">&lt;/xs:sequence&gt;</span>{'\n'}
-                  <span className="line-num">13 </span>  <span className="tag">&lt;/xs:complexType&gt;</span>{'\n'}
-                  <span className="line-num">14 </span><span className="tag">&lt;/xs:element&gt;</span>{'\n'}
-                  <span className="line-num">15 </span>{'\n'}
-                  <span className="line-num">16 </span><span className="comment">&lt;!-- Complex Types --&gt;</span>{'\n'}
-                  <span className="line-num">17 </span><span className="tag">&lt;xs:complexType</span> <span className="attr">name</span>=<span className="val">&quot;InfoType&quot;</span><span className="tag">&gt;</span>{'\n'}
-                  <span className="line-num">18 </span>  <span className="tag">&lt;xs:sequence&gt;</span>{'\n'}
-                  <span className="line-num">19 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;COMPOSITION&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">20 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;AUTHOR&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">21 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;NOTATION_SYSTEM&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">22 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;YEAR&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:date&quot;</span><span className="tag">/&gt;</span>{'\n'}
-                  <span className="line-num">23 </span>  <span className="tag">&lt;/xs:sequence&gt;</span>{'\n'}
-                  <span className="line-num">24 </span><span className="tag">&lt;/xs:complexType&gt;</span>{'\n'}
-                  <span className="line-num">25 </span><span className="comment">&lt;!-- more types ... --&gt;</span>{'\n'}
-                  <span className="line-num">26 </span><span className="tag">&lt;/xs:schema&gt;</span>
+                  <span className="line-num">9  </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;CATEGORY&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">10 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;RAAG_REF&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">11 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;TAAL_REF&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">12 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;SHEET&quot;</span> <span className="attr">type</span>=<span className="val">&quot;SheetType&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">13 </span>      <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;SOURCE_FILE&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">14 </span>    <span className="tag">&lt;/xs:sequence&gt;</span>{'\n'}
+                  <span className="line-num">15 </span>    <span className="tag">&lt;xs:attribute</span> <span className="attr">name</span>=<span className="val">&quot;id&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span> <span className="attr">use</span>=<span className="val">&quot;required&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">16 </span>  <span className="tag">&lt;/xs:complexType&gt;</span>{'\n'}
+                  <span className="line-num">17 </span><span className="tag">&lt;/xs:element&gt;</span>{'\n'}
+                  <span className="line-num">18 </span>{'\n'}
+                  <span className="line-num">19 </span><span className="tag">&lt;xs:complexType</span> <span className="attr">name</span>=<span className="val">&quot;InfoType&quot;</span><span className="tag">&gt;</span>{'\n'}
+                  <span className="line-num">20 </span>  <span className="tag">&lt;xs:sequence&gt;</span>{'\n'}
+                  <span className="line-num">21 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;TITLE&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">22 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;COMPOSER&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">23 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;NOTATION-SYSTEM&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">24 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;YEAR&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:gYear&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">25 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;GENRE&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:string&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">26 </span>    <span className="tag">&lt;xs:element</span> <span className="attr">name</span>=<span className="val">&quot;ADDITIONAL&quot;</span> <span className="attr">type</span>=<span className="val">&quot;xs:anyURI&quot;</span><span className="tag">/&gt;</span>{'\n'}
+                  <span className="line-num">27 </span>  <span className="tag">&lt;/xs:sequence&gt;</span>{'\n'}
+                  <span className="line-num">28 </span><span className="tag">&lt;/xs:complexType&gt;</span>{'\n'}
+                  <span className="line-num">29 </span><span className="tag">&lt;/xs:schema&gt;</span>
                 </code>
               </pre>
             </div>
@@ -305,7 +376,7 @@ export default function XmlSchema() {
           {/* Validation Card */}
           <div className="card-box validation-card">
             <h3 className="card-title">Schema Validation</h3>
-            <p className="card-subtitle">Validate XML files against this schema</p>
+            <p className="card-subtitle">Check an XML file against the dataset structure</p>
 
             <div className="validation-controls">
               <label className="choose-file-btn">
@@ -314,7 +385,10 @@ export default function XmlSchema() {
                 <input
                   type="file"
                   accept=".xml"
-                  onChange={(e) => setSelectedFile(e.target.files[0])}
+                  onChange={(e) => {
+                    setSelectedFile(e.target.files[0]);
+                    setValidationResult(null);
+                  }}
                 />
               </label>
 
@@ -324,7 +398,7 @@ export default function XmlSchema() {
 
               <button
                 className="validate-submit-btn"
-                onClick={() => setValidationResult(selectedFile ? 'Valid XML file' : 'Please select a file')}
+                onClick={handleValidate}
               >
                 <CheckIcon />
                 Validate
@@ -332,13 +406,13 @@ export default function XmlSchema() {
             </div>
 
             {validationResult && (
-              <p className={`validation-message ${selectedFile ? 'success' : 'error'}`}>
+              <p className={`validation-message ${validationOk ? 'success' : 'error'}`}>
                 {validationResult}
               </p>
             )}
 
             <p className="validation-footer-note">
-              Upload an XML file to check if it conforms to the Bhatkhande dataset schema.
+              Upload a composition, raags.xml, or taals.xml file to check its structure.
             </p>
           </div>
         </div>

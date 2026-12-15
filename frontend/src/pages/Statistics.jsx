@@ -1,5 +1,4 @@
 import React from "react";
-import { Download, KeyboardArrowDown } from "@mui/icons-material";
 import "./Statistics.css";
 
 import StatCards from "./statisticsComponents/StatCards";
@@ -19,12 +18,6 @@ const Statistics = () => {
           <h1>Dataset Statistics</h1>
           <p>Overview of the Bhakthande Music Dataset</p>
         </div>
-
-        <button className="export-button">
-          <Download />
-          <span>Export Statistics</span>
-          <KeyboardArrowDown />
-        </button>
       </header>
 
       {/* Statistics Cards */}

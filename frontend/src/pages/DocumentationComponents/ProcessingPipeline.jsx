@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import "./Styles/ProcessingPipeline.css";
 
 import {
@@ -45,11 +45,11 @@ const pipelineSteps = [
     id: 3,
     icon: PenTool,
     tone: "orange",
-    title: "Data Transcription",
+    title: "Data Normalization",
     shortDesc:
-      "Transcribed notations into structured tabular forms (INFO, TAAL, RAAG, SHEET).",
+      "Normalized 116 compositions into COMPOSITION files linked to raags.xml and taals.xml.",
     detail:
-      "Information captured in structured tables for INFO, TAAL, RAAG, and SHEET with line-wise notation.",
+      "Extracted shared Raag and Taal definitions into raags.xml (R001–R003) and taals.xml (T001–T011), linking each composition via RAAG_REF and TAAL_REF.",
   },
   {
     id: 4,
@@ -57,9 +57,9 @@ const pipelineSteps = [
     tone: "purple",
     title: "XML Encoding",
     shortDesc:
-      "Converted structured data into XML format as per the defined XSD schema.",
+      "Encoded each composition in UTF-8 XML with INFO, SHEET, and SOURCE_FILE metadata.",
     detail:
-      "Structured data encoded into XML files following the official Bhatkhande dataset schema (XSD).",
+      "Structured notation lines under SHEET/LINES/LINE/ROW/COL/CONTENT with 0-based @INDEX attributes while preserving original filenames in SOURCE_FILE.",
   },
   {
     id: 5,
@@ -67,38 +67,38 @@ const pipelineSteps = [
     tone: "teal",
     title: "Validation",
     shortDesc:
-      "Validated XML files against the XSD schema to ensure consistency and correctness.",
+      "Verified XML structure, required tags, and RAAG_REF / TAAL_REF integrity.",
     detail:
-      "Automated validation of XML files using XSD validator to check structure, data types, and constraints.",
+      "Checked all 116 XML files for valid INFO, CATEGORY, SHEET, and matching RAAG_REF and TAAL_REF IDs across lookup files.",
   },
   {
     id: 6,
     icon: Database,
     tone: "orange",
-    title: "Indexing & Metadata",
+    title: "BaseX Indexing",
     shortDesc:
-      "Indexed compositions and extracted metadata (raag, taal, key, etc.) for search and analysis.",
+      "Loaded compositions and lookup files into the BaseX XML database for XQuery search.",
     detail:
-      "Metadata extraction and indexing for efficient search, filtering, and statistical analysis.",
+      "Indexed compositions, raags.xml, and taals.xml in BaseX to support filtering by raag, taal, vadi, samvadi, thaat, jaati, pakad, and swara text.",
   },
   {
     id: 7,
     icon: Download,
     tone: "blue",
-    title: "Dataset Release",
-    shortDesc: "Final XML files ready for download and research applications.",
+    title: "Dataset Packaging",
+    shortDesc: "Organized XMLs by raag into compositions.zip alongside raags.xml and taals.xml.",
     detail:
-      "XML files organized by raag and composition, made available for download with documentation.",
+      "Grouped files into compositions/bhairav (42), compositions/poorvi (35), and compositions/todi (39) with complete documentation.",
   },
 ];
 
 const inputs = [
-  "Kramik Pustak Malika (Vol. 2) â€“ Source Book",
-  "Bhatkhande Notation System",
-  "Expert Domain Knowledge",
+  "Kramik Pustak Malika (Vol. 2, 1923) – Source Book",
+  "Bhatkhande Notation System (Ome Bhatkhande)",
+  "NDL IIT Kharagpur Reference Records",
 ];
 
-const outputs = ["Validated XML Files", "Metadata Index", "Documentation & Statistics"];
+const outputs = ["116 Normalized Composition XMLs", "raags.xml & taals.xml Lookups", "BaseX Index & Documentation"];
 
 const tools = [
   { icon: Edit3, label: "Manual Transcription", tone: "purple" },

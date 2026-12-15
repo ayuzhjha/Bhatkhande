@@ -190,43 +190,51 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <div className="bottom-card">
-          <h2 className="card-title">
-            RECENTLY VIEWED / DOWNLOADED (Doesnt work right now)
-          </h2>
+        <div className="bottom-card bhatkhande-card">
+          <h2 className="card-title">PT. VISHNU NARAYAN BHATKHANDE</h2>
+          <p className="card-subtitle">
+            10 August 1860 – 19 September 1936 • Indian Musicologist
+          </p>
 
-          <div className="recent-list">
-            <div className="recent-item">
-              <div>
-                <strong>Bhairav-1-168.xml</strong>
-                <p>Bhairav composition</p>
+          <div className="bhatkhande-profile">
+            <img
+              src="/images/Bhatkhande.jpg"
+              alt="Pt. Vishnu Narayan Bhatkhande"
+              className="bhatkhande-photo"
+            />
+
+            <div className="bhatkhande-bio">
+              <p>
+                A pioneering Indian musicologist who systematized Hindustani
+                classical music into the modern ten-thaat framework and
+                devised the widely used Bhatkhande swarlipi notation system to
+                preserve oral compositions.
+              </p>
+
+              <div className="bhatkhande-facts">
+                <div>
+                  <strong>Born:</strong> Walkeshwar, Bombay (1860)
+                </div>
+                <div>
+                  <strong>Key Works:</strong> <em>Hindustani Sangeet Paddhati</em>,{" "}
+                  <em>Kramik Pustak Malika</em>
+                </div>
+                <div>
+                  <strong>Legacy:</strong> Co-founded Marris College of Music,
+                  Lucknow (1926)
+                </div>
               </div>
-
-              <span>20 hours ago</span>
-            </div>
-
-            <div className="recent-item">
-              <div>
-                <strong>Bhairav-2-169.xml</strong>
-                <p>Bhairav composition</p>
-              </div>
-
-              <span>3 months ago</span>
-            </div>
-
-            <div className="recent-item">
-              <div>
-                <strong>Bhairav-3-170.xml</strong>
-                <p>Bhairav composition</p>
-              </div>
-
-              <span>3 months ago</span>
             </div>
           </div>
 
-          <button className="recent-btn">
-            Recently Viewed / Downloaded
-          </button>
+          <a
+            href="https://en.wikipedia.org/wiki/Vishnu_Narayan_Bhatkhande"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="recent-btn bhatkhande-wiki-link"
+          >
+            Read More on Wikipedia
+          </a>
         </div>
       </section>
     </div>
